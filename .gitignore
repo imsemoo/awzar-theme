@@ -1,0 +1,6 @@
+# the earlier Gallery homepage and its generated illustrations stay local
+index-gallery.html
+assets/img/
+assets/css/awzar.css
+assets/js/awzar.js
+preview/
