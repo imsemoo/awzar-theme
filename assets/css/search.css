@@ -1,0 +1,109 @@
+/* AWZAR index and search page. Loaded after d1.css and person.css (shell, crumbs, header).
+   A working surface: the search field leads, the filters stay at hand, and every file is one
+   scannable row with the same columns in the same place. */
+
+/* ---------- search header ---------- */
+.idx-hero { padding-block-end: clamp(1.75rem, 3vw, 2.5rem); border-block-end: 1px solid var(--rule); }
+.idx-hero .eyebrow { margin-block-start: 2.25rem; }
+.idx-hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.75rem); line-height: 1.25; margin-block: .35rem 1.5rem; }
+.idx-search { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; max-width: 54rem; background: var(--card); border: 1px solid var(--ink); box-shadow: inset 0 -3px 0 var(--ink); transition: box-shadow .2s; }
+.idx-search:focus-within { box-shadow: inset 0 -3px 0 var(--seal); }
+.idx-search label { display: grid; place-items: center; padding-inline: 1.25rem .25rem; color: var(--ink); }
+.idx-search label .ico { width: 1.6rem; height: 1.6rem; }
+.idx-search input { min-width: 0; padding: 1.15rem 1rem 1.25rem; border: 0; border-radius: 0; background: none; color: var(--ink); font: inherit; font-size: clamp(1.1rem, 1.8vw, 1.4rem); font-weight: 500; -webkit-appearance: none; appearance: none; }
+.idx-search input::placeholder { color: var(--muted); font-weight: 400; }
+.idx-search input:focus { outline: none; }
+.idx-search input::-webkit-search-cancel-button { display: none; }
+.idx-clear { margin-inline-end: .75rem; padding: .4rem .9rem; border: 1px solid var(--carton-dark); background: none; color: var(--ink); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.idx-clear:hover { border-color: var(--ink); }
+.idx-tries { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block-start: 1rem; font-size: .9rem; color: var(--muted); }
+.idx-try { padding: .3rem .8rem; border: 1px solid var(--carton-dark); background: var(--card); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; transition: border-color .2s; }
+.idx-try:hover { border-color: var(--ink); }
+/* without the script the field still submits, but the shortcuts and filters have nothing to drive */
+html:not(.js) .idx-tries, html:not(.js) .idx-filters, html:not(.js) .idx-sorts { display: none; }
+html:not(.js) .idx-body { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- body: filters beside the list ---------- */
+.idx-body { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: clamp(1.75rem, 3.5vw, 3.5rem); align-items: start; padding: clamp(1.75rem, 3vw, 2.5rem) var(--pad) clamp(3rem, 6vw, 5rem); }
+.idx-filters { position: sticky; inset-block-start: 6.5rem; display: grid; gap: 1.75rem; }
+.idx-group { display: grid; gap: .3rem; }
+.idx-group p { display: flex; align-items: center; gap: .5rem; margin-block-end: .35rem; color: var(--ink); font-weight: 700; font-size: .9rem; }
+.idx-group p::before { content: ""; width: .45rem; height: .45rem; background: var(--seal); rotate: 45deg; }
+.idx-opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem; padding: .5rem .75rem; border: 1px solid transparent; background: none; color: var(--graphite); font: inherit; font-size: .95rem; text-align: start; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.idx-opt > span { grid-column: 2; }
+.idx-opt .ico { width: 1.15rem; height: 1.15rem; color: var(--ink); }
+.idx-opt .glyph { color: var(--muted); }
+.idx-opt b { grid-column: 3; font: 600 .78rem var(--mono); color: var(--muted); }
+.idx-opt:hover { border-color: var(--carton-dark); background: var(--card); color: var(--ink); }
+.idx-opt[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
+.idx-opt[aria-pressed="true"] :is(b, .ico, .glyph) { color: #fff; }
+.idx-opt.is-none { opacity: .45; }
+
+/* ---------- results ---------- */
+.idx-results { padding: 0; min-width: 0; }
+.idx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block-end: .9rem; border-block-end: 2px solid var(--ink); }
+#idx-count { color: var(--graphite); font-size: .95rem; }
+#idx-count b { color: var(--ink); font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-inline-end: .2rem; }
+.idx-sorts { display: flex; border: 1px solid var(--carton-dark); background: var(--card); }
+.idx-sort { padding: .45rem .9rem; border: 0; background: none; color: var(--graphite); font: inherit; font-size: .88rem; cursor: pointer; }
+.idx-sort + .idx-sort { border-inline-start: 1px solid var(--carton-dark); }
+.idx-sort:hover { color: var(--ink); }
+.idx-sort[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 700; }
+
+.idx-list li { border-block-end: 1px solid var(--rule); }
+.idx-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 6.5rem 9rem 9.5rem 2rem; gap: 1.25rem; align-items: center; padding: .85rem .5rem; text-decoration: none; transition: background-color .15s; }
+.idx-row img { width: 4.5rem; height: 5.6rem; object-fit: cover; object-position: 50% 18%; background: var(--carton); filter: grayscale(.5); transition: filter .2s; }
+.idx-row > span { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; min-width: 0; }
+.idx-row small { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+.idx-kind { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; color: var(--seal-dark, var(--seal)); }
+.idx-kind .ico { width: 1rem; height: 1rem; color: var(--ink); }
+.idx-main b { color: var(--ink); font-size: 1.2rem; line-height: 1.35; }
+.idx-when > span { color: var(--ink); font-weight: 500; }
+.idx-seal .none { font-size: .85rem; color: var(--muted); }
+.idx-row .idx-go { align-items: center; color: var(--muted); }
+.idx-go .ico { width: 1.15rem; height: 1.15rem; transition: translate .2s var(--ease); }
+@media (hover: hover) {
+  .idx-row:hover { background: var(--card); }
+  .idx-row:hover img { filter: none; }
+  .idx-row:hover .idx-main b { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+  .idx-row:hover .idx-go { color: var(--ink); }
+  .idx-row:hover .idx-go .ico { translate: -.3rem 0; }
+}
+.idx-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; background: var(--card); }
+
+.idx-empty { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; margin-block-start: 1.25rem; padding: 1.75rem; border: 1px dashed var(--carton-dark); }
+.idx-empty[hidden], .idx-list[hidden], .idx-list li[hidden] { display: none; }
+.idx-empty > .ico { width: 2.75rem; height: 2.75rem; color: var(--muted); --seal: currentColor; }
+.idx-empty h2 { font-size: 1.25rem; color: var(--ink); }
+.idx-empty p { color: var(--graphite); }
+.idx-reset { padding: .6rem 1.1rem; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.idx-reset:hover { background: var(--card); color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .idx-body { grid-template-columns: minmax(0, 1fr); }
+  .idx-filters { position: static; gap: 1rem; }
+  .idx-group { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .idx-group p { flex-basis: 100%; margin: 0; }
+  .idx-opt { grid-template-columns: auto auto auto; border-color: var(--carton-dark); background: var(--card); padding: .4rem .7rem; }
+  .idx-row { grid-template-columns: 4.5rem minmax(0, 1fr) 9.5rem 2rem; }
+  .idx-id, .idx-when { display: none; }
+  .idx-row > .idx-id, .idx-row > .idx-when { display: none; }
+}
+@media (max-width: 760px) {
+  .idx-hero h1 { margin-block-end: 1.1rem; }
+  .idx-search label { padding-inline: .9rem 0; }
+  .idx-search input { padding: .95rem .75rem 1.05rem; }
+  .idx-group { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+  .idx-group p { flex: none; flex-basis: auto; }
+  .idx-opt { flex: none; }
+  .idx-sorts { width: 100%; }
+  .idx-sort { flex: 1; padding-inline: .4rem; }
+  .idx-row { grid-template-columns: 3.75rem minmax(0, 1fr); gap: .3rem .9rem; align-items: start; padding-inline: 0; }
+  .idx-row img { grid-row: 1 / span 2; width: 3.75rem; height: 4.7rem; }
+  .idx-row > .idx-seal { grid-column: 2; flex-direction: row; align-items: center; gap: .5rem; }
+  .idx-row .idx-go { display: none; }
+  .idx-empty { grid-template-columns: minmax(0, 1fr); }
+  .idx-empty > .ico { display: none; }
+}
+/* touch sizes: every control is at least 44px tall once the layout is a phone or tablet one */
+@media (max-width: 1100px) { .idx-opt, .idx-sort, .idx-try, .idx-clear { min-height: 2.75rem; } }
