@@ -1,55 +1,63 @@
-/* AWZAR R3 prototype behaviour.
-   The page reads complete without this file: every profile and every chain is in the HTML.
-   The script only folds them into tabs, opens the shelf spines, moves the lens and draws the thread. */
-
+// AWZAR reading room. Content, links and source notes remain in the HTML.
 document.documentElement.classList.add('js');
 
-/* Tabs: the selected tab shows its panel and the rest are hidden.
-   Arrow keys move between tabs; in this right-to-left page the left arrow means "next". */
-function setUpTabs(list, onSelect) {
-  const tabs = [...list.querySelectorAll('[role="tab"]')];
-  const panelOf = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+// The portraits are ordinary links until the matching profiles become tab panels.
+function setUpProfiles(list) {
+  const tabs = [...list.querySelectorAll('.face')];
+  const controls = document.querySelector('.shelf-controls');
+  const [back, next] = controls.querySelectorAll('button');
+  const position = controls.querySelector('output');
+  let current = 0;
 
-  function select(tab) {
+  function revealSelection() {
+    const rail = list.getBoundingClientRect();
+    const face = tabs[current].getBoundingClientRect();
+    controls.hidden = list.scrollWidth <= list.clientWidth + 1;
+    if (controls.hidden) return;
+    if (face.left < rail.left) list.scrollLeft += face.left - rail.left;
+    else if (face.right > rail.right) list.scrollLeft += face.right - rail.right;
+  }
+
+  function select(tab, updateLink = false) {
+    current = tabs.indexOf(tab);
     for (const other of tabs) {
-      const isCurrent = other === tab;
-      other.setAttribute('aria-selected', String(isCurrent));
-      other.tabIndex = isCurrent ? 0 : -1;
-      panelOf(other).hidden = !isCurrent;
+      const active = other === tab;
+      other.setAttribute('aria-selected', String(active));
+      other.tabIndex = active ? 0 : -1;
+      document.getElementById(other.getAttribute('aria-controls')).hidden = !active;
     }
-    if (onSelect) onSelect(panelOf(tab));
+    back.disabled = current === 0;
+    next.disabled = current === tabs.length - 1;
+    position.value = (current + 1) + ' / ' + tabs.length;
+    revealSelection();
+    if (updateLink) history.replaceState(history.state, '', tab.hash);
   }
 
-  list.addEventListener('click', (event) => {
-    const tab = event.target.closest('[role="tab"]');
-    if (tab) select(tab);
-  });
-
-  list.addEventListener('keydown', (event) => {
-    const current = tabs.indexOf(document.activeElement);
-    if (current < 0) return;
-    const step = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 }[event.key];
-    let next = current;
-    if (step) next = (current + step + tabs.length) % tabs.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = tabs.length - 1;
-    else return;
+  list.addEventListener('click', event => {
+    const tab = event.target.closest('.face');
+    if (!tab || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    select(tabs[next]);
-    tabs[next].focus();
+    select(tab, true);
   });
-
-  select(tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0]);
-}
-
-/* The shelf: pointing at a spine, or tabbing to it, pulls that file forward. */
-function setUpShelf(shelf) {
-  const spines = [...shelf.querySelectorAll('.spine')];
-  const open = (spine) => spines.forEach((other) => other.classList.toggle('is-open', other === spine));
-  for (const spine of spines) {
-    spine.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') open(spine); });
-    spine.addEventListener('focusin', () => open(spine));
-  }
+  list.addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+    // On the RTL shelf, Left advances to the next file.
+    const step = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
+    let target = index;
+    if (step) target = (index + step + tabs.length) % tabs.length;
+    else if (event.key === 'Home') target = 0;
+    else if (event.key === 'End') target = tabs.length - 1;
+    else if (event.key !== ' ') return;
+    event.preventDefault();
+    select(tabs[target], true);
+    tabs[target].focus();
+  });
+  back.addEventListener('click', () => select(tabs[current - 1], true));
+  next.addEventListener('click', () => select(tabs[current + 1], true));
+  select(tabs[0]);
+  new ResizeObserver(revealSelection).observe(list);
+  return select;
 }
 
 /* The lens follows the pointer over the document and shows that spot enlarged.
@@ -85,25 +93,80 @@ function drawThread(table) {
 }
 
 const faces = document.querySelector('.faces');
-if (faces) setUpTabs(faces);
-
-const shelf = document.querySelector('.spines');
-if (shelf) setUpShelf(shelf);
+const selectProfile = setUpProfiles(faces);
 
 const sheet = document.querySelector('.sheet');
 if (sheet) setUpLens(sheet);
 
-const chain = document.querySelector('.chain');
-if (chain) {
-  let seen = false;
-  setUpTabs(chain.querySelector('.chain-pick'), (table) => { if (seen) drawThread(table); });
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    seen = true;
-    drawThread(chain.querySelector('.chain-table:not([hidden])'));
-    observer.disconnect();
-  }, { threshold: 0.35 }).observe(chain);
+// The URL keeps the selected route shareable. With no script every route is readable.
+const browse = document.querySelector('.browse');
+const browseLinks = [...browse.querySelectorAll('.browse-nav a')];
+const dates = [...browse.querySelectorAll('.history nav a')];
+const panels = browseLinks.map(link => document.getElementById(link.hash.slice(1)));
+const datedCases = dates.map(link => document.getElementById(link.hash.slice(1)));
+
+function markCurrent(links, selected) {
+  for (const link of links) {
+    if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
 }
+
+function showRoute() {
+  const target = document.getElementById(location.hash.slice(1));
+  const panel = target && panels.find(item => item.contains(target));
+  if (target && !panel && target !== browse && browse.querySelector('[aria-current]')) return;
+  const active = panel || panels[0];
+  for (const item of panels) item.hidden = item !== active;
+  markCurrent(browseLinks, active);
+
+  const story = datedCases.includes(target) ? target : document.getElementById('srebrenica');
+  for (const item of datedCases) item.hidden = item !== story;
+  markCurrent(dates, story);
+  if (target?.matches('.profile,.face')) {
+    const face = target.matches('.face') ? target : document.getElementById(target.getAttribute('aria-labelledby'));
+    if (face) selectProfile(face);
+  }
+  if (panel) browse.scrollIntoView({behavior:'instant'});
+}
+
+const picker = document.querySelector('.chain-picker');
+const investigation = picker.querySelector('select');
+const cases = [...document.querySelectorAll('.chain-table')];
+let visited = false;
+function showInvestigation() {
+  const active = document.getElementById(investigation.value);
+  for (const table of cases) table.hidden = table !== active;
+  if (visited) drawThread(active);
+}
+function followEvidence() {
+  const anchor = document.getElementById(location.hash.slice(1));
+  const table = cases.find(item => item === anchor || 'pick-' + item.id.slice(6) === location.hash.slice(1));
+  if (table) {
+    investigation.value = table.id;
+    showInvestigation();
+    document.getElementById('chain').scrollIntoView({behavior:'instant'});
+  }
+}
+picker.hidden = false;
+investigation.addEventListener('change', () => {
+  showInvestigation();
+  history.replaceState(history.state, '', '#' + investigation.value);
+});
+showInvestigation();
+new IntersectionObserver((entries, observer) => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  visited = true;
+  drawThread(document.getElementById(investigation.value));
+  observer.disconnect();
+}).observe(document.getElementById('investigation'));
+
+showRoute();
+followEvidence();
+window.addEventListener('hashchange', () => {
+  showRoute();
+  followEvidence();
+});
 
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.getElementById(menu.getAttribute('aria-controls'));
@@ -125,34 +188,6 @@ document.addEventListener('click', event => {
 document.addEventListener('focusin', event => {
   if (!navigation.contains(event.target) && event.target !== menu) closeMenu();
 });
-
-function shelfNavigation(list) {
-  const controls = document.querySelector('.shelf-controls');
-  const [back, next] = controls.querySelectorAll('button');
-  const position = controls.querySelector('output');
-  const items = [...list.children];
-  let current = 0;
-  function update() {
-    controls.hidden = list.scrollWidth <= list.clientWidth + 1;
-    if (controls.hidden) return;
-    const right = list.getBoundingClientRect().right;
-    const atEnd = list.scrollWidth - list.clientWidth - Math.abs(list.scrollLeft) < 2;
-    current = atEnd ? items.length - 1 : items.findLastIndex(item => item.getBoundingClientRect().right >= right - 2);
-    back.disabled = current <= 0;
-    next.disabled = atEnd;
-    position.value = (current + 1) + ' / ' + items.length;
-  }
-  function move(step) {
-    const distance = items[0].offsetLeft - items[1].offsetLeft;
-    list.scrollBy({ left: -step * distance, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }
-  back.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  list.addEventListener('scroll', update, { passive: true });
-  new ResizeObserver(update).observe(list);
-  update();
-}
-shelfNavigation(shelf);
 
 // Manual browsing keeps the selected source stable while the reader inspects it.
 const folio = document.querySelector('.folio');
@@ -180,3 +215,103 @@ if (folio) {
   turn(0);
   tools.hidden = false;
 }
+
+// Read only the public catalogue when the visitor starts searching. The ordinary
+// GET form still works if the catalogue is unavailable or scripts are disabled.
+function setUpSuggestions(form) {
+  const input = form.querySelector('input');
+  const results = form.querySelector('.quick-results');
+  const sample = form.querySelector('template');
+  const count = form.querySelector('[role="status"]');
+  let catalogue;
+
+  function normalize(text) {
+    return text.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/[٠-٩]/g, n => '٠١٢٣٤٥٦٧٨٩'.indexOf(n))
+      .replace(/[\u064b-\u065fـ]/g, '').replace(/[-–]/g, ' ').trim();
+  }
+
+  // Different types can share the numeric part of a file number.
+  function fileCode(query) {
+    const parts = /^([شحو])\s*(\d{1,5})$/.exec(query);
+    return parts ? parts[1] + '-' + parts[2] : '';
+  }
+
+  async function getRecords() {
+    const response = await fetch(form.action, { mode: 'same-origin' });
+    if (!response.ok) return [];
+    // Only text and local record paths leave this inert fragment.
+    const page = document.createElement('template');
+    page.innerHTML = await response.text();
+    const records = [];
+    for (const link of page.content.querySelectorAll('a.idx-row')) {
+      const path = link.getAttribute('href');
+      if (!/^(person|event|doc)-[a-z0-9-]+\.html$/.test(path)) continue;
+      const name = link.querySelector('.idx-main b').textContent;
+      const label = link.querySelector('.fid').textContent;
+      const kind = link.querySelector('.idx-kind').textContent.trim();
+      const extra = link.parentElement.dataset.extra;
+      const serial = extra.split(' ')[0];
+      const words = normalize([name, label, extra].join(' '));
+      records.push({ path, name, label, kind, words, serial });
+    }
+    return records;
+  }
+
+  function close() {
+    results.hidden = true;
+    count.textContent = '';
+  }
+
+  async function suggest() {
+    const query = normalize(input.value);
+    if (query.length < 2) return close();
+    catalogue ??= getRecords().catch(() => []);
+    const records = await catalogue;
+    if (normalize(input.value) !== query || document.activeElement !== input) return;
+    const words = query.split(/\s+/);
+    const code = fileCode(query);
+    const matches = records.filter(row => code
+      ? row.serial.startsWith(code)
+      : words.every(word => row.words.includes(word)));
+    // Prioritize matches in titles over indirect links in the subject index.
+    const inTitle = row => words.every(word => normalize(row.name).includes(word));
+    matches.sort((a, b) => Number(inTitle(b)) - Number(inTitle(a)));
+    if (!matches.length) return close();
+    const items = matches.slice(0, 3).map(record => {
+      const link = sample.content.firstElementChild.cloneNode(true);
+      link.href = record.path;
+      link.querySelector('b').textContent = record.name;
+      link.querySelector('small').textContent = record.kind + ' · ' + record.label;
+      return link;
+    });
+    results.replaceChildren(...items);
+    results.scrollTop = 0;
+    count.textContent = 'اقتراحات البحث ' + items.length;
+    results.hidden = false;
+  }
+
+  form.addEventListener('formdata', event => {
+    const code = fileCode(normalize(input.value));
+    if (code) event.formData.set(input.name, code);
+  });
+  input.addEventListener('input', suggest);
+  input.addEventListener('click', suggest);
+  form.addEventListener('focusout', event => {
+    if (!form.contains(event.relatedTarget)) close();
+  });
+  form.addEventListener('keydown', event => {
+    if (results.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+      input.focus();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const link = event.target.closest('a');
+      if (event.key === 'ArrowDown') (link?.nextElementSibling || results.firstElementChild).focus();
+      else (link?.previousElementSibling || input).focus();
+    }
+  });
+}
+
+setUpSuggestions(document.querySelector('.archive-search'));

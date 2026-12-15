@@ -137,7 +137,6 @@ body .viewer-tools select {
 }
 .r4 .sec-head h2 { min-inline-size: 0; }
 .r4 .sec-head .sec-lede { line-height: 1.65; }
-.r4 .proto-end { background-image: url("ink/watermark.svg"); background-repeat: no-repeat; background-size: auto 115%; background-position: 100% 50%; }
 
 /* A book keeps its engraved plate on the shelf, in the register and at the chapter opening. */
 .binding {
@@ -270,13 +269,135 @@ body .viewer-tools select {
 .r4 .draft > p::before { inset-inline-start: calc(-.3rem - 1.5px); top: 0; }
 .r4 .draft > p { padding-inline-start: 1.45rem; }
 .r4.view-404 .mast, .r4.view-corrections .mast { background: #0b1426 url("ink/watermark.svg") no-repeat 16% 50% / auto 145%; }
-.r4 .proto-end a[href="method.html#seals"] { display: flex; gap: .65rem; align-items: center; }
-.r4 .proto-end a[href="method.html#seals"]::after {
-  content: ""; display: block; width: 2.65rem; aspect-ratio: 1;
-  background: url("ink/est-light.svg") center / contain no-repeat;
-}
 @media print {
   .r4 .mast .binding { transform: none; box-shadow: none; }
   .r4 .voices.band .t-fields .status { color: var(--ink); }
   .r4 .voices.band .t-fields .status i.glyph { background-image: var(--print); }
 }
+
+/* The same engraved plate opens the index and closes each file.
+   Keep labels and evidence stamps on a clear field. */
+.r4 :is(.mast, .idx-hero, .m-hero) { position: relative; isolation: isolate; }
+.r4 :is(.mast:not(:has(.binding)), .idx-hero, .m-hero)::after {
+  content: ""; position: absolute; pointer-events: none; z-index: -1;
+  inset-block: 0; inset-inline-end: 0; width: 55%;
+  background: url("ink/engraving.svg") center / cover no-repeat;
+  transform: scaleX(-1); opacity: .24;
+  mask-image: linear-gradient(to right, transparent, black 46%);
+}
+@media (max-width: 40rem) {
+  .r4 :is(.mast, .idx-hero, .m-hero)::after { opacity: .17; width: 66%; }
+}
+.binding::after {
+  content: ""; position: absolute; inset: 5% 8%; border: 1px solid currentColor;
+  opacity: .26; pointer-events: none;
+}
+.r4 .count-line::before {
+  content: ""; flex: 1; order: 1; border-block-start: 1px solid var(--rule);
+}
+.r4 .count-line a { order: 2; }
+.r4 .count-line output { display: flex; align-items: center; gap: .75rem; }
+.r4 .count-line output::after {
+  content: ""; inline-size: .48rem; block-size: .48rem;
+  transform: rotate(45deg); background: var(--seal);
+}
+.r4.view-documents .plate::after {
+  content: ""; position: absolute; left: .4rem; bottom: .4rem;
+  width: 10%; aspect-ratio: 1; pointer-events: none;
+  border-bottom: 2px solid var(--seal); border-left: 2px solid var(--seal);
+}
+.r4 .thread-nav a[aria-current]::after {
+  outline: 1px solid var(--seal); outline-offset: 3px;
+}
+.r4 .thread-nav a:not([aria-current]):is(:hover,:focus-visible)::after { background: var(--seal); }
+.r4 :is(.catalog, .book-list, .thread-nav, .book-links, .credits, .draft, .idx-list) a:focus-visible {
+  outline: 2px solid var(--seal); outline-offset: 4px;
+}
+
+/* Closing imprint. The engraved line is part of the brand, not a status seal. */
+.r4 .colophon {
+  --ink-deep: #0b1426;
+  --edge: var(--pad);
+  --sans: Tajawal, system-ui, sans-serif;
+  line-height: 1.7;
+}
+.colophon {
+  scroll-margin-block-start: 7.5rem;
+  background: var(--ink-deep);
+  color: white;
+  padding-inline: var(--edge);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-size: 1rem;
+}
+.colophon-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.1fr;
+  gap: 4vw;
+  padding-block: clamp(3rem, 5vw, 5rem);
+}
+.colophon::before {
+  content: "";
+  background: url("ink/engraving.svg") center / cover no-repeat;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48%;
+  aspect-ratio: 6/5;
+  min-height: 100%;
+  z-index: -1;
+  direction: ltr;
+  right: 0;
+  left: auto;
+  opacity: .18;
+  mask-image: linear-gradient(to left, black 50%, transparent);
+}
+.colophon-brand img { background: transparent; width: clamp(9rem, 15vw, 14rem); height: auto; }
+.colophon-brand p { margin-block: 1.2rem .4rem; max-inline-size: 20rem; text-wrap: balance; }
+.colophon a { display: flex; align-items: center; min-height: 44px; width: fit-content; text-decoration: none; gap: .65rem; }
+.colophon a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.colophon a[aria-current] { color: white; text-decoration: underline; text-decoration-color: var(--seal-light); text-underline-offset: .38em; }
+.colophon a:hover { text-decoration: underline; text-underline-offset: .28em; }
+.colophon h2 { font: 700 1.08rem/1.6 var(--sans); margin-block: .4rem 1rem; color: white; }
+.colophon h2::before { content: ""; display: block; width: 1.75rem; height: 3px; margin-block-end: 1.1rem; background: var(--seal-light); }
+.colophon nav a, .colophon-base p { color: var(--ink-soft); }
+.colophon nav a:hover, .colophon nav a[href="corrections.html"] { color: white; }
+.colophon nav a span { color: var(--seal-light); }
+.colophon-paths { display: flex; gap: 1.6rem; font-weight: 700; }
+.colophon-paths a { border-block-end: 1px solid currentColor; }
+.colophon-base {
+  border-block-start: 1px solid #ffffff42; padding-block: 1rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .92rem;
+}
+.colophon-base p { margin: 0; }
+.colophon-base a { flex-shrink: 0; }
+@media (max-width: 58rem) {
+  .colophon-inner { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem 1rem; }
+  .colophon::before { top: 0; transform: none; width: 100%; height: 19rem; min-height: 0; mask-image: linear-gradient(black, transparent); }
+  .colophon-brand { grid-column: 1/-1; }
+}
+@media (min-width: 37.01rem) and (max-width: 58rem) {
+  .colophon-brand { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; column-gap: 2rem; }
+  .colophon-brand > a { grid-row: 1/3; }
+  .colophon-brand p { margin: 0; }
+}
+@media (max-width: 37rem) {
+  .colophon-inner { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 1.25rem; padding-block: 1.6rem 1rem; }
+  .colophon-brand p { margin-block: .8rem 0; }
+  .colophon nav:last-child { grid-column: 1/-1; display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
+  .colophon nav:last-child h2 { width: 100%; }
+  .colophon h2 { margin-block: 0 .35rem; }
+  .colophon h2::before { margin-block-end: .6rem; }
+  .colophon-base { gap: .8rem; padding-block: .75rem; }
+  .colophon-base p { max-inline-size: 16em; text-wrap: balance; }
+  .colophon-base a { flex-shrink: 1; min-inline-size: 6.75rem; }
+}
+.colophon-paths a:hover { border-color: var(--seal-light); text-decoration: none; }
+.colophon-base { position: relative; }
+.colophon-base::before {
+  content: ""; position: absolute; inset-block-start: -5px; inset-inline-start: 2px;
+  width: 9px; height: 9px; background: var(--seal-light); transform: rotate(45deg);
+}
+@media print { .colophon { display: none; } }

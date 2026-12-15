@@ -47,7 +47,7 @@ class ArchiveTests(unittest.TestCase):
         for body in pages:
             self.assertEqual(body.count('class="ink-note"'), 1)
             self.assertEqual(body.count('assets/ink.js?v=2'), 1)
-            self.assertEqual(body.count('assets/ink.css?v=2'), 1)
+            self.assertEqual(body.count('assets/ink.css?v=3'), 1)
             self.assertEqual(body.count('assets/js/viewer.js?v=1'), body.count('class="viewer-stage"'))
             self.assertNotIn('<svg class="glyph', body)
         keys = set(re.findall(r'class="glyph g-([a-z]+)"', render('method')))
@@ -59,6 +59,21 @@ class ArchiveTests(unittest.TestCase):
             route = re.search('<nav class="ink-path".*?</nav>', render(slug), re.S)[0]
             self.assertEqual(route.count('aria-current="page"'), 1)
             self.assertIn('aria-current="page" href="'+slug+'.html"', route)
+
+    def test_shared_footer(self):
+        self.assertTrue((ROOT/'public/assets/ink/engraving.svg').is_file())
+        for path in (ROOT/'templates/pages').glob('*.html'):
+            body = render(path.stem)
+            self.assertEqual(body.count('<footer class="colophon" id="footer">'), 1, path.name)
+            footer = re.search(r'<footer .*?</footer>', body, re.S)[0]
+            self.assertEqual(footer.count('<nav '), 3)
+            self.assertEqual(footer.count('aria-current="page"'), int('href="'+path.name+'"' in footer))
+            self.assertIn('href="#top"' if path.stem == 'index' else 'href="#page-start"', footer)
+            if path.stem != 'index':
+                original = read(ROOT.parent/'awzar-r44'/path.name)
+                old_footer = re.search(r'<footer .*?</footer>', original, re.S)[0]
+                links = r'<a [^>]*href="([^"]+)"'
+                self.assertCountEqual(re.findall(links, footer), re.findall(links, old_footer), path.name)
 
     def test_bound_covers(self):
         shelf = render('readings')
@@ -123,11 +138,13 @@ class ArchiveTests(unittest.TestCase):
                 self.assertEqual(len(covers), 6)
                 self.assertEqual(len(set(covers)), 6)
                 self.assertEqual(re.findall(r'<time>([0-9]+)</time>', body), ['1258','1609','1988','1995','2017'])
-                baseline = body.replace(match[0], '').replace('proto.css?v=16','proto.css?v=12').replace('proto.js?v=47','proto.js?v=44')
-                baseline = baseline.replace(guide, '')
-                for cover in covers:
-                    baseline = re.sub(r'\s*' + re.escape(cover) + r'\s*', '', baseline)
-                baseline = re.sub(r'<time>([0-9]+)</time>', r'\1 · ', baseline)
+                self.assertIn('action="search.html"', body)
+                self.assertIn('name="q" type="search"', body)
+                self.assertEqual(re.findall(r'<(?:section|div) [^>]*id="(top|chain|seals|browse|documents|topics)"',body),
+                                 ['top','chain','seals','browse','documents','topics'])
+                picks = re.findall(r'<option value="(chain-[^"]+)"', body)
+                self.assertEqual(len(picks), 6)
+                self.assertCountEqual(picks, re.findall(r'class="chain-table" id="([^"]+)"', body))
             # Remove only the new illustrations and validated assessment rows.
             if name == 'readings.html' or name.startswith('book-'):
                 for n,key in enumerate(COVERS, 1):
@@ -153,12 +170,39 @@ class ArchiveTests(unittest.TestCase):
                 reference = re.sub(r'https://thumb\.wikimedia\.org/[^"\s<>]*'+stem+r'[^"\s<>]*', 'assets/ink/'+file, reference)
             baseline = baseline.replace('shared.js?v=45','shared.js?v=44')
             baseline = baseline.replace('home.css?v=62','home.css?v=61')
-            baseline = baseline.replace('<link rel="stylesheet" href="assets/ink.css?v=2">','')
+            baseline = baseline.replace('<link rel="stylesheet" href="assets/ink.css?v=3">','')
             baseline = baseline.replace('<script src="assets/ink.js?v=2" defer></script>','')
             baseline = re.sub(r'<dialog class="ink-note".*?</dialog>', '', baseline, flags=re.S)
             baseline = re.sub(r'<nav class="ink-path".*?</nav>', '', baseline, flags=re.S)
             baseline = baseline.replace(read(ROOT/'templates/tour.html'),'')
-            self.assertTrue(norm(reference)==norm(baseline),name)
+            if name == 'index.html':
+                # Layout and disclosure changed. Preserve every old destination and the
+                # complete evidence, source and profile entries, independent of order.
+                destinations = set(re.findall(r'<a [^>]*href="([^"]+)"', reference))
+                self.assertFalse(destinations - set(re.findall(r'<a [^>]*href="([^"]+)"', body)))
+                for count, pattern in [
+                    (10, r'<article class="profile".*?</article>'),
+                    (2, r'<details class="roll".*?</details>'),
+                    (2, r'<ul class="toll-lines".*?</ul>'),
+                    (4, r'<p class="toll-(?:figure|source)".*?</p>'),
+                    (2, r'<div class="case-answer">.*?</div>'),
+                    (3, r'<article id="(?:srebrenica|anfal|rakhine)".*?</article>'),
+                    (2, r'<figure id="(?:moriscos|baghdad)".*?</figure>'),
+                    (10, r'<div class="exhibit ex-(?:proof|link)".*?</div>'),
+                    (14, r'<figure class="exhibit ex-(?:actor|event|proof)".*?</figure>'),
+                    (4, r'<option [^>]+data-file="doc-.*?</option>'),
+                    (1, r'<figure class="sheet".*?</figure>'),
+                    (11, r'<dl class="facts">.*?</dl>'),
+                ]:
+                    original = re.findall(pattern, reference, re.S)
+                    self.assertEqual(len(original), count, pattern)
+                    current = re.findall(pattern, baseline, re.S)
+                    self.assertCountEqual(list(map(norm, original)), list(map(norm, current)), pattern)
+            else:
+                # Footer destinations are checked separately on every page.
+                def without_footer(markup):
+                    return re.sub(r'<footer .*?</footer>', '', markup, flags=re.S)
+                self.assertEqual(norm(without_footer(reference)), norm(without_footer(baseline)), name)
             self.assertFalse(TOKEN.search(body),name)
             for link in re.findall(r'(?:href|src)="([^"]+)"',body):
                 if link.startswith(('https:', 'http:', 'mailto:', '/')):

@@ -6,10 +6,10 @@
 <title>{{copy.page.text1}}</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://upload.wikimedia.org"><link rel="preconnect" href="https://thumb.wikimedia.org">
-<link rel="stylesheet" href="css/proto.css?v=16">
-<script src="js/proto.js?v=47" defer></script>
+<link rel="stylesheet" href="css/proto.css?v=22">
+<script src="js/proto.js?v=52" defer></script>
 <link rel="stylesheet" href="assets/finish.css?v=2">
-<link rel="stylesheet" href="assets/ink.css?v=2">
+<link rel="stylesheet" href="assets/ink.css?v=3">
 </head>
 <body>
 <a class="skip" href="#top">{{copy.page.text2}}</a>
@@ -17,7 +17,7 @@
   <a class="brand" href="#top"><img src="assets/logo/awzar-ar-white.svg" alt="أوزار  الرئيسية" width="88" height="47"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="sections">الأقسام</button>
   <nav id="sections" class="site-nav" aria-label="الأقسام"><a href="#now">هذا العصر</a><a href="people.html">الأشخاص</a><a href="cases.html">القضايا</a><a href="#chain">الأدلة</a><a href="documents.html">الوثائق</a><a href="readings.html">الدفاتر</a><a href="method.html">المنهج</a></nav>
-  <a aria-label="البحث في الأرشيف" class="find" href="search.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>{{copy.page.text3}}</span></a>
+  <a aria-label="البحث في الأرشيف" class="find" href="search.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>البحث المتقدم</span></a>
 </header>
 <main>
 <section class="hall" id="top">
@@ -30,7 +30,14 @@
     <div class="hall-copy on-dark">
       <h1 class="hall-title">كل جريمة <br>{{copy.top.text1}}</h1>
       <p class="hall-lede">{{copy.top.text2}}</p>
-      <p class="hall-actions"><a class="cta" href="#now">ادخل الأرشيف<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="more" href="method.html">كيف نتحقق</a></p>
+      <form class="archive-search" action="search.html" role="search">
+        <input name="q" type="search" placeholder="اسم شخص أو قضية أو رقم ملف" aria-label="{{copy.page.text3}}" enterkeyhint="search" autocomplete="off" aria-controls="quick-results">
+        <button type="submit">بحث</button>
+        <span class="search-status" role="status"></span>
+        <div class="quick-results" id="quick-results" hidden></div>
+        <template><a><b></b><small></small></a></template>
+      </form>
+      <p class="hall-actions"><a class="start-trail" href="#chain">تتبع الدليل<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="more" href="method.html">كيف نتحقق</a></p>
     </div>
     <section class="folio" aria-label="مختارات من مكتبة الوثائق">
       <div class="folio-pages" aria-live="polite" aria-atomic="true">
@@ -63,75 +70,214 @@
       </div>
     </section>
   </div>
-  <div class="shelf">
-    <p class="shelf-head"><b>على الرف الآن</b><span>{{copy.top.text3}}</span></p>
-    <ol class="spines" id="shelf-files">
-      <li class="spine is-open"><a href="person-netanyahu.html">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Benjamin_Netanyahu%2C_February_2023.jpg/500px-Benjamin_Netanyahu%2C_February_2023.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="" width="500" height="728" loading="lazy" decoding="async">
-        <span class="spine-text on-dark"><span class="mono">{{person-netanyahu.file_label}}</span><b>{{person-netanyahu.title}}</b>
-          <span class="spine-more"><span><span class="burden-line">حصيلة الحدث · <strong>74820</strong> قتيل في غزة</span><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></span></span></span>
-      </a></li>
-      <li class="spine"><a href="person-gallant.html">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Yoav_Galant_1.jpg/500px-Yoav_Galant_1.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="" width="500" height="777" loading="lazy" decoding="async">
-        <span class="spine-text on-dark"><span class="mono">{{person-gallant.file_label}}</span><b>{{person-gallant.title}}</b>
-          <span class="spine-more"><span><span class="burden-line">حصيلة الحدث · <strong>74820</strong> قتيل في غزة</span><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></span></span></span>
-      </a></li>
-      <li class="spine"><a href="person-assad.html">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg/500px-Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="" width="500" height="666" loading="lazy" decoding="async">
-        <span class="spine-text on-dark"><span class="mono">{{person-assad.file_label}}</span><b>{{person-assad.title}}</b>
-          <span class="spine-more"><span><span class="burden-line">{{copy.top.text4}} <strong>202021</strong> {{copy.top.text5}}</span><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></span></span></span>
-      </a></li>
-      <li class="spine"><a href="person-minaung.html">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/President_Min_Aung_Hlaing_2026_%28cropped%29.jpg/500px-President_Min_Aung_Hlaing_2026_%28cropped%29.jpg" alt="" width="500" height="667" loading="lazy" decoding="async">
-        <span class="spine-text on-dark"><span class="mono">{{person-minaung.file_label}}</span><b>{{person-minaung.title}}</b>
-          <span class="spine-more"><span><span class="burden-line">{{copy.top.text6}} <strong>24000</strong> {{copy.top.text7}}</span><span class="seal"><i class="glyph g-open" aria-hidden="true"></i><span>قيد التحقق</span></span></span></span></span>
-      </a></li>
-      <li class="spine"><a href="person-mladic.html">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Evstafiev-ratko-mladic-1993-w.jpg" alt="" width="376" height="500" loading="lazy" decoding="async">
-        <span class="spine-text on-dark"><span class="mono">{{person-mladic.file_label}}</span><b>{{person-mladic.title}}</b>
-          <span class="spine-more"><span><span class="burden-line">حصيلة الحدث · <strong>8372</strong> {{copy.top.text8}}</span><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></span></span></span>
-      </a></li>
-      <li class="spine"><a href="person-karadzic.html">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Evstafiev-Radovan_Karadzic_3MAR94.jpg" alt="" width="393" height="500" loading="lazy" decoding="async">
-        <span class="spine-text on-dark"><span class="mono">{{person-karadzic.file_label}}</span><b>{{person-karadzic.title}}</b>
-          <span class="spine-more"><span><span class="burden-line">حصيلة الحدث · <strong>8372</strong> {{copy.top.text9}}</span><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></span></span></span>
-      </a></li>
-      <li class="spine"><a href="person-majid.html">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Detail_Ali_Hassan_al-Majid.jpg" alt="" width="500" height="492" loading="lazy" decoding="async">
-        <span class="spine-text on-dark"><span class="mono">{{person-majid.file_label}}</span><b>{{person-majid.title}}</b>
-          <span class="spine-more"><span><span class="burden-line">حصيلة الحدث · <strong>182000</strong> {{copy.top.text10}}</span><span class="seal"><i class="glyph g-likely" aria-hidden="true"></i><span>مرجح</span></span></span></span></span>
-      </a></li>
-    </ol>
-    <div class="shelf-tools">
-      <a href="people.html">جميع الأشخاص <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <div class="shelf-controls" hidden>
-        <button type="button" aria-label="الملف السابق" aria-controls="shelf-files">→</button>
-        <output dir="ltr">1 / 7</output>
-        <button type="button" aria-label="الملف التالي" aria-controls="shelf-files">←</button>
+  <p class="scene-note">{{copy.top.text11}}</p>
+</section>
+<section class="chain" id="chain">
+  <header class="section-head">
+    <h2>{{copy.chain.text1}}</h2>
+    <p>{{copy.chain.text2}}</p>
+    <label class="chain-picker" hidden>
+      <span>اختر القضية</span>
+      <select name="investigation" aria-controls="investigation">
+        <option value="chain-gaza" id="pick-gaza">{{event-gaza.title}}</option>
+        <option value="chain-syria" id="pick-syria">{{event-syria.title}}</option>
+        <option value="chain-moriscos" id="pick-moriscos">{{event-moriscos.title}}</option>
+        <option value="chain-srebrenica" id="pick-srebrenica">{{event-srebrenica.title}}</option>
+        <option value="chain-baghdad" id="pick-baghdad">{{event-baghdad.title}}</option>
+        <option value="chain-rakhine" id="pick-rakhine">{{event-rakhine.title}}</option>
+      </select>
+    </label>
+  </header>
+  <div id="investigation">
+    <div class="chain-table" id="chain-gaza" role="group" aria-label="{{event-gaza.title}}">
+      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
+        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
+        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
+        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
+      </svg>
+      <figure class="exhibit ex-event"><a href="event-gaza.html">
+        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text3}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Damage_in_Gaza_Strip_during_the_October_2023_-_32.jpg/960px-Damage_in_Gaza_Strip_during_the_October_2023_-_32.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="{{event-gaza.caption}}" width="960" height="686" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <figure class="exhibit ex-actor"><a href="person-netanyahu.html">
+        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-netanyahu.title}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Benjamin_Netanyahu%2C_February_2023.jpg/500px-Benjamin_Netanyahu%2C_February_2023.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="{{person-netanyahu.title}}" width="500" height="728" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <div class="exhibit ex-link">
+        <span class="tag"><span class="mono">03</span>الصلة</span>
+        <p class="card"><span>نوع المسؤولية</span><b>{{person-netanyahu.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
+      </div>
+      <div class="exhibit ex-proof">
+        <span class="tag"><span class="mono">04</span>الدليل</span>
+        <p class="card"><span>أساس الملف</span><b>{{copy.chain.text4}}</b><a href="https://www.aljazeera.com/news/2025/3/2/israel-reneges-on-ceasefire-deal-warns-hamas-of-consequences" target="_blank" rel="noopener">المصدر الأصلي</a></p>
       </div>
     </div>
-    <p class="scene-note">{{copy.top.text11}}</p>
+    <div class="chain-table" id="chain-syria" role="group" aria-label="{{event-syria.title}}">
+      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
+        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
+        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
+        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
+      </svg>
+      <figure class="exhibit ex-event"><a href="event-syria.html">
+        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text5}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ghouta_Zamalka_22-2-2018.jpg/960px-Ghouta_Zamalka_22-2-2018.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="{{event-syria.caption}}" width="960" height="534" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <figure class="exhibit ex-actor"><a href="person-assad.html">
+        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-assad.title}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg/500px-Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="{{person-assad.title}}" width="500" height="666" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <div class="exhibit ex-link">
+        <span class="tag"><span class="mono">03</span>الصلة</span>
+        <p class="card"><span>نوع المسؤولية</span><b>{{person-assad.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
+      </div>
+      <div class="exhibit ex-proof">
+        <span class="tag"><span class="mono">04</span>الدليل</span>
+        <p class="card"><span>أساس الملف</span><b>{{copy.chain.text6}}</b><a href="https://asharq.com/politics/192748/%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%8A%D8%A7%D8%AA-%D9%81%D9%8A-%D8%AF%D9%85%D8%B4%D9%82-%D8%AA%D8%B5%D8%AF%D8%B1-%D8%AD%D9%83%D9%85%D8%A7-%D8%A8%D8%A5%D8%B9%D8%AF%D8%A7%D9%85-%D8%A8%D8%B4%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B3%D8%AF/" target="_blank" rel="noopener">المصدر الأصلي</a></p>
+      </div>
+    </div>
+    <div class="chain-table" id="chain-moriscos" role="group" aria-label="{{event-moriscos.title}}">
+      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
+        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
+        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
+        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
+      </svg>
+      <figure class="exhibit ex-event"><a href="event-moriscos.html">
+        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text7}}</i></span>
+        <span class="print"><img src="https://upload.wikimedia.org/wikipedia/commons/6/66/L%27expulsi%C3%B3_a_Vinaroz._Pere_Oromig_i_Francisco_Peralta.jpg" alt="{{event-moriscos.caption}}" width="886" height="534" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <figure class="exhibit ex-actor"><a href="person-philip.html">
+        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-philip.title}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Felipe_III_de_Espa%C3%B1a.jpg/500px-Felipe_III_de_Espa%C3%B1a.jpg" alt="{{person-philip.title}}" width="500" height="694" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <div class="exhibit ex-link">
+        <span class="tag"><span class="mono">03</span>الصلة</span>
+        <p class="card"><span>نوع المسؤولية</span><b>{{person-philip.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
+      </div>
+      <figure class="exhibit ex-proof"><a href="doc-caracena.html">
+        <span class="tag"><span class="mono">04</span>الدليل<i>{{doc-caracena.title}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg/960px-Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg" alt="{{doc-caracena.title}}" width="960" height="624" loading="lazy" decoding="async"></span>
+      </a></figure>
+    </div>
+    <div class="chain-table" id="chain-srebrenica" role="group" aria-label="{{event-srebrenica.title}}">
+      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
+        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
+        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
+        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
+      </svg>
+      <figure class="exhibit ex-event"><a href="event-srebrenica.html">
+        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text8}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Srebrenica_massacre_memorial_gravestones_2009_1.jpg/960px-Srebrenica_massacre_memorial_gravestones_2009_1.jpg" alt="{{event-srebrenica.caption}}" width="960" height="570" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <figure class="exhibit ex-actor"><a href="person-krstic.html">
+        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-krstic.title}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Radislav_Krstic2013.jpg/500px-Radislav_Krstic2013.jpg" alt="{{person-krstic.title}}" width="500" height="667" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <div class="exhibit ex-link">
+        <span class="tag"><span class="mono">03</span>الصلة</span>
+        <p class="card"><span>نوع المسؤولية</span><b>{{person-krstic.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
+      </div>
+      <div class="exhibit ex-proof">
+        <span class="tag"><span class="mono">04</span>الدليل</span>
+        <p class="card"><span>أساس الملف</span><b>{{copy.chain.text9}}</b><span class="mono" dir="ltr">IT-98-33-A</span><a href="https://www.icty.org/en/case/krstic" target="_blank" rel="noopener">المصدر الأصلي</a></p>
+      </div>
+    </div>
+    <div class="chain-table" id="chain-baghdad" role="group" aria-label="{{event-baghdad.title}}">
+      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
+        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
+        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
+        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
+      </svg>
+      <figure class="exhibit ex-event"><a href="event-baghdad.html">
+        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text10}}</i></span>
+        <span class="print"><img src="assets/ink/event.jpg" alt="{{event-baghdad.caption}}" width="960" height="604" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <figure class="exhibit ex-actor"><a href="person-hulagu.html">
+        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-hulagu.title}}</i></span>
+        <span class="print"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Hulagu_Khan_%28portrait%29._Timurid_genealogy_1405-1409_%28Topkapi_Sarayi_M%C3%BCzesi%2C_H2152%29_f.38b.jpg" alt="{{person-hulagu.title}}" width="246" height="295" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <div class="exhibit ex-link">
+        <span class="tag"><span class="mono">03</span>الصلة</span>
+        <p class="card"><span>نوع المسؤولية</span><b>{{person-hulagu.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
+      </div>
+      <figure class="exhibit ex-proof"><a href="doc-roundcity.html">
+        <span class="tag"><span class="mono">04</span>الدليل<i>{{doc-roundcity.title}}</i></span>
+        <span class="print"><img src="assets/ink/map.png" alt="{{doc-roundcity.title}}" width="960" height="655" loading="lazy" decoding="async"></span>
+      </a></figure>
+    </div>
+    <div class="chain-table" id="chain-rakhine" role="group" aria-label="{{event-rakhine.title}}">
+      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
+        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
+        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
+        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
+      </svg>
+      <figure class="exhibit ex-event"><a href="event-rakhine.html">
+        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text11}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Kutupalong_Refugee_Camp_%28John_Owens-VOA%29.jpg/960px-Kutupalong_Refugee_Camp_%28John_Owens-VOA%29.jpg" alt="{{event-rakhine.caption}}" width="960" height="539" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <figure class="exhibit ex-actor"><a href="person-minaung.html">
+        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-minaung.title}}</i></span>
+        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/President_Min_Aung_Hlaing_2026_%28cropped%29.jpg/500px-President_Min_Aung_Hlaing_2026_%28cropped%29.jpg" alt="{{person-minaung.title}}" width="500" height="667" loading="lazy" decoding="async"></span>
+      </a></figure>
+      <div class="exhibit ex-link">
+        <span class="tag"><span class="mono">03</span>الصلة</span>
+        <p class="card"><span>نوع المسؤولية</span><b>{{person-minaung.resp}}</b><span class="seal"><i class="glyph g-open" aria-hidden="true"></i><span>قيد التحقق</span></span></p>
+      </div>
+      <div class="exhibit ex-proof">
+        <span class="tag"><span class="mono">04</span>الدليل</span>
+        <p class="card"><span>أساس الملف</span><b>{{copy.chain.text12}}</b><a href="https://www.ohchr.org/en/hr-bodies/hrc/myanmar-ffm/index" target="_blank" rel="noopener">المصدر الأصلي</a></p>
+      </div>
+    </div>
   </div>
 </section>
 <section class="impressions" id="seals" aria-labelledby="seals-title">
   <header class="section-head">
     <h2 id="seals-title">كيف تقرأ الختم</h2>
-    <p>لكل معلومة ختم يبين درجة التحقق منها</p>
+    <p>الختم يخصّ المعلومة المجاورة له وحدها</p>
     <a href="method.html#seals">دليل الأختام الستة ←</a>
   </header>
   <ul>
-    <li><span class="seal"><i class="glyph g-claim" aria-hidden="true"></i><span>ادعاء</span></span></li>
-    <li><span class="seal"><i class="glyph g-open" aria-hidden="true"></i><span>قيد التحقق</span></span></li>
-    <li><span class="seal"><i class="glyph g-likely" aria-hidden="true"></i><span>مرجح</span></span></li>
-    <li><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></li>
-    <li><span class="seal"><i class="glyph g-disputed" aria-hidden="true"></i><span>متنازع عليه</span></span></li>
-    <li><span class="seal"><i class="glyph g-refuted" aria-hidden="true"></i><span>مفند</span></span></li>
+    <li><span class="seal"><i class="glyph g-claim" aria-hidden="true"></i><span>ادعاء</span></span><small>لم يُراجع بعد</small></li>
+    <li><span class="seal"><i class="glyph g-open" aria-hidden="true"></i><span>قيد التحقق</span></span><small>مصادر غير مكتملة</small></li>
+    <li><span class="seal"><i class="glyph g-likely" aria-hidden="true"></i><span>مرجح</span></span><small>ترجّحه الأدلة</small></li>
+    <li><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span><small>موثّق بدليل</small></li>
+    <li><span class="seal"><i class="glyph g-disputed" aria-hidden="true"></i><span>متنازع عليه</span></span><small>تختلف فيه المصادر</small></li>
+    <li><span class="seal"><i class="glyph g-refuted" aria-hidden="true"></i><span>مفند</span></span><small>ثبت خطؤه</small></li>
   </ul>
 </section>
+<div class="browse" id="browse">
+  <nav class="browse-nav" aria-label="تصفح الأرشيف">
+    <a href="#now">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M6 8h28v28H8q-2 0-2-2zM34 14h5v19q0 3-3 3h-2M12 15h16M12 21h7v8h-7zM24 22h4m-4 6h4"/>
+        <path class="rubric" d="m34 3 5 5-5 5-5-5z"/>
+      </svg>
+      هذا العصر
+    </a>
+    <a href="#people">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M11 6h25v32H11zM7 11H4v22h3M20 23c-6-8 0-13 4-12 6 1 6 8 2 12l1 2 5 4m-17 0 5-4v-2"/>
+        <path class="rubric" d="m24 27 4 4-4 4-4-4z"/>
+      </svg>
+      الأشخاص
+    </a>
+    <a href="#cases">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M22 5a17 17 0 1 1-12 5M22 11v11l-8 5M9 22h2m22 0h2M22 33v2"/>
+        <path class="rubric" d="m12 3 5 5-5 5-5-5z"/>
+      </svg>
+      عبر الزمن
+    </a>
+  </nav>
 <section class="now" id="now">
   <header class="section-head">
     <h2>{{copy.now.text1}}</h2>
-    <p>{{copy.now.text2}}</p>
+    <a href="cases.html">كل القضايا ←</a>
   </header>
   <div class="docket">
     <article class="open-case">
@@ -142,12 +288,14 @@
           <h3>{{event-gaza.title}}</h3>
           <p class="toll-figure"><small></small><strong>74820</strong><span>قتيلا في غزة</span></p>
           <p class="toll-source"><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span><span>{{copy.now.text3}}</span></p>
-          <ul class="toll-lines"><li><b>21976</b>{{copy.now.text4}}</li><li><b>1125</b>{{copy.now.text5}}</li><li><b>176457</b>{{copy.now.text6}}</li></ul>
           <a class="cta" href="event-gaza.html">افتح ملف الحدث<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="place-credit">{{copy.now.text7}}</p>
       </div>
-      <div class="case-answer">
+      <details class="case-notes">
+        <summary>تفاصيل الحصيلة والأشخاص<span class="vh"> في {{event-gaza.title}}</span></summary>
+        <ul class="toll-lines"><li><b>21976</b>{{copy.now.text4}}</li><li><b>1125</b>{{copy.now.text5}}</li><li><b>176457</b>{{copy.now.text6}}</li></ul>
+        <div class="case-answer">
         <p class="answer-head">من يسأل عنها</p>
         <ul class="accused-list">
         <li class="accused"><a href="person-netanyahu.html">
@@ -170,6 +318,7 @@
           <summary class="answer-head">{{copy.now.text10}}</summary>
           <ul><li><b>ياسر أبو شباب</b><span class="roll-post">{{copy.now.text11}}</span>{{copy.now.text12}}<small><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span>{{copy.now.text13}}</small></li><li><b>غسان الدهيني</b><span class="roll-post">{{copy.now.text14}}</span>{{copy.now.text15}}<small><span class="seal"><i class="glyph g-likely" aria-hidden="true"></i><span>مرجح</span></span>{{copy.now.text16}}</small></li><li><b>حسام الأسطل</b><span class="roll-post">{{copy.now.text17}}</span>{{copy.now.text18}}<small><span class="seal"><i class="glyph g-likely" aria-hidden="true"></i><span>مرجح</span></span>{{copy.now.text19}}</small></li></ul>
         </details>
+      </details>
     </article>
     <article class="open-case is-flipped">
       <div class="case-place on-dark">
@@ -179,12 +328,14 @@
           <h3>{{event-syria.title}}</h3>
           <p class="toll-figure"><small>على الأقل</small><strong>202021</strong><span>{{copy.now.text20}}</span></p>
           <p class="toll-source"><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span><span>{{copy.now.text21}}</span></p>
-          <ul class="toll-lines"><li><b>23146</b>{{copy.now.text22}}</li><li><b>45032</b>{{copy.now.text23}}</li><li><b>160123</b>{{copy.now.text24}}</li><li><b>نحو 7000000</b>{{copy.now.text25}}</li><li><b>6800000</b>نازح داخلها</li></ul>
           <a class="cta" href="event-syria.html">افتح ملف الحدث<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="place-credit">{{copy.now.text26}}</p>
       </div>
-      <div class="case-answer">
+      <details class="case-notes">
+        <summary>تفاصيل الحصيلة والأشخاص<span class="vh"> في {{event-syria.title}}</span></summary>
+        <ul class="toll-lines"><li><b>23146</b>{{copy.now.text22}}</li><li><b>45032</b>{{copy.now.text23}}</li><li><b>160123</b>{{copy.now.text24}}</li><li><b>نحو 7000000</b>{{copy.now.text25}}</li><li><b>6800000</b>نازح داخلها</li></ul>
+        <div class="case-answer">
         <p class="answer-head">من يسأل عنها</p>
         <ul class="accused-list">
         <li class="accused"><a href="person-assad.html">
@@ -200,6 +351,7 @@
           <summary class="answer-head">{{copy.now.text28}}</summary>
           <ul><li><b>ماهر الأسد</b><span class="roll-post">{{copy.now.text29}}</span>{{copy.now.text30}}<small><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span>{{copy.now.text31}}</small></li><li><b>عاطف نجيب</b><span class="roll-post">{{copy.now.text32}}</span>{{copy.now.text33}}<small><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span>{{copy.now.text34}}</small></li><li><b>وسيم الأسد</b><span class="roll-post">{{copy.now.text35}}</span>{{copy.now.text36}}<small><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span>{{copy.now.text37}}</small></li><li><b>أحمد حسون</b><span class="roll-post">{{copy.now.text38}}</span>{{copy.now.text39}}<small><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span>{{copy.now.text40}}</small></li><li><b>أمجد يوسف</b><span class="roll-post">{{copy.now.text41}}</span>{{copy.now.text42}}<small><span class="seal"><i class="glyph g-likely" aria-hidden="true"></i><span>مرجح</span></span>{{copy.now.text43}}</small></li><li><b>{{copy.now.text44}}</b><span class="roll-post">{{copy.now.text45}}</span>{{copy.now.text46}}<small><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span>{{copy.now.text47}}</small></li></ul>
         </details>
+      </details>
     </article>
   </div>
 </section>
@@ -208,48 +360,56 @@
     <h2>من يحمل الوزر؟</h2>
     <p>{{copy.people.text1}}</p>
   </header>
-  <div class="faces" role="tablist" aria-label="ملفات الأشخاص" style="--faces:10">
-    <button class="face ticked" type="button" role="tab" id="face-netanyahu" aria-controls="profile-netanyahu" aria-selected="true">
+  <div id="shelf-files" class="faces" role="tablist" aria-label="ملفات الأشخاص" style="--faces:10">
+    <a class="face ticked" href="#profile-netanyahu" role="tab" id="face-netanyahu" aria-controls="profile-netanyahu" aria-selected="true">
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Benjamin_Netanyahu%2C_February_2023.jpg/500px-Benjamin_Netanyahu%2C_February_2023.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="" width="500" height="728" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-netanyahu.file_label}}</span><b>{{person-netanyahu.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-gallant" aria-controls="profile-gallant" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-gallant" role="tab" id="face-gallant" aria-controls="profile-gallant" aria-selected="false">
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Yoav_Galant_1.jpg/500px-Yoav_Galant_1.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="" width="500" height="777" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-gallant.file_label}}</span><b>{{person-gallant.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-assad" aria-controls="profile-assad" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-assad" role="tab" id="face-assad" aria-controls="profile-assad" aria-selected="false">
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg/500px-Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="" width="500" height="666" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-assad.file_label}}</span><b>{{person-assad.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-minaung" aria-controls="profile-minaung" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-minaung" role="tab" id="face-minaung" aria-controls="profile-minaung" aria-selected="false">
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/President_Min_Aung_Hlaing_2026_%28cropped%29.jpg/500px-President_Min_Aung_Hlaing_2026_%28cropped%29.jpg" alt="" width="500" height="667" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-minaung.file_label}}</span><b>{{person-minaung.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-krstic" aria-controls="profile-krstic" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-krstic" role="tab" id="face-krstic" aria-controls="profile-krstic" aria-selected="false">
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Radislav_Krstic2013.jpg/500px-Radislav_Krstic2013.jpg" alt="" width="500" height="667" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-krstic.file_label}}</span><b>{{person-krstic.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-mladic" aria-controls="profile-mladic" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-mladic" role="tab" id="face-mladic" aria-controls="profile-mladic" aria-selected="false">
       <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Evstafiev-ratko-mladic-1993-w.jpg" alt="" width="376" height="500" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-mladic.file_label}}</span><b>{{person-mladic.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-karadzic" aria-controls="profile-karadzic" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-karadzic" role="tab" id="face-karadzic" aria-controls="profile-karadzic" aria-selected="false">
       <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Evstafiev-Radovan_Karadzic_3MAR94.jpg" alt="" width="393" height="500" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-karadzic.file_label}}</span><b>{{person-karadzic.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-majid" aria-controls="profile-majid" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-majid" role="tab" id="face-majid" aria-controls="profile-majid" aria-selected="false">
       <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Detail_Ali_Hassan_al-Majid.jpg" alt="" width="500" height="492" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-majid.file_label}}</span><b>{{person-majid.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-philip" aria-controls="profile-philip" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-philip" role="tab" id="face-philip" aria-controls="profile-philip" aria-selected="false">
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Felipe_III_de_Espa%C3%B1a.jpg/500px-Felipe_III_de_Espa%C3%B1a.jpg" alt="" width="500" height="694" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-philip.file_label}}</span><b>{{person-philip.title}}</b></span>
-    </button>
-    <button class="face ticked" type="button" role="tab" id="face-hulagu" aria-controls="profile-hulagu" aria-selected="false">
+    </a>
+    <a class="face ticked" href="#profile-hulagu" role="tab" id="face-hulagu" aria-controls="profile-hulagu" aria-selected="false">
       <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Hulagu_Khan_%28portrait%29._Timurid_genealogy_1405-1409_%28Topkapi_Sarayi_M%C3%BCzesi%2C_H2152%29_f.38b.jpg" alt="" width="246" height="295" loading="lazy" decoding="async">
       <span class="face-text"><span class="mono">{{person-hulagu.file_label}}</span><b>{{person-hulagu.title}}</b></span>
-    </button>
+    </a>
   </div>
+  <div class="shelf-tools">
+      <a href="people.html">جميع الأشخاص <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="shelf-controls" hidden>
+        <button type="button" aria-label="الملف السابق" aria-controls="shelf-files">→</button>
+        <output dir="ltr">1 / 10</output>
+        <button type="button" aria-label="الملف التالي" aria-controls="shelf-files">←</button>
+      </div>
+    </div>
   <div class="profiles">
     <article class="profile" id="profile-netanyahu" role="tabpanel" aria-labelledby="face-netanyahu">
       <figure class="profile-face">
@@ -319,7 +479,7 @@
       <div class="profile-text">
         <p class="profile-id"><span class="mono">{{person-assad.file_label}}</span><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
         <h3>{{person-assad.title}}</h3>
-        
+
         <dl class="facts">
           <dt>المنصب</dt><dd>{{person-assad.role}}</dd>
           <dt>الجهة</dt><dd>{{person-assad.inst}}</dd>
@@ -469,7 +629,7 @@
       <div class="profile-text">
         <p class="profile-id"><span class="mono">{{person-majid.file_label}}</span><span class="seal"><i class="glyph g-likely" aria-hidden="true"></i><span>مرجح</span></span></p>
         <h3>{{person-majid.title}}</h3>
-        
+
         <dl class="facts">
           <dt>المنصب</dt><dd>{{person-majid.role}}</dd>
           <dt>الجهة</dt><dd>{{person-majid.inst}}</dd>
@@ -552,29 +712,6 @@
       </a></figure>
     </article>
   </div>
-</section>
-<section id="topics" class="topics">
-  <header class="section-head"><h2>دفاتر الأرشيف</h2><p>{{copy.topics.text1}}</p></header>
-  <nav aria-label="دفاتر الأرشيف">
-    <a href="book-women.html"><span class="mono">01</span>
-      {{cover.women}}
-      {{copy.topics.text2}}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="book-voices.html"><span class="mono">02</span>
-      {{cover.voices}}
-      أصوات الناجيات<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="book-children.html"><span class="mono">03</span>
-      {{cover.children}}
-      {{copy.topics.text3}}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="book-memory.html"><span class="mono">04</span>
-      {{cover.memory}}
-      {{copy.topics.text4}}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="book-standards.html"><span class="mono">05</span>
-      {{cover.standards}}
-      {{copy.topics.text5}}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="book-mizan.html"><span class="mono">06</span>
-      {{cover.mizan}}
-      الميزان<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </nav>
 </section>
 <section id="cases" aria-labelledby="cases-title">
   <header class="section-head history">
@@ -659,168 +796,19 @@
     </div>
   </article>
 </section>
-<section class="chain" id="chain">
-  <header class="section-head">
-    <h2>{{copy.chain.text1}}</h2>
-    <p>{{copy.chain.text2}}</p>
-  </header>
-  <div class="chain-pick" role="tablist" aria-label="أحداث لها سلسلة في العينة"><button type="button" role="tab" id="pick-gaza" aria-controls="chain-gaza" aria-selected="true">{{event-gaza.title}}<span class="mono">{{event-gaza.file_label}}</span></button><button type="button" role="tab" id="pick-syria" aria-controls="chain-syria" aria-selected="false">{{event-syria.title}}<span class="mono">{{event-syria.file_label}}</span></button><button type="button" role="tab" id="pick-moriscos" aria-controls="chain-moriscos" aria-selected="false">{{event-moriscos.title}}<span class="mono">{{event-moriscos.file_label}}</span></button><button type="button" role="tab" id="pick-srebrenica" aria-controls="chain-srebrenica" aria-selected="false">{{event-srebrenica.title}}<span class="mono">{{event-srebrenica.file_label}}</span></button><button type="button" role="tab" id="pick-baghdad" aria-controls="chain-baghdad" aria-selected="false">{{event-baghdad.title}}<span class="mono">{{event-baghdad.file_label}}</span></button><button type="button" role="tab" id="pick-rakhine" aria-controls="chain-rakhine" aria-selected="false">{{event-rakhine.title}}<span class="mono">{{event-rakhine.file_label}}</span></button></div>
-    <div class="chain-table" id="chain-gaza" role="tabpanel" aria-labelledby="pick-gaza">
-      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
-        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
-        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
-        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
-      </svg>
-      <figure class="exhibit ex-event"><a href="event-gaza.html">
-        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text3}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Damage_in_Gaza_Strip_during_the_October_2023_-_32.jpg/960px-Damage_in_Gaza_Strip_during_the_October_2023_-_32.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="{{event-gaza.caption}}" width="960" height="686" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <figure class="exhibit ex-actor"><a href="person-netanyahu.html">
-        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-netanyahu.title}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Benjamin_Netanyahu%2C_February_2023.jpg/500px-Benjamin_Netanyahu%2C_February_2023.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="{{person-netanyahu.title}}" width="500" height="728" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <div class="exhibit ex-link">
-        <span class="tag"><span class="mono">03</span>الصلة</span>
-        <p class="card"><span>نوع المسؤولية</span><b>{{person-netanyahu.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
-      </div>
-      <div class="exhibit ex-proof">
-        <span class="tag"><span class="mono">04</span>الدليل</span>
-        <p class="card"><span>أساس الملف</span><b>{{copy.chain.text4}}</b><a href="https://www.aljazeera.com/news/2025/3/2/israel-reneges-on-ceasefire-deal-warns-hamas-of-consequences" target="_blank" rel="noopener">المصدر الأصلي</a></p>
-      </div>
-    </div>
-    <div class="chain-table" id="chain-syria" role="tabpanel" aria-labelledby="pick-syria">
-      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
-        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
-        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
-        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
-      </svg>
-      <figure class="exhibit ex-event"><a href="event-syria.html">
-        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text5}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ghouta_Zamalka_22-2-2018.jpg/960px-Ghouta_Zamalka_22-2-2018.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="{{event-syria.caption}}" width="960" height="534" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <figure class="exhibit ex-actor"><a href="person-assad.html">
-        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-assad.title}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg/500px-Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="{{person-assad.title}}" width="500" height="666" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <div class="exhibit ex-link">
-        <span class="tag"><span class="mono">03</span>الصلة</span>
-        <p class="card"><span>نوع المسؤولية</span><b>{{person-assad.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
-      </div>
-      <div class="exhibit ex-proof">
-        <span class="tag"><span class="mono">04</span>الدليل</span>
-        <p class="card"><span>أساس الملف</span><b>{{copy.chain.text6}}</b><a href="https://asharq.com/politics/192748/%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%8A%D8%A7%D8%AA-%D9%81%D9%8A-%D8%AF%D9%85%D8%B4%D9%82-%D8%AA%D8%B5%D8%AF%D8%B1-%D8%AD%D9%83%D9%85%D8%A7-%D8%A8%D8%A5%D8%B9%D8%AF%D8%A7%D9%85-%D8%A8%D8%B4%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B3%D8%AF/" target="_blank" rel="noopener">المصدر الأصلي</a></p>
-      </div>
-    </div>
-    <div class="chain-table" id="chain-moriscos" role="tabpanel" aria-labelledby="pick-moriscos">
-      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
-        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
-        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
-        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
-      </svg>
-      <figure class="exhibit ex-event"><a href="event-moriscos.html">
-        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text7}}</i></span>
-        <span class="print"><img src="https://upload.wikimedia.org/wikipedia/commons/6/66/L%27expulsi%C3%B3_a_Vinaroz._Pere_Oromig_i_Francisco_Peralta.jpg" alt="{{event-moriscos.caption}}" width="886" height="534" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <figure class="exhibit ex-actor"><a href="person-philip.html">
-        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-philip.title}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Felipe_III_de_Espa%C3%B1a.jpg/500px-Felipe_III_de_Espa%C3%B1a.jpg" alt="{{person-philip.title}}" width="500" height="694" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <div class="exhibit ex-link">
-        <span class="tag"><span class="mono">03</span>الصلة</span>
-        <p class="card"><span>نوع المسؤولية</span><b>{{person-philip.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
-      </div>
-      <figure class="exhibit ex-proof"><a href="doc-caracena.html">
-        <span class="tag"><span class="mono">04</span>الدليل<i>{{doc-caracena.title}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg/960px-Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg" alt="{{doc-caracena.title}}" width="960" height="624" loading="lazy" decoding="async"></span>
-      </a></figure>
-    </div>
-    <div class="chain-table" id="chain-srebrenica" role="tabpanel" aria-labelledby="pick-srebrenica">
-      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
-        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
-        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
-        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
-      </svg>
-      <figure class="exhibit ex-event"><a href="event-srebrenica.html">
-        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text8}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Srebrenica_massacre_memorial_gravestones_2009_1.jpg/960px-Srebrenica_massacre_memorial_gravestones_2009_1.jpg" alt="{{event-srebrenica.caption}}" width="960" height="570" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <figure class="exhibit ex-actor"><a href="person-krstic.html">
-        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-krstic.title}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Radislav_Krstic2013.jpg/500px-Radislav_Krstic2013.jpg" alt="{{person-krstic.title}}" width="500" height="667" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <div class="exhibit ex-link">
-        <span class="tag"><span class="mono">03</span>الصلة</span>
-        <p class="card"><span>نوع المسؤولية</span><b>{{person-krstic.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
-      </div>
-      <div class="exhibit ex-proof">
-        <span class="tag"><span class="mono">04</span>الدليل</span>
-        <p class="card"><span>أساس الملف</span><b>{{copy.chain.text9}}</b><span class="mono" dir="ltr">IT-98-33-A</span><a href="https://www.icty.org/en/case/krstic" target="_blank" rel="noopener">المصدر الأصلي</a></p>
-      </div>
-    </div>
-    <div class="chain-table" id="chain-baghdad" role="tabpanel" aria-labelledby="pick-baghdad">
-      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
-        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
-        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
-        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
-      </svg>
-      <figure class="exhibit ex-event"><a href="event-baghdad.html">
-        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text10}}</i></span>
-        <span class="print"><img src="assets/ink/event.jpg" alt="{{event-baghdad.caption}}" width="960" height="604" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <figure class="exhibit ex-actor"><a href="person-hulagu.html">
-        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-hulagu.title}}</i></span>
-        <span class="print"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Hulagu_Khan_%28portrait%29._Timurid_genealogy_1405-1409_%28Topkapi_Sarayi_M%C3%BCzesi%2C_H2152%29_f.38b.jpg" alt="{{person-hulagu.title}}" width="246" height="295" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <div class="exhibit ex-link">
-        <span class="tag"><span class="mono">03</span>الصلة</span>
-        <p class="card"><span>نوع المسؤولية</span><b>{{person-hulagu.resp}}</b><span class="seal"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span></span></p>
-      </div>
-      <figure class="exhibit ex-proof"><a href="doc-roundcity.html">
-        <span class="tag"><span class="mono">04</span>الدليل<i>{{doc-roundcity.title}}</i></span>
-        <span class="print"><img src="assets/ink/map.png" alt="{{doc-roundcity.title}}" width="960" height="655" loading="lazy" decoding="async"></span>
-      </a></figure>
-    </div>
-    <div class="chain-table" id="chain-rakhine" role="tabpanel" aria-labelledby="pick-rakhine">
-      <svg class="thread" viewBox="0 0 1296 640" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M842 166 C800 166 790 236 745 236"/>
-        <path pathLength="1" d="M525 236 C470 236 470 128 415 128"/>
-        <circle cx="842" cy="166" r="4.5"/><circle cx="745" cy="236" r="4.5"/><circle cx="525" cy="236" r="4.5"/>
-        <circle cx="415" cy="128" r="4.5"/><circle cx="240" cy="215" r="4.5"/><circle cx="300" cy="318" r="4.5"/>
-      </svg>
-      <figure class="exhibit ex-event"><a href="event-rakhine.html">
-        <span class="tag"><span class="mono">01</span>الواقعة<i>{{copy.chain.text11}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Kutupalong_Refugee_Camp_%28John_Owens-VOA%29.jpg/960px-Kutupalong_Refugee_Camp_%28John_Owens-VOA%29.jpg" alt="{{event-rakhine.caption}}" width="960" height="539" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <figure class="exhibit ex-actor"><a href="person-minaung.html">
-        <span class="tag"><span class="mono">02</span>الشخص<i>{{person-minaung.title}}</i></span>
-        <span class="print"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/President_Min_Aung_Hlaing_2026_%28cropped%29.jpg/500px-President_Min_Aung_Hlaing_2026_%28cropped%29.jpg" alt="{{person-minaung.title}}" width="500" height="667" loading="lazy" decoding="async"></span>
-      </a></figure>
-      <div class="exhibit ex-link">
-        <span class="tag"><span class="mono">03</span>الصلة</span>
-        <p class="card"><span>نوع المسؤولية</span><b>{{person-minaung.resp}}</b><span class="seal"><i class="glyph g-open" aria-hidden="true"></i><span>قيد التحقق</span></span></p>
-      </div>
-      <div class="exhibit ex-proof">
-        <span class="tag"><span class="mono">04</span>الدليل</span>
-        <p class="card"><span>أساس الملف</span><b>{{copy.chain.text12}}</b><a href="https://www.ohchr.org/en/hr-bodies/hrc/myanmar-ffm/index" target="_blank" rel="noopener">المصدر الأصلي</a></p>
-      </div>
-    </div>
-</section>
+</div>
 <section class="papers" id="documents">
-  <div class="papers-band"><img src="assets/derived/table-1920.jpg" alt="" width="1920" height="409" loading="lazy" decoding="async"></div>
   <header class="section-head on-dark">
     <h2>{{copy.documents.text1}}</h2>
-    <p>{{copy.documents.text2}}</p>
+    <a href="documents.html">مكتبة الوثائق ←</a>
   </header>
   <article class="paper-lead on-dark">
     <div class="paper-meta">
       <span class="mono">{{doc-caracena.file_label}}</span>
       <h3>{{doc-caracena.title}}</h3>
       <p>{{doc-caracena.what}}</p>
+      <p class="letter-hint">حرّك العدسة فوق السطور لقراءة خطّ الرسالة</p>
+      <details class="letter-info"><summary>بيانات الحفظ وحقوق الصورة</summary>
       <dl class="facts">
         <dt>التاريخ</dt><dd>1609</dd>
         <dt>اللغة</dt><dd>القطلانية</dd>
@@ -828,13 +816,22 @@
         <dt>تثبت صلة</dt><dd><a href="person-philip.html">{{person-philip.title}}</a> بحدث <a href="event-moriscos.html">{{event-moriscos.title}}</a></dd>
         <dt>حقوق الصورة</dt><dd>{{copy.documents.text3}}</dd>
       </dl>
+      </details>
       <a class="cta" href="doc-caracena.html">{{copy.documents.text4}}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <button type="button" class="open-viewer" hidden>{{copy.documents.text5}}</button>
     </div>
-    <figure class="sheet">
+    <div class="document-plate">
+      <figure class="sheet">
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg/1920px-Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg" alt="{{doc-caracena.title}}" width="1920" height="1247" loading="lazy" decoding="async">
       <span class="loupe" style="background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg/1920px-Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg')" aria-hidden="true"></span>
     </figure>
+      <div class="plate-caption">
+        <p>رسالة تبليغ · <bdi>1609</bdi></p>
+        <button type="button" class="open-viewer" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8m-4-4v8"/></svg>
+          {{copy.documents.text5}}
+        </button>
+      </div>
+    </div>
   </article>
   <dialog class="viewer" aria-label="عارض الوثائق">
     <div class="viewer-tools">
@@ -848,35 +845,20 @@
     <p role="status"></p>
     {{tour}}
   </dialog>
-  <div class="paper-spread on-dark">
-    <figure class="paper paper-map"><a href="doc-roundcity.html">
-      <img src="assets/ink/map.png" alt="{{doc-roundcity.title}}" width="1280" height="873" loading="lazy" decoding="async">
-      <figcaption><span class="mono">{{doc-roundcity.file_label}}</span><b>{{doc-roundcity.title}}</b>{{copy.documents.text6}}</figcaption>
-    </a></figure>
-    <figure class="paper paper-page"><a href="doc-baghdad1258.html">
-      <img src="assets/ink/siege.jpg" alt="{{doc-baghdad1258.title}}" width="960" height="721" loading="lazy" decoding="async">
-      <figcaption><span class="mono">{{doc-baghdad1258.file_label}}</span><b>{{doc-baghdad1258.title}}</b>{{copy.documents.text7}}</figcaption>
-    </a></figure>
-    <figure class="paper paper-book"><a href="doc-memorable.html">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Memorable_expulsion_y_iustissimo_destierro.jpg" alt="{{doc-memorable.title}}" width="500" height="700" loading="lazy" decoding="async">
-      <figcaption><span class="mono">{{doc-memorable.file_label}}</span><b>{{doc-memorable.title}}</b>{{copy.documents.text8}}</figcaption>
-    </a></figure>
-  </div>
+</section>
+<section id="topics" class="topics">
+  <header class="section-head"><h2>دفاتر الأرشيف</h2><a href="readings.html">كل الدفاتر ←</a></header>
+  <nav aria-label="دفاتر الأرشيف">
+    <a href="book-women.html"><span class="volume"><span class="mono">01</span>{{cover.women}}</span><span class="book-caption"><b>{{copy.topics.text2}}</b><span>الانتهاكات كما ترويها النساء الناجيات</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="book-voices.html"><span class="volume"><span class="mono">02</span>{{cover.voices}}</span><span class="book-caption"><b>أصوات الناجيات</b><span>شهادات تختار متى تقرأها</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="book-children.html"><span class="volume"><span class="mono">03</span>{{cover.children}}</span><span class="book-caption"><b>{{copy.topics.text3}}</b><span>الأطفال وراء الأرقام ومصادرها</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="book-memory.html"><span class="volume"><span class="mono">04</span>{{cover.memory}}</span><span class="book-caption"><b>{{copy.topics.text4}}</b><span>بين الرواية وما ثبت من أحداثها</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="book-standards.html"><span class="volume"><span class="mono">05</span>{{cover.standards}}</span><span class="book-caption"><b>{{copy.topics.text5}}</b><span>مقارنة بين المواقف والأفعال</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="book-mizan.html"><span class="volume"><span class="mono">06</span>{{cover.mizan}}</span><span class="book-caption"><b>الميزان</b><span>المبادئ التي تحكم قراءة الوقائع</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
 </section>
 </main>
-<footer class="proto-end">
-  <div><a href="#top"><img width="104" height="56" src="assets/logo/awzar-ar-white.svg" alt="أوزار"></a>
-    <p>{{copy.documents.text9}}</p></div>
-  <nav aria-label="استكشف الأرشيف"><a href="#now">هذا العصر</a><a href="people.html">الأشخاص</a><a href="cases.html">القضايا</a><a href="#chain">الأدلة</a><a href="documents.html">الوثائق</a><a href="readings.html">الدفاتر</a><a href="method.html">المنهج</a></nav>
-  <nav aria-label="المنهج والحقوق">
-    <a href="method.html#chain">حدود الدليل</a>
-    <a href="method.html#seals">أختام التحقّق</a>
-    <a href="method.html#protect">حماية الناجين</a>
-    <a href="sources.html">{{copy.documents.text10}}</a><a href="corrections.html">{{copy.documents.text11}}</a>
-    <a href="search.html">فهرس الأرشيف</a>
-  </nav>
-  <div class="end-note"><p>{{copy.documents.text12}}</p><a href="#top">{{copy.documents.text13}}</a></div>
-</footer>
+{{footer}}
 {{signature}}
 <script src="assets/finish.js?v=2" defer></script>
 <script src="assets/ink.js?v=2" defer></script>

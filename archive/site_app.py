@@ -72,9 +72,16 @@ def render(slug, root=ROOT, records=None):
             return template('baghdad_path').replace('href="'+slug+'.html"', 'aria-current="page" href="'+slug+'.html"')
         if name in ('svg', 'tour'):
             return template(name)
-        if name in ('header','footer'):
-            if name=='footer' and page['active'] not in ('sources.html','corrections.html'):
-                return template(name)
+        if name == 'footer':
+            values = read(source/'footer.json').copy()
+            home = slug == 'index'
+            values.update(home='#top' if home else 'index.html',
+                          start='#top' if home else '#page-start',
+                          prefix='' if home else 'index.html')
+            footer = TOKEN.sub(lambda m: escape(values[m[1]]), template(name))
+            link = 'href="'+slug+'.html"'
+            return footer.replace(link, link+' aria-current="page"', 1)
+        if name == 'header':
             link = 'href="'+escape(page['active'])+'"'
             return template(name).replace(link,link+' aria-current="page"',1) if page['active'] else template(name)
         if name=='results':

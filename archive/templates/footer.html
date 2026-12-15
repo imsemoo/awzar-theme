@@ -1,13 +1,33 @@
-<footer class="proto-end">
-  <div><a href="index.html"><img width="104" height="56" src="assets/logo/awzar-ar-white.svg" alt="أوزار"></a>
-    <p>أرشيف مستقل يوثّق الجرائم ضد المسلمين، من الواقعة إلى الدليل.</p></div>
-  <nav aria-label="استكشف الأرشيف"><a href="index.html#now">هذا العصر</a><a href="people.html">الأشخاص</a><a href="cases.html">القضايا</a><a href="index.html#chain">الأدلة</a><a href="documents.html">الوثائق</a><a href="readings.html">الدفاتر</a><a href="method.html">المنهج</a></nav>
-  <nav aria-label="المنهج والحقوق">
-    <a href="method.html#chain">حدود الدليل</a>
-    <a href="method.html#seals">أختام التحقّق</a>
-    <a href="method.html#protect">حماية الناجين</a>
-    <a href="sources.html">المصادر والحقوق</a><a href="corrections.html">التصحيحات وحق الرد</a>
-    <a href="search.html">فهرس الأرشيف</a>
-  </nav>
-  <div class="end-note"><p>مصادر الصور وحقوق استخدامها مبيّنة في ملفاتها.</p><a href="#page-start">العودة للأعلى ↑</a></div>
+<footer class="colophon" id="footer">
+  <div class="colophon-inner">
+    <div class="colophon-brand">
+      <a href="{{home}}"><img src="assets/logo/awzar-ar-white.svg" width="208" height="112" alt="أوزار"></a>
+      <p>{{description}}</p>
+      <div class="colophon-paths"><a href="search.html">فهرس الأرشيف</a><a href="{{prefix}}#now">هذا العصر</a></div>
+    </div>
+    <nav aria-labelledby="end-index">
+      <h2 id="end-index">تصفّح الأرشيف</h2>
+      <a href="people.html">الأشخاص</a>
+      <a href="cases.html">القضايا</a>
+      <a href="documents.html">الوثائق</a>
+      <a href="readings.html">الدفاتر</a>
+    </nav>
+    <nav aria-labelledby="end-method">
+      <h2 id="end-method">كيف نتحقّق</h2>
+      <a href="{{prefix}}#chain">سلسلة الإثبات</a>
+      <a href="method.html#seals">أختام التحقّق</a>
+      <a href="method.html#chain">حدود الدليل</a>
+      <a href="method.html">المنهج كاملًا</a>
+    </nav>
+    <nav aria-labelledby="end-rights">
+      <h2 id="end-rights">الحقوق والمراجعة</h2>
+      <a href="method.html#protect">حماية الناجين</a>
+      <a href="sources.html">{{sources}}</a>
+      <a href="corrections.html">{{corrections}} <span aria-hidden="true">←</span></a>
+    </nav>
+  </div>
+  <div class="colophon-base">
+    <p>{{rights}}</p>
+    <a href="{{start}}">{{back}}</a>
+  </div>
 </footer>
