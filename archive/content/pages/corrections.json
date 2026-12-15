@@ -1,0 +1,41 @@
+{
+  "active": "corrections.html",
+  "sections": {
+    "page": {
+      "text1": "التصحيحات وحق الرد | أوزار",
+      "text2": "انتقل إلى المحتوى",
+      "text3": "التصحيحات وحق الرد",
+      "text4": "حدّد المعلومة موضع المراجعة واقترح تصحيحًا يسهل التحقّق منه.",
+      "text5": "هذه أداة لإعداد مسودة على جهازك فقط. لا تُرسل البيانات إلى الأرشيف، ولم تُفعّل قناة الاستقبال بعد. تجنّب إدراج معلومات شخصية أو بيانات قد تكشف هوية شاهد.",
+      "text6": "اقرأ منهج المراجعة وحق الرد ←",
+      "text7": "ش-00201 · {{person-netanyahu.title}}",
+      "text8": "ش-00202 · {{person-gallant.title}}",
+      "text9": "ش-00176 · {{person-assad.title}}",
+      "text10": "ش-00033 · {{person-krstic.title}}",
+      "text11": "ش-00031 · {{person-karadzic.title}}",
+      "text12": "ش-00032 · {{person-mladic.title}}",
+      "text13": "ش-00058 · {{person-majid.title}}",
+      "text14": "ش-00140 · {{person-minaung.title}}",
+      "text15": "ش-00007 · {{person-philip.title}}",
+      "text16": "ش-00001 · {{person-hulagu.title}}",
+      "text17": "ح-00201 · {{event-gaza.title}}",
+      "text18": "ح-00176 · {{event-syria.title}}",
+      "text19": "ح-00031 · {{event-srebrenica.title}}",
+      "text20": "ح-00058 · {{event-anfal.title}}",
+      "text21": "ح-00059 · {{event-halabja.title}}",
+      "text22": "ح-00140 · {{event-rakhine.title}}",
+      "text23": "ح-00007 · {{event-moriscos.title}}",
+      "text24": "ح-00001 · {{event-baghdad.title}}",
+      "text25": "و-00007 · {{doc-caracena.title}}",
+      "text26": "و-00008 · {{doc-memorable.title}}",
+      "text27": "و-00002 · {{doc-roundcity.title}}",
+      "text28": "و-00003 · {{doc-baghdad1258.title}}",
+      "text29": "موضوع آخر أو دفتر",
+      "text30": "النص أو المعلومة موضع المراجعة",
+      "text31": "التصحيح المقترح أو الرد",
+      "text32": "المصدر أو المرجع",
+      "text33": "حفظ المسودة على الجهاز",
+      "text34": "يلزم تفعيل JavaScript لإعداد المسودة المحلية."
+    }
+  }
+}

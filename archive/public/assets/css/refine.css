@@ -1,0 +1,43 @@
+/* R4.1 shared navigation and reading */
+.proto-end img { background: transparent; }
+.r4 .site-head .brand img { background: transparent; }
+.r4 .crumbs a, .r4 .credit { display: inline-block; padding-block: .25rem; }
+.r4 .p-hero figcaption { font-size: .95rem; }
+.r4 .p-sec .sec-lede { line-height: 1.75; }
+.r4 .status, .r4 .p-hero .kind-tag { font-size: .9rem; }
+.r4 .p-rail nav a[aria-current="true"] { background: #eef1f5; }
+.mobile-name:empty, .desktop-name:empty, .jump { display: none; }
+#criteria { display: grid; gap: 1.25rem; }
+.filter-controls { display: flex; flex-wrap: wrap; gap: .8rem; }
+.filter-controls button { color: white; background: var(--ink); border: 0; padding: .55rem .9rem; min-height: 44px; font: inherit; cursor: pointer; }
+.filter-controls .clear-filters { background: transparent; color: var(--seal); text-decoration: underline; }
+.filter-controls button:first-child, .filter-controls:has(.clear-filters[hidden]) { display: none; }
+.selection { display: block; color: var(--ink); font-weight: 700; }
+.r4 .idx-filters { gap: .85rem; }
+@media (max-width: 1100px) {
+  .jump, .r4-readings .jump { display: block; }
+  .r4 .p-rail nav { display: none; }
+  .r4 .p-rail:not(:has(> :not(nav))) { display: none; }
+}
+.r4-readings .jump { display: block; }
+.jump { position: sticky; top: 64px; z-index: 32; background: #eef1f5; color: var(--ink); padding-inline: var(--pad); box-shadow: 0 1px 0 #c8d1de; }
+.jump summary { cursor: pointer; padding-block: .65rem; font-weight: 700; }
+.jump nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1rem; max-height: 55dvh; overflow: auto; }
+.jump nav a { padding-block: .65rem; border-top: 1px solid #c8d1de; color: var(--ink); text-decoration: none; }
+.jump nav a:hover { color: var(--seal); }
+.r4:has(.jump) main section[id] { scroll-margin-top: 2rem; }
+@media (max-width: 760px) {
+  .mobile-name h1 { font-size: clamp(1.85rem,8vw,2.45rem); margin-block: 1rem; line-height: 1.28; text-wrap: balance; }
+  .r4 .p-hero :is(.d-hero-grid,.e-hero-grid,.p-hero-grid) { margin-block-start: 0; gap: 1rem; }
+  .r4 .p-id .eyebrow { display: none; }
+  .r4 .p-top { gap: .8rem; }
+  .r4 .p-hero .p-portrait { align-items: center; }
+  .r4 .p-hero .p-lede { margin-block-start: .5rem; }
+  .filter-controls:has(.clear-filters[hidden]), .filter-controls { display: flex; }
+  .filter-controls button:first-child { display: block; }
+  .idx-filters:not(.expanded) #criteria { display: none; }
+  .r4 #criteria .idx-group { display: flex; flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+  #criteria .idx-group p { flex-basis: 100%; }
+  .r4 .idx-filters { position: static; }
+  .r4 .idx-body { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
+}

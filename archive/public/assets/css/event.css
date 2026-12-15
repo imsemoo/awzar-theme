@@ -1,0 +1,157 @@
+/* AWZAR event file page. Loaded after d1.css and person.css, whose shell, rail, ledger,
+   timeline, evidence cards, sources and related cards it reuses. Only what an event adds is here:
+   the header led by the photo and the count, the count block, and the list of who is responsible. */
+
+/* ---------- file header: the place first, then the number ---------- */
+.e-hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.75rem, 4vw, 4rem); align-items: start; margin-block-start: 2.75rem; }
+.e-hero .p-id h1 { font-size: clamp(2.4rem, 4.8vw, 4.25rem); }
+.e-photo { position: relative; background: var(--card); border: 1px solid var(--carton-dark); padding: .75rem; }
+.e-photo img { width: 100%; height: clamp(18rem, 34vw, 30rem); object-fit: cover; }
+.e-photo .kind-tag { position: absolute; inset-block-start: 1.5rem; inset-inline-start: 1.5rem; }
+.e-photo figcaption { display: grid; gap: .2rem; margin-block-start: .6rem; font-size: .85rem; color: var(--muted); }
+.e-count { margin-block-start: 1.75rem; background: var(--ink); color: var(--ink-soft); }
+.e-count p { padding: 1.4rem 1.5rem 1.3rem; color: #fff; font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.e-count dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block-start: 1px solid rgb(255 255 255 / .16); }
+.e-count dl div { display: grid; gap: .3rem; padding: .85rem 1.5rem 1rem; }
+.e-count dl div + div { border-inline-start: 1px solid rgb(255 255 255 / .16); }
+.e-count dt { font-size: .8rem; }
+.seal-line { display: inline-flex; align-items: center; gap: .4rem; color: #fff; font-weight: 700; white-space: nowrap; }
+.seal-line .glyph { flex: none; color: #fff; }
+.seal-line.s-est .glyph { color: var(--seal-light); }
+.e-count dd b { color: #fff; font-size: 1.25rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.e-hero .p-facts { margin-block-end: 0; }
+.js .e-photo img { animation: unveil .9s var(--ease) both; }
+
+/* ---------- 02 the count ---------- */
+.count-lead { display: grid; gap: .9rem; padding: 1.5rem 1.6rem 1.4rem; margin-block-end: .75rem; background: var(--card); border: 1px solid var(--carton-dark); border-block-start: 3px solid var(--ink); }
+.count-text { color: var(--ink); font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 800; line-height: 1.45; text-wrap: balance; }
+.count-src { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding-block-start: .9rem; border-block-start: 1px solid var(--rule); font-size: .9rem; }
+.e-toll dl { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+
+/* ---------- 03 who carries it ---------- */
+.resp-list { display: grid; gap: .75rem; }
+.resp-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1.15fr) minmax(0, 1.5fr) minmax(0, 1fr) 2.75rem; gap: 1.25rem; align-items: center; padding: .6rem; background: var(--card); border: 1px solid var(--carton-dark); text-decoration: none; transition: border-color .2s, translate .3s var(--ease), box-shadow .3s var(--ease); }
+.resp-row img { width: 5.5rem; height: 6.9rem; object-fit: cover; object-position: 50% 18%; filter: grayscale(.5); transition: filter .25s; }
+.resp-row > span { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; min-width: 0; }
+.resp-row small { font-size: .78rem; color: var(--muted); line-height: 1.45; }
+.resp-who b { color: var(--ink); font-size: 1.25rem; line-height: 1.3; }
+.resp-link > span:last-child { color: var(--ink); font-weight: 500; line-height: 1.5; }
+.resp-verdict b { color: var(--ink); font-size: 1.2rem; font-weight: 800; line-height: 1.3; }
+.resp-verdict b.none { color: var(--muted); font-size: .95rem; font-weight: 500; }
+.resp-row .resp-go { align-self: stretch; align-items: center; justify-content: center; border-inline-start: 1px solid var(--rule); color: var(--ink); }
+.resp-go .ico { width: 1.2rem; height: 1.2rem; transition: translate .25s var(--ease); }
+@media (hover: hover) {
+  .resp-row:hover { border-color: var(--ink); translate: 0 -.2rem; box-shadow: 0 1.25rem 2rem -1.5rem rgb(20 33 61 / .5); }
+  .resp-row:hover img { filter: none; }
+  .resp-row:hover .resp-go .ico { translate: -.3rem 0; }
+}
+
+@media (max-width: 1100px) {
+  .e-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .e-photo { order: -1; }
+  .resp-row { grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1.3fr) 2.75rem; }
+  .resp-verdict { grid-column: 2 / 4; padding-block-start: .6rem; border-block-start: 1px solid var(--rule); align-self: stretch; }
+}
+@media (max-width: 760px) {
+  .e-photo img { height: 14rem; }
+  .e-count dl { grid-template-columns: minmax(0, 1fr); }
+  .e-count dl div { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: .7rem; }
+  .e-count dl div + div { border-inline-start: 0; border-block-start: 1px solid rgb(255 255 255 / .16); }
+  .resp-row { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .5rem .9rem; align-items: start; }
+  .resp-row img { width: 4.5rem; height: 5.6rem; }
+  .resp-link, .resp-verdict { grid-column: 1 / -1; padding-block-start: .6rem; border-block-start: 1px solid var(--rule); }
+  .resp-row .resp-go { display: none; }
+}
+/* names in the record with no file yet: text rows without a portrait, so they never pass for files */
+.roll { margin-block-start: 2rem; }
+.roll h3 { font-size: 1.1rem; color: var(--ink); padding-block-end: .75rem; }
+.roll-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); gap: .5rem 1.5rem; align-items: start; padding-block: .9rem; border-block-start: 1px solid var(--rule); }
+.roll-list li > span { min-width: 0; }
+.roll-who b { display: block; color: var(--ink); font-size: 1.1rem; line-height: 1.4; }
+.roll-list small { display: block; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.roll-act { color: var(--ink); line-height: 1.6; }
+.roll-src { display: grid; gap: .35rem; justify-items: start; }
+@media (max-width: 760px) {
+  .roll-list li { grid-template-columns: minmax(0, 1fr); }
+}
+/* an empty cell never takes the lead size, even when it comes first */
+.e-toll .toll-cell.is-empty b { font-size: 1rem; }
+.e-toll .toll-cell.is-empty small { display: block; }
+
+/* other accounts of the count: who said it, the figure in their words, and the seal on that figure */
+.accounts { margin-block-start: .75rem; background: var(--card); border: 1px solid var(--carton-dark); }
+.accounts h3 { display: flex; align-items: center; gap: .5rem; padding: .9rem 1.25rem; border-block-end: 1px solid var(--rule); font-size: .95rem; color: var(--graphite); }
+.accounts h3 .ico { width: 1.2rem; height: 1.2rem; color: var(--ink); }
+.accounts li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 1.25rem; align-items: center; padding: 1rem 1.25rem; }
+.accounts li + li { border-block-start: 1px solid var(--rule); }
+.accounts li > span:not(.status) { display: grid; gap: .15rem; min-width: 0; }
+.accounts small { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+.acc-who b { color: var(--ink); }
+.acc-figure b { color: var(--ink); font-size: 1.25rem; font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .accounts li { grid-template-columns: minmax(0, 1fr); gap: .5rem; justify-items: start; } }
+
+/* ---------- the acts: one row per documented act ---------- */
+.crime-list { background: var(--card); border: 1px solid var(--carton-dark); border-block-start: 3px solid var(--ink); counter-reset: act; }
+.crime-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.1rem; align-items: start; padding: 1.1rem 1.25rem; counter-increment: act; }
+.crime-list li + li { border-block-start: 1px solid var(--rule); }
+.crime-list li > .ico { width: 1.7rem; height: 1.7rem; margin-block-start: .15rem; color: var(--ink); }
+.crime-list div { display: grid; gap: .25rem; min-width: 0; }
+.crime-list h3 { font-size: 1.15rem; line-height: 1.45; }
+.crime-list p { color: var(--graphite); line-height: 1.65; }
+.crime-list small { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+.rec-empty { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: 1.5rem; border: 1px dashed var(--carton-dark); }
+.rec-empty > .ico { width: 2.5rem; height: 2.5rem; color: var(--muted); --seal: currentColor; }
+.rec-empty h3 { font-size: 1.1rem; color: var(--graphite); }
+.rec-empty p { color: var(--graphite); }
+
+/* ---------- the words: three sides, never mixed ---------- */
+.voice-group + .voice-group { margin-block-start: 2rem; }
+.voice-group > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: baseline; padding-block-end: .7rem; margin-block-end: 1rem; border-block-end: 2px solid var(--ink); }
+.voice-group > header h3 { font-size: 1.3rem; }
+.voice-group > header p { grid-column: 1; grid-row: 2; font-size: .9rem; color: var(--muted); }
+.voice-group > header b { grid-row: 1 / span 2; align-self: center; font: 600 1.1rem var(--mono); color: var(--ink); }
+.voice-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.voice { display: grid; gap: .8rem; align-content: start; padding: 1.35rem 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--carton-dark); min-width: 0; }
+.voice:only-child { grid-column: 1 / -1; }
+.voice blockquote { margin: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--carton-dark); }
+.voice blockquote p { color: var(--ink); font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 500; line-height: 1.8; text-wrap: pretty; }
+.voice-who { display: grid; gap: .1rem; }
+.voice-who b { color: var(--ink); font-size: 1.05rem; }
+.voice-who a { text-decoration-color: var(--seal); text-underline-offset: .25em; }
+.voice-who span, .voice-src > span { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+.voice-src { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding-block-start: .7rem; border-block-start: 1px solid var(--rule); }
+.voice-src .ref { font-size: .85rem; }
+.voice-src .ref .ico { width: .9rem; height: .9rem; }
+.voice-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; font-size: .8rem; color: var(--muted); }
+.voice-note { padding-inline-start: .8rem; border-inline-start: 1px solid var(--carton-dark); }
+/* the perpetrators speak on the dark ground the archive keeps for responsibility */
+.voice.is-perp { background: var(--ink); border-color: var(--ink); }
+.voice.is-perp blockquote { border-color: var(--seal); }
+.voice.is-perp blockquote p, .voice.is-perp .voice-who b, .voice.is-perp .voice-who a { color: #fff; }
+.voice.is-perp .voice-who span, .voice.is-perp .voice-src > span, .voice.is-perp .voice-foot { color: var(--ink-soft); }
+.voice.is-perp .voice-src { border-color: rgb(255 255 255 / .16); }
+.voice.is-perp .voice-note { border-color: rgb(255 255 255 / .25); }
+.voice.is-perp .ref { color: #fff; border-color: rgb(255 255 255 / .4); background: none; }
+.voice.is-victim blockquote { border-color: var(--seal); }
+.voice-none { padding: 1.1rem 1.25rem; border: 1px dashed var(--carton-dark); color: var(--graphite); }
+@media (max-width: 760px) {
+  .voice-list { grid-template-columns: minmax(0, 1fr); }
+  .voice { padding: 1.1rem 1.1rem 1rem; }
+  .crime-list li { grid-template-columns: auto minmax(0, 1fr); }
+  .crime-list li > .status { grid-column: 2; justify-self: start; }
+}
+
+/* ---------- women and children: four kinds, always all shown ---------- */
+.harm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.harm-kind { background: var(--card); border: 1px solid var(--carton-dark); border-block-start: 3px solid var(--seal); min-width: 0; }
+.harm-kind.is-empty { background: transparent; border-style: dashed; border-block-start-color: var(--carton-dark); }
+.harm-kind h3 { display: flex; align-items: center; gap: .6rem; padding: .9rem 1.25rem; font-size: 1.1rem; border-block-end: 1px solid var(--rule); }
+.harm-kind h3 .ico { width: 1.4rem; height: 1.4rem; color: var(--ink); }
+.harm-kind li { display: grid; gap: .3rem; justify-items: start; padding: 1rem 1.25rem; }
+.harm-kind li + li { border-block-start: 1px solid var(--rule); }
+.harm-kind li b { color: var(--ink); font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.harm-kind li p { color: var(--graphite); line-height: 1.7; }
+.harm-kind small { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+.harm-none { display: grid; gap: .2rem; padding: 1rem 1.25rem; font-size: .85rem; color: var(--muted); }
+.harm-none b { color: var(--graphite); font-size: 1rem; }
+@media (max-width: 760px) { .harm-grid { grid-template-columns: minmax(0, 1fr); } }

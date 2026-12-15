@@ -1,0 +1,115 @@
+/* AWZAR method page. Loaded after d1.css and person.css (shell, rail, section heads, proof chain,
+   status key). A reading page: short rules in numbered blocks, one worked example from the sample,
+   and nothing decorative between them. */
+
+/* ---------- header: the governing rule ---------- */
+.m-hero { padding-block-end: clamp(2rem, 4vw, 3rem); border-block-end: 1px solid var(--rule); }
+.m-hero .eyebrow { margin-block-start: 2.25rem; }
+.m-hero h1 { font-size: clamp(2.6rem, 6vw, 5.25rem); line-height: 1.2; margin-block: .35rem .9rem; text-wrap: balance; }
+.m-hero .p-lede { max-width: 44rem; }
+.m-rule { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block-start: 2rem; background: var(--ink); }
+.m-rule li { display: flex; align-items: center; gap: .7rem; padding: 1.25rem 1.5rem 1.35rem; color: #fff; font-size: clamp(1.1rem, 1.7vw, 1.4rem); font-weight: 800; line-height: 1.4; }
+.m-rule li + li { border-inline-start: 1px solid rgb(255 255 255 / .16); }
+.m-rule .glyph { flex: none; color: var(--seal-light); }
+.js .m-rule li { animation: rise .6s var(--ease) both; animation-delay: calc(var(--n, 0) * 120ms + 250ms); }
+
+/* the number every block carries: mono digits in a seal diamond */
+.m-no { position: relative; z-index: 0; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; font: 600 .95rem var(--mono); color: var(--ink); }
+.m-no::before { content: ""; position: absolute; z-index: -1; inset: .4rem; border: 1px solid var(--ink); background: var(--card); rotate: 45deg; }
+
+/* ---------- 01 principles ---------- */
+.m-principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.m-principles li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; row-gap: .35rem; align-items: center; padding: 1.4rem 1.5rem 1.5rem; background: var(--card); border: 1px solid var(--carton-dark); }
+.m-principles h3 { font-size: 1.3rem; line-height: 1.4; }
+.m-principles p { grid-column: 2; color: var(--graphite); line-height: 1.7; }
+.m-principles li:last-child { background: var(--ink); border-color: var(--ink); }
+.m-principles li:last-child h3 { color: #fff; }
+.m-principles li:last-child p { color: var(--ink-soft); }
+.m-principles li:last-child .m-no { color: #fff; }
+.m-principles li:last-child .m-no::before { background: var(--seal); border-color: var(--seal); }
+
+/* ---------- 02 the chain ---------- */
+.m-links { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.m-links::before { content: ""; position: absolute; inset-inline: 1.3rem; inset-block-start: 1.3rem; border-block-start: 1px solid var(--carton-dark); }
+.m-links li { position: relative; display: grid; gap: .4rem; align-content: start; }
+.m-links h3 { margin-block-start: .6rem; font-size: 1.15rem; }
+.m-links p { color: var(--graphite); line-height: 1.6; }
+.m-links li:last-child .m-no { color: #fff; }
+.m-links li:last-child .m-no::before { background: var(--ink); }
+.m-rules { display: grid; margin-block-start: 1.75rem; background: var(--card); border: 1px solid var(--carton-dark); border-block-start: 3px solid var(--ink); }
+.m-rules li { display: flex; align-items: baseline; gap: .7rem; padding: .95rem 1.25rem; color: var(--ink); font-weight: 500; line-height: 1.6; }
+.m-rules li + li { border-block-start: 1px solid var(--rule); }
+.m-rules .glyph { flex: none; translate: 0 .1rem; color: var(--seal); }
+.m-example { display: grid; gap: 1rem; margin-block-start: 1rem; padding: 1.5rem; background: var(--carton); border: 1px solid var(--carton-dark); }
+.m-example-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .8rem; }
+.m-example-head span { font-size: .85rem; color: var(--muted); }
+.m-example-head b { color: var(--ink); font-size: 1.25rem; }
+.m-example .proof { margin: 0; }
+.m-reading { color: var(--ink); font-weight: 700; line-height: 1.7; text-wrap: pretty; }
+.m-example .ref { justify-self: start; }
+.m-example .ref .ico { width: .95rem; height: .95rem; }
+
+/* ---------- 03 the five checks ---------- */
+.m-checks { background: var(--card); border: 1px solid var(--carton-dark); }
+.m-checks li { display: grid; grid-template-columns: auto 13rem minmax(0, 1fr); gap: 1.25rem; align-items: center; padding: .9rem 1.25rem; }
+.m-checks li + li { border-block-start: 1px solid var(--rule); }
+.m-checks h3 { font-size: 1.15rem; }
+.m-checks p { color: var(--graphite); line-height: 1.6; }
+.m-note { display: flex; align-items: center; gap: .8rem; margin-block-start: 1rem; padding: 1rem 1.25rem; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.6; }
+.m-note .ico { flex: none; width: 1.4rem; height: 1.4rem; --seal: var(--seal-light); }
+.m-note .glyph { flex: none; color: var(--seal-light); }
+
+/* ---------- 04 seals: the homepage key, three across in this narrower column ---------- */
+.p-content .status-key { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ---------- 05 figures and pictures ---------- */
+.m-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.m-figures li { display: grid; gap: .5rem; align-content: start; padding: 1.35rem 1.4rem 1.5rem; background: var(--card); border: 1px solid var(--carton-dark); }
+.m-figures .ico { width: 1.9rem; height: 1.9rem; color: var(--ink); }
+.m-figures h3 { margin-block-start: .3rem; font-size: 1.15rem; line-height: 1.45; }
+.m-figures p { color: var(--graphite); line-height: 1.65; }
+
+/* ---------- 06 the living ---------- */
+.m-living { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.m-living li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1.1rem 1.25rem; background: var(--card); border: 1px solid var(--carton-dark); }
+.m-living p { color: var(--ink); font-weight: 500; line-height: 1.65; }
+
+/* ---------- 07 limits of the sample: open questions, drawn as open seals ---------- */
+.m-sample { border: 1px dashed var(--muted); }
+.m-sample li { display: flex; align-items: baseline; gap: .7rem; padding: 1rem 1.25rem; color: var(--ink); font-weight: 500; line-height: 1.6; }
+.m-sample li + li { border-block-start: 1px dashed var(--carton-dark); }
+.m-sample .glyph { flex: none; translate: 0 .1rem; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .m-links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
+  .m-links::before { display: none; }
+  .m-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-checks li { grid-template-columns: auto minmax(0, 1fr); row-gap: .15rem; }
+  .m-checks p { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .m-rule, .m-principles, .m-living, .m-figures { grid-template-columns: minmax(0, 1fr); }
+  .m-rule li + li { border-inline-start: 0; border-block-start: 1px solid rgb(255 255 255 / .16); }
+  .p-content .status-key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-example { padding: 1rem; }
+}
+/* a filled number carries its ground itself, cut to the same diamond, so the white digit always sits on colour */
+.m-links li:last-child .m-no, .m-principles li:last-child .m-no { clip-path: polygon(50% 6%, 94% 50%, 50% 94%, 6% 50%); }
+.m-links li:last-child .m-no { background: var(--ink); }
+.m-principles li:last-child .m-no { background: var(--seal); }
+.m-links li:last-child .m-no::before, .m-principles li:last-child .m-no::before { display: none; }
+
+/* the reference: the verse, then the rule it gives the archive */
+.m-mizan { display: grid; border-block-start: 2px solid var(--ink); margin-block-end: 2rem; }
+.m-mizan li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: .3rem 2.5rem; padding-block: 1.5rem; border-block-end: 1px solid var(--rule); }
+.m-mizan li > * { min-width: 0; }
+.m-ayah { grid-column: 1; font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 700; color: var(--ink); line-height: 1.7; text-wrap: balance; }
+.m-ayah-ref { grid-column: 1; font-size: .88rem; font-weight: 700; color: var(--seal); }
+.m-mizan h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 1.2rem; font-weight: 800; }
+.m-mizan li > p:last-child { grid-column: 2; grid-row: 2; color: var(--graphite); line-height: 1.7; }
+.m-sub { margin-block-end: 1rem; font-size: 1.15rem; font-weight: 800; }
+@media (max-width: 760px) {
+  .m-mizan li { grid-template-columns: minmax(0, 1fr); }
+  .m-ayah, .m-ayah-ref, .m-mizan h3, .m-mizan li > p:last-child { grid-column: auto; grid-row: auto; }
+  .m-mizan h3 { margin-block-start: .9rem; }
+}

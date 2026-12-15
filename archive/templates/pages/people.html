@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{copy.page.text1}}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/home.css?v=61">
+  
+<link rel="stylesheet" href="assets/css/records.css?v=3">
+<link rel="stylesheet" href="assets/css/refine.css?v=2">
+<link rel="stylesheet" href="assets/library.css?v=2"><link rel="stylesheet" href="assets/finish.css?v=2">
+</head>
+<body id="page-start" class="r4 r4-readings d1 library view-people">{{svg}}
+<a class="skip" href="#main">{{copy.page.text2}}</a>{{header}}
+<main id="main"><div class="mast"><a href="index.html">أوزار</a>
+        <h1>فهرس الأشخاص</h1><p>{{copy.page.text3}}</p></div><div class="collection">
+    <form class="tools" role="search" hidden>
+      <input aria-label="بحث في فهرس الأشخاص" placeholder="ابحث بالاسم أو رقم الملف" type="search" name="q">
+      <select name="facet" aria-label="الأقاليم"><option value="">كل الأقاليم</option>{{facets}}</select>
+      <select name="sort" aria-label="الترتيب"><option value="">ترتيب الأرشيف</option><option value="az">أبجديًا</option></select>
+      <button type="reset">مسح</button></form>
+    <div class="count-line"><output>{{total}} من {{total}}</output><a href="search.html">{{copy.page.text4}}</a></div>
+    <p class="no-match" hidden>{{copy.page.text5}}</p>
+    <ol class="catalog">{{catalog}}</ol></div></main>
+{{footer}}<script src="assets/js/shared.js?v=44" defer></script>
+<script src="assets/js/reading.js?v=44" defer></script>
+<script src="assets/library.js?v=2" defer></script><script src="assets/finish.js?v=2" defer></script>
+</body></html>
