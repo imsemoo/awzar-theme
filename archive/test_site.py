@@ -75,6 +75,18 @@ class ArchiveTests(unittest.TestCase):
                 links = r'<a [^>]*href="([^"]+)"'
                 self.assertCountEqual(re.findall(links, footer), re.findall(links, old_footer), path.name)
 
+    def test_image_credits(self):
+        body = render('sources')
+        rows = re.findall(r'<div class="source-row">(.*?)</div>', body, re.S)
+        records = read(ROOT/'content/records.json')
+        self.assertEqual(len(rows), len(records))
+        for row in rows:
+            key = re.search(r'class="source-file" href="([\w-]+).html"', row)[1]
+            self.assertIn('src="'+escape(records[key]['image'])+'"', row)
+            self.assertIn('href="'+key+'.html#sources"', row)
+            self.assertIn('class="source-copy" hidden', row)
+            self.assertIn('target="_blank" rel="noopener"', row)
+
     def test_method_example_and_checks(self):
         body = render('method')
         self.assertIn('href="#example"', body)
@@ -183,6 +195,25 @@ class ArchiveTests(unittest.TestCase):
                 baseline = re.sub(r'<details class="volume-contents".*?</details>', '', baseline, flags=re.S)
                 baseline = re.sub(r'<a class="back-contents".*?</a>', '', baseline)
                 baseline = re.sub(r' id="part-[0-9]+"', '', baseline)
+            if name == 'sources.html':
+                # Compare the complete original register, including author, license and both URLs.
+                def register(markup):
+                    result = []
+                    for group, section in re.findall(r'<section class="credits" id="(.*?)">(.*?)</section>', markup, re.S):
+                        section = re.sub(r'<span class="source-origin">.*?</span></span>', '', section, flags=re.S)
+                        for row in re.findall(r'<div[^>]*>(.*?)</div>', section, re.S):
+                            links = re.findall(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', row, re.S)
+                            self.assertEqual(len(links), 3)
+                            result.append((group, [(url, norm(re.sub(r'<[^>]*>', '', text)).strip()) for url, text in links]))
+                    return result
+                self.assertEqual(register(reference), register(body))
+                for selector in ('h1', 'p class="notice"'):
+                    original = re.search('<'+selector+'>.*?</', reference, re.S)[0]
+                    self.assertIn(original, body)
+                # The evidence links and labels above replace the old three-column layout check.
+                reference = re.sub(r'<main .*?</main>', '', reference, flags=re.S)
+                baseline = re.sub(r'<main .*?</main>', '', baseline, flags=re.S)
+                baseline = re.sub(r'<(?:link|script) [^>]*assets/sources\.(?:css|js)\?v=1"[^>]*>(?:</script>)?', '', baseline)
             if name == 'method.html':
                 # Compare the original questions and editorial content without the new controls.
                 baseline = baseline.replace('method.css?v=63','method.css?v=61')
