@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="stylesheet" href="assets/css/home.css?v=62">
 <link rel="stylesheet" href="assets/css/person.css?v=61">
-<link rel="stylesheet" href="assets/css/method.css?v=61">
+<link rel="stylesheet" href="assets/css/method.css?v=63">
 <link rel="stylesheet" href="assets/css/records.css?v=3">
 <link rel="stylesheet" href="assets/css/refine.css?v=2">
 <link rel="stylesheet" href="assets/finish.css?v=2">
@@ -32,6 +32,19 @@
   <p class="eyebrow">المنهج</p>
   <h1 id="m-title">لا إدانة من غير تحقق</h1>
   <p class="p-lede">كيف يقرر الأرشيف ما يجوز له أن يقوله  وما يتركه معلقا حتى يثبت</p>
+  <nav class="method-shortcuts" aria-label="مسارات المنهج">
+    <a href="#seals">دليل الأختام</a>
+    <a href="#checks">افحص مصدرًا</a>
+    <a href="#protect">حماية الناجين</a>
+  </nav>
+  <a class="proof-slip" href="#example">
+    <span class="slip-label">مثال من العيّنة <b>حملة الأنفال</b></span>
+    <span class="slip-marks">
+      <span>وقوع الجريمة<img src="assets/ink/est.svg" width="104" height="104" alt=""><b>مثبت</b></span>
+      <span>صلة علي حسن المجيد<img src="assets/ink/likely.svg" width="104" height="104" alt=""><b>مرجّح</b></span>
+    </span>
+    <strong>لماذا يختلف الختمان؟ ←</strong>
+  </a>
   <ul class="m-rule"><li><i class="glyph g-est" aria-hidden="true"></i><span>لا حصانة للجاني</span></li><li><i class="glyph g-est" aria-hidden="true"></i><span>لا إدانة للبريء</span></li><li><i class="glyph g-est" aria-hidden="true"></i><span>لا حقيقة بلا دليل قابل للفحص</span></li></ul>
 </section>
 <div class="p-body">
@@ -62,7 +75,7 @@
       <header class="sec-head"><p class="sec-no"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chain"/></svg><span>03</span></p><h2 id="chain-title">سلسلة الإثبات</h2><p class="sec-lede">كل اتهام يفك إلى أربع حلقات  ولكل حلقة ختمها</p></header>
       <ol class="m-links"><li><span class="m-no">1</span><h3>الوقوع</h3><p>هل وقعت الجريمة</p></li><li><span class="m-no">2</span><h3>تحديد الفاعل</h3><p>من الجهة التي نفذت</p></li><li><span class="m-no">3</span><h3>صلة الشخص</h3><p>ما صلة هذا الشخص بالحدث</p></li><li><span class="m-no">4</span><h3>نوع المسؤولية</h3><p>أمر أم نفذ أم علم وسكت</p></li></ol>
       <ul class="m-rules"><li><i class="glyph g-est" aria-hidden="true"></i><span>ثبوت حلقة لا يثبت التي بعدها  فثبوت الجريمة لا يثبت مسؤولية أحد</span></li><li><i class="glyph g-est" aria-hidden="true"></i><span>يظهر الاسم في الملف بأضعف حلقة في سلسلته لا بأقواها</span></li><li><i class="glyph g-est" aria-hidden="true"></i><span>كل حلقة تعرض ختمها وما تستند إليه أمام القارئ</span></li><li><i class="glyph g-est" aria-hidden="true"></i><span>هوية الضحايا تثبت وحدها  ويوثق غير المسلمين من ضحايا الواقعة نفسها</span></li></ul>
-      <div class="m-example">
+      <div class="m-example" id="example">
         <p class="m-example-head"><span>مثال من العينة</span><b>علي حسن المجيد</b><span class="fid">ملف رقم 00058</span></p>
         <div class="proof">
           <p class="proof-head"><span class="kind-tag"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mass-killing"/></svg><span>إبادة وإخفاء</span></span><span>حملة الأنفال <span class="fid">ملف رقم 00058</span></span></p>
@@ -76,12 +89,17 @@
     
     <section class="p-sec" id="checks" aria-labelledby="checks-title">
       <header class="sec-head"><p class="sec-no"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>04</span></p><h2 id="checks-title">الفحوص الخمسة</h2><p class="sec-lede">خمسة أسئلة تمر عليها كل معلومة قبل أن تأخذ ختما</p></header>
-      <ol class="m-checks"><li><span class="m-no">1</span><h3>أصالة الدليل</h3><p>هل الوثيقة أو الصورة أصلية  ومن أين جاءت ومتى</p></li><li><span class="m-no">2</span><h3>استقلال المصادر</h3><p>هل المصادر مستقلة فعلا أم كلها تنقل عن مصدر واحد</p></li><li><span class="m-no">3</span><h3>طريقة الجمع</h3><p>كيف وصل المصدر إلى المعلومة  معاينة أم شهود أم وثائق أم نقل</p></li><li><span class="m-no">4</span><h3>التحقق المستقل</h3><p>هل يصل طرف آخر إلى النتيجة نفسها من الأدلة نفسها</p></li><li><span class="m-no">5</span><h3>التعارضات</h3><p>ما مصلحة المصدر  وما الروايات المضادة  وما الذي لم يفسر</p></li></ol>
-      <p class="m-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-institution"/></svg><span>مرجع الأرشيف الأول المؤرخون والجهات المسلمة  وكل مصدر مسلما كان أو غيره يمر بالفحوص الأربعة نفسها</span></p>
+      <form class="source-review" aria-label="قائمة مراجعة المصدر" autocomplete="off">
+        <p>اختر ما راجعته من الأسئلة. تظلّ اختياراتك في هذه الصفحة ولا تغيّر ختم المصدر.</p>
+        <ol class="m-checks"><li><input id="check-1" type="checkbox" aria-describedby="question-1"><h3><label for="check-1">أصالة الدليل</label></h3><p id="question-1">هل الوثيقة أو الصورة أصلية  ومن أين جاءت ومتى</p></li><li><input id="check-2" type="checkbox" aria-describedby="question-2"><h3><label for="check-2">استقلال المصادر</label></h3><p id="question-2">هل المصادر مستقلة فعلا أم كلها تنقل عن مصدر واحد</p></li><li><input id="check-3" type="checkbox" aria-describedby="question-3"><h3><label for="check-3">طريقة الجمع</label></h3><p id="question-3">كيف وصل المصدر إلى المعلومة  معاينة أم شهود أم وثائق أم نقل</p></li><li><input id="check-4" type="checkbox" aria-describedby="question-4"><h3><label for="check-4">التحقق المستقل</label></h3><p id="question-4">هل يصل طرف آخر إلى النتيجة نفسها من الأدلة نفسها</p></li><li><input id="check-5" type="checkbox" aria-describedby="question-5"><h3><label for="check-5">التعارضات</label></h3><p id="question-5">ما مصلحة المصدر  وما الروايات المضادة  وما الذي لم يفسر</p></li></ol>
+        <div class="review-end"><span>عدد الفحوص التي راجعتها</span><button type="reset">إعادة الفحص</button></div>
+      </form>
+      <p class="m-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-institution"/></svg><span>مرجع الأرشيف الأول المؤرخون والجهات المسلمة  وكل مصدر مسلما كان أو غيره يمر بالفحوص الخمسة نفسها</span></p>
     </section>
     
     <section class="p-sec" id="seals" aria-labelledby="seals-title">
       <header class="sec-head"><p class="sec-no"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-document"/></svg><span>05</span></p><h2 id="seals-title">أختام الحالة</h2><p class="sec-lede">شكل الختم يكفي وحده لقراءة الحالة واللون يؤكده فقط</p></header>
+      <p class="seal-guide">اختر أيّ ختم لقراءة معناه وحدود استخدامه.</p>
       <ul class="status-key"><li class="k-claim"><span class="key-seal"><i class="glyph g-claim" aria-hidden="true"></i></span><b>ادعاء</b><span>وصل إلى الأرشيف ولم يراجع بعد</span><em class="key-none">لا شيء بهذه الحالة في العينة</em></li><li class="k-open"><span class="key-seal"><i class="glyph g-open" aria-hidden="true"></i></span><b>قيد التحقق</b><span>تحت المراجعة والمصادر غير مكتملة</span><em><b>2</b><span>من 48 ختما في العينة</span><i class="key-bar" style="--share:0.042"></i></em></li><li class="k-likely"><span class="key-seal"><i class="glyph g-likely" aria-hidden="true"></i></span><b>مرجح</b><span>الأدلة ترجحه ولم يحسم بعد</span><em><b>3</b><span>من 48 ختما في العينة</span><i class="key-bar" style="--share:0.062"></i></em></li><li class="k-est"><span class="key-seal"><i class="glyph g-est" aria-hidden="true"></i></span><b>مثبت</b><span>حكم قضائي أو وثيقة أصلية أو تحقيق مستقل</span><em><b>39</b><span>من 48 ختما في العينة</span><i class="key-bar" style="--share:0.812"></i></em></li><li class="k-disputed"><span class="key-seal"><i class="glyph g-disputed" aria-hidden="true"></i></span><b>متنازع عليه</b><span>مصادر موثوقة تختلف فيه</span><em><b>3</b><span>من 48 ختما في العينة</span><i class="key-bar" style="--share:0.062"></i></em></li><li class="k-refuted"><span class="key-seal"><i class="glyph g-refuted" aria-hidden="true"></i></span><b>مفند</b><span>ثبت أنه غير صحيح</span><em><b>1</b><span>من 48 ختما في العينة</span><i class="key-bar" style="--share:0.021"></i></em></li></ul>
       <p class="m-note"><i class="glyph g-est" aria-hidden="true"></i><span>الإحصائيات تحسب من المثبت وحده  وما دونه يعرض بختمه ولا يدخل في العد</span></p>
       <p class="m-note"><i class="glyph g-est" aria-hidden="true"></i><span>المثبت ثلاث درجات تكتب مع ختمه  مثبت قضائيا  ومثبت بتحقيق مستقل  وموثق بمصادر متعددة  والمرجح يكتب مرجحا بقوة  والادعاء يكتب غير مثبت</span></p>
@@ -106,6 +124,10 @@
     </section>
   </div>
 </div>
+  <nav class="method-exit" aria-label="بعد قراءة المنهج">
+    <a href="sources.html">راجع مصادر الأرشيف ←</a>
+    <a href="corrections.html">اقترح تصحيحًا أو قدّم ردًّا ←</a>
+  </nav>
 </main>
 <div class="seal-tape" aria-hidden="true"></div>
 <footer class="colophon" id="footer">
