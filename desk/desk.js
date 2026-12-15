@@ -1,5 +1,8 @@
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function fileLabel(serial){
+ return serial.replace(/^[شحو]-(\d+)$/, 'ملف رقم $1');
+}
 const kinds = {person:'شخص',event:'قضية',doc:'وثيقة'};
 const states = ['مسودة','بانتظار المراجعة','مراجع','معتمد محليا'];
 const model = [
@@ -39,7 +42,7 @@ function render(){
  const fold=s=>s.replace(/[أإآ]/g,'ا').trim().toLowerCase();
  const rows=db.rows.filter(r=>(route==='all'||route===r.kind||route==='review'&&r.state===1)&&(!filter.value||states[r.state]===filter.value)&&fold(r.title+' '+r.serial).includes(fold(search.value)));
  $('output').textContent=rows.length+' ملف';
- $('#rows').innerHTML=rows.length?'<div class="row labels"><span>الملف ورقمه</span><span>النوع</span><span>حالة التحرير</span></div>'+rows.map(r=>'<button class="row" data-key="'+esc(r.key)+'"><span class="name">'+(r.image?'<img loading="lazy" alt="" src="'+esc(r.image)+'">':'')+'<b>'+esc(r.title)+'<small>'+esc(r.serial)+'<span class="mobile-kind"> · '+kinds[r.kind]+'</span></small></b></span><span class="kind">'+kinds[r.kind]+'</span><span class="state '+(r.state===1?'accent':'')+'">'+states[r.state]+'</span><i>←</i></button>').join(''):'<p>لا توجد ملفات مطابقة</p>';
+ $('#rows').innerHTML=rows.length?'<div class="row labels"><span>الملف ورقمه</span><span>النوع</span><span>حالة التحرير</span></div>'+rows.map(r=>'<button class="row" data-key="'+esc(r.key)+'"><span class="name">'+(r.image?'<img loading="lazy" alt="" src="'+esc(r.image)+'">':'')+'<b>'+esc(r.title)+'<small>'+esc(fileLabel(r.serial))+'<span class="mobile-kind"> · '+kinds[r.kind]+'</span></small></b></span><span class="kind">'+kinds[r.kind]+'</span><span class="state '+(r.state===1?'accent':'')+'">'+states[r.state]+'</span><i>←</i></button>').join(''):'<p>لا توجد ملفات مطابقة</p>';
 }
 function edit(row){
  current=row;

@@ -21,6 +21,9 @@ def load(path, stamp):
 def read(path):
     return load(path, path.stat().st_mtime_ns)
 
+def file_label(item):
+    return 'ملف رقم ' + item['serial'].split('-', 1)[1]
+
 def render(slug, root=ROOT, records=None):
     source = root/'content'
     def template(name):
@@ -30,6 +33,8 @@ def render(slug, root=ROOT, records=None):
     page = read(source/'pages'/(slug+'.json'))
     def field(m):
         key, name = m[1].split('.')
+        if name == 'file_label':
+            return file_label(records[key])
         return str(records[key][name])
     def text(value):
         return escape(TOKEN.sub(field,value))
@@ -40,6 +45,7 @@ def render(slug, root=ROOT, records=None):
     def card(key, item, first):
         values = {k:text(item[k]) for k in ('keywords','detail','context')}
         values.update({k:escape(item[k]) for k in ('title','facet','year','image','serial')})
+        values['file_label'] = escape(file_label(item))
         return template('card').format(**values,slug=key,loading='loading="eager" fetchpriority="high"' if first else 'loading="lazy"')
     def resolve(m):
         name = m[1]

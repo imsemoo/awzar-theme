@@ -29,6 +29,19 @@ class ArchiveTests(unittest.TestCase):
                 if 'case' in item:
                     self.assertIn(changed[item['case']]['title'].split()[-1][:-1],render(key,records=changed))
 
+    def test_card_numbers(self):
+        records = read(ROOT/'content/records.json')
+        home = render('index')
+        search = render('search')
+        for key,item in records.items():
+            code = item['serial']
+            label = 'ملف رقم ' + code.split('-')[1]
+            self.assertNotIn(code,home)
+            self.assertIn(label,home)
+            self.assertIn('data-extra="'+code+' ',search)
+            self.assertIn('<span class="fid">'+code+'</span>',render(key))
+            self.assertIn('<span class="p-fileno">'+code+'</span>',render(key))
+
     def test_reference_and_links(self):
         def norm(value):
             return re.sub(r'\s+',' ',re.sub(r'>\s+<','><',unescape(value)))
@@ -37,7 +50,7 @@ class ArchiveTests(unittest.TestCase):
         for name,body in pages.items():
             reference = (ROOT.parent/'awzar-r44'/name).read_text('utf8')
             reference = reference.replace('أوزار  نماذج المرحلة الثالثة','أوزار | أرشيف المساءلة التاريخية')
-            baseline = body
+            baseline = body.replace('library.js?v=3','library.js?v=2').replace('filters.js?v=45','filters.js?v=44')
             if name == 'index.html':
                 # R4.4 predates the interactive selection in the reading room.
                 match = re.search(r'<section class="folio".*?</section>', body, re.S)
@@ -46,7 +59,14 @@ class ArchiveTests(unittest.TestCase):
                 links = re.findall(r'class="folio-page" href="([^"]+)"', match[0])
                 self.assertCountEqual(links, docs)
                 self.assertEqual(match[0].count('<img '), len(docs))
-                baseline = body.replace(match[0], '').replace('proto.css?v=14','proto.css?v=12').replace('proto.js?v=46','proto.js?v=44')
+                baseline = body.replace(match[0], '').replace('proto.css?v=15','proto.css?v=12').replace('proto.js?v=46','proto.js?v=44')
+            # Only the primary record retains its identifier in detail metadata.
+            own = read(ROOT/'content/records.json').get(name[:-5],{}).get('serial')
+            def label(m):
+                return m[0] if m[2] == own else m[1] + 'ملف رقم ' + m[2][2:]
+            reference = reference.replace('ملف الحدث <span class="fid">','<span class="fid">')
+            reference = re.sub(r'(<span class="(?:mono|fid|serial)">)([شحو]-\d{5})',label,reference)
+            baseline = re.sub(r'(data-(?:words|extra)=")[شحو]-\d{5} ',r'\1',baseline)
             self.assertTrue(norm(reference)==norm(baseline),name)
             self.assertFalse(TOKEN.search(body),name)
             for link in re.findall(r'(?:href|src)="([^"]+)"',body):

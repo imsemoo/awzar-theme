@@ -200,7 +200,10 @@ html:not(.js) .profile + .profile { margin-block-start: 4rem; }
 .face:hover img, .face[aria-selected="true"] img { filter: grayscale(1) contrast(1.05) brightness(1); }
 .face:hover img { transform: scale(1.04); }
 .face-text { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 2.75rem .8rem .7rem; background: linear-gradient(to top, rgb(11 20 38 / .94), rgb(11 20 38 / 0)); display: grid; gap: .1rem; }
-.face-text .mono { font-size: .74rem; color: var(--ink-soft); }
+@media (min-width: 62.01rem) and (max-width: 88rem) {
+  .faces { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.face-text .mono, .spine-text .mono { font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: .84rem; color: var(--ink-soft); }
 .face-text b { font-size: .98rem; line-height: 1.35; }
 .face:not([aria-selected="true"])::after { content: none; }
 

@@ -15,6 +15,7 @@
     }
     const apply = () => {
       const terms = fold(q.value).split(/\s+/);
+      const code = /^[شحو]-\d{5}$/.test(q.value.trim()) ? q.value.trim() : '';
       const ordered = [...rows];
       if (sort.value === 'az') ordered.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name, 'ar'));
       if (['early','late'].includes(sort.value)) {
@@ -23,7 +24,7 @@
       let count = 0;
       for (const row of ordered) {
         const search = fold(row.textContent + ' ' + row.dataset.words);
-        row.hidden = Boolean(facet.value && row.dataset.facet !== facet.value) || !terms.every(t => search.includes(t));
+        row.hidden = Boolean(facet.value && row.dataset.facet !== facet.value) || !(code ? row.dataset.words.split(' ')[0] === code : terms.every(t => search.includes(t)));
         if (!row.hidden) count++;
       }
       if (ordered.some((row,i) => list.children[i] !== row)) list.append(...ordered);
