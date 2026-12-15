@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="xMaxYMid slice" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="ink-arc" d="M-130 465C180 447 420 411 472 219C517 50 360 12 301 124C252 217 405 312 576 93L722-89"/>
+    <g id="ink-ridges">
+      <use href="#ink-arc"/>
+      <use href="#ink-arc" transform="rotate(1 370 160) translate(0 4)"/>
+      <use href="#ink-arc" transform="rotate(2 370 160) translate(0 8)"/>
+      <use href="#ink-arc" transform="rotate(3 370 160) translate(0 12)"/>
+      <use href="#ink-arc" transform="rotate(4 370 160) translate(0 16)"/>
+    </g>
+  </defs>
+  <g stroke="#BBCCEA" stroke-width="1.15">
+    <use href="#ink-ridges" transform="rotate(-20 370 160) translate(0 -80)"/>
+    <use href="#ink-ridges" transform="rotate(-15 370 160) translate(0 -60)"/>
+    <use href="#ink-ridges" transform="rotate(-10 370 160) translate(0 -40)"/>
+    <use href="#ink-ridges" transform="rotate(-5 370 160) translate(0 -20)"/>
+    <use href="#ink-ridges"/>
+    <use href="#ink-ridges" transform="rotate(5 370 160) translate(0 20)"/>
+    <use href="#ink-ridges" transform="rotate(10 370 160) translate(0 40)"/>
+    <use href="#ink-ridges" transform="rotate(15 370 160) translate(0 60)"/>
+    <use href="#ink-ridges" transform="rotate(20 370 160) translate(0 80)"/>
+  </g>
+</svg>
