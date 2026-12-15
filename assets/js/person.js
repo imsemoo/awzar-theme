@@ -23,7 +23,7 @@ if (stillMotion || !('IntersectionObserver' in window)) {
       entry.target.classList.add('is-in');
       watcher.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
   blocks.forEach((el) => watcher.observe(el));
 }
 
@@ -56,11 +56,3 @@ if (railLinks.length && 'IntersectionObserver' in window) {
   document.querySelectorAll('.p-sec[id]').forEach((section) => spy.observe(section));
 }
 
-// A portrait or scan that fails to load says so instead of leaving a grey box.
-document.querySelectorAll('main img').forEach((image) => {
-  image.addEventListener('error', () => {
-    const holder = image.closest('figure') || image.parentElement;
-    holder.classList.add('img-failed');
-    holder.dataset.failed = 'الصورة غير متاحة الآن';
-  }, { once: true });
-});

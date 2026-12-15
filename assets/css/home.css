@@ -425,10 +425,6 @@ figure.img-failed .img-missing { inset: .75rem; inset-block-end: auto; aspect-ra
 .b-refuted { background: var(--carton-dark); }
 
 /* status tags: one quiet hairline box, the seal glyph alone carries the status; no tinted fills */
-.status { padding: .22rem .55rem; border: 1px solid var(--rule); background: var(--card); line-height: 1.4; }
-.status .glyph { width: 11px; height: 11px; }
-.status.s-open, .status.s-claim { border-style: dashed; }
-.status.s-refuted { color: var(--muted); }
 .stamp .status, .toll-cell .status, .x-link .status { justify-self: start; align-self: flex-start; }
 /* inside a card or a stamp the box is already there, so the status is plain text with its seal */
 .card-meta .status, .stamp .status { padding: 0; border: 0; background: none; }
@@ -828,3 +824,266 @@ figure.img-failed .img-missing { inset: .75rem; inset-block-end: auto; aspect-ra
 .search-all:hover { background: var(--paper); }
 .search-all:hover .ico:last-child { translate: -.25rem 0; }
 .method-more { display: flex; width: fit-content; margin: 1.5rem 0 0; }
+/* inside the proof chain a status is plain text: the dashed outline of an open seal must not come back */
+.chain .status.s-open, .chain .status.s-claim { border-style: none; }
+/* a range of two figures: low over high, each with its own word, so the digits never run together */
+.toll-cell b.toll-range { display: grid; gap: .1rem; flex-basis: 100%; white-space: normal; }
+.toll-range span { display: flex; align-items: baseline; gap: .5rem; }
+.toll-range small { flex: none; flex-basis: auto; font-size: .85rem; font-weight: 500; color: var(--graphite); }
+
+/* ---------- the seals, second cut ----------
+   A seal is a stamped plate: the round mark, then the word. Certainty is read from the weight of the
+   plate before the word is read: filled ink (established), double frame (likely), single frame
+   (disputed), dashed frame (under review), hairline (claim), red frame with a cross (refuted).
+   Kept at one class of specificity so the places that show a bare seal (cards, stamps, the chain)
+   still strip the plate with their own rules. */
+.status { gap: .4rem; padding: .28rem .7rem .28rem .5rem; border: 1.5px solid var(--ink); background: var(--card);
+  color: var(--ink); font-size: .8rem; font-weight: 800; line-height: 1.35; }
+.status .glyph { width: 16px; height: 16px; color: currentColor; }
+.status:where(.s-est) { background: var(--ink); color: #fff; }
+.status:where(.s-est) .glyph { color: var(--seal-light); }
+.status:where(.s-likely) { box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--ink); padding-inline: .6rem .8rem; }
+.status:where(.s-open) { border-style: dashed; color: var(--graphite); border-color: var(--graphite); }
+.status:where(.s-claim) { border-width: 1px; border-color: var(--carton-dark); color: var(--graphite); font-weight: 700; }
+.status:where(.s-refuted) { border-color: var(--seal); color: var(--seal); }
+/* bare seals on a light ground keep the red rosette */
+.card-meta .status .g-est, .stamp .status .g-est, .chain .status .g-est, .drawer-st .status .g-est { color: var(--seal); }
+.card-meta .status, .stamp .status, .chain .status, .drawer-st .status { box-shadow: none; }
+.status-key .k-est .glyph { color: var(--seal); }
+/* on a dark ground the plate is drawn in white */
+.band .status, .voice.is-perp .status { background: transparent; border-color: rgb(255 255 255 / .45); color: #fff; box-shadow: none; }
+.band .status.s-est, .voice.is-perp .status.s-est { background: #fff; border-color: #fff; color: var(--ink); }
+.band .status.s-est .glyph, .voice.is-perp .status.s-est .glyph { color: var(--seal); }
+
+/* ---------------------------------------------------------------------------------------------
+   The six editorial axes (women, voices, children, memory, standards, mizan). They reuse the
+   page's own parts: section heads, seal chips, reference buttons, the ink band. Rows and rules
+   instead of boxes, so a file reads as a finding aid and not as a card.
+   --------------------------------------------------------------------------------------------- */
+
+/* women: one file per row; the tally above says the record is wider than one crime */
+.kinds-tally { display: flex; flex-wrap: wrap; gap: .5rem 2.25rem; margin-block-end: 2.5rem; }
+.kinds-tally li { display: flex; align-items: baseline; gap: .5rem; color: var(--muted); font-size: .95rem; }
+.kinds-tally b { font: 600 1.4rem var(--mono); color: var(--ink); }
+.dossier { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 17rem); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); padding-block: 2.25rem; border-block-start: 1px solid var(--rule); }
+.dossier:first-child { border-block-start: 2px solid var(--ink); }
+.dossier > * { min-width: 0; }
+.dos-where { display: grid; gap: .35rem; align-content: start; }
+.dos-no { font: 600 .95rem var(--mono); color: var(--seal); }
+.dos-where h3 { font-size: 1.5rem; font-weight: 800; text-wrap: balance; }
+.dos-where p { color: var(--muted); font-size: .95rem; }
+.dos-where .dos-when { color: var(--ink); font-weight: 700; }
+.dos-kinds { display: flex; flex-wrap: wrap; gap: .35rem; margin-block-start: .6rem; }
+.dos-kinds li { padding: .12rem .55rem; border: 1px solid var(--ink); color: var(--ink); font-size: .8rem; font-weight: 700; }
+.dos-finding { font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 700; color: var(--ink); line-height: 1.55; text-wrap: pretty; margin-block-end: 1rem; }
+.dos-facts { display: grid; gap: .55rem; }
+.dos-facts div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding-block-start: .55rem; border-block-start: 1px solid #E8EBF0; }
+.dos-facts dt { font-size: .82rem; color: var(--muted); padding-block-start: .15rem; }
+.dos-gap dt { color: var(--seal); font-weight: 700; }
+.dos-note { margin-block-start: 1rem; padding: .75rem 1rem; background: var(--ink); color: #fff; font-weight: 700; }
+.dos-src { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1.1rem; }
+.dos-src .ref, .t-fields .ref, .layer-src .ref, .pair .ref, .child-cases .ref { font-size: .82rem; align-items: center; }
+.dos-src .ref .ico, .t-fields .ref .ico, .layer-src .ref .ico, .pair .ref .ico, .child-cases .ref .ico { flex: none; width: .9rem; height: .9rem; }
+.dos-proof { display: grid; align-content: start; background: var(--card); border: 1px solid var(--carton-dark); border-block-start: 3px solid var(--ink); padding: .4rem 1.1rem 1rem; }
+.dos-proof div { display: grid; gap: .3rem; justify-items: start; padding-block: .65rem; border-block-end: 1px solid #E8EBF0; }
+.dos-proof div:last-child { border: 0; padding-block-end: 0; }
+.dos-proof dt { font-size: .8rem; color: var(--muted); }
+.dos-resp dd { color: var(--ink); font-weight: 700; font-size: .95rem; }
+
+/* voices: a closed file per survivor; the words appear only for the reader who opens them */
+.voices-warn { display: flex; gap: .7rem; align-items: baseline; max-width: 48rem; margin-block-end: 2rem; color: #fff; }
+.voices-warn .glyph { flex: none; color: var(--seal-light); translate: 0 .2em; }
+.testimonies { border-block-start: 1px solid rgb(255 255 255 / .18); }
+.testimony { border-block-end: 1px solid rgb(255 255 255 / .18); }
+.testimony summary { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, .8fr) auto; gap: 1rem 1.5rem; align-items: center; padding-block: 1.4rem; cursor: pointer; list-style: none; }
+.testimony summary::-webkit-details-marker { display: none; }
+.testimony summary > * { min-width: 0; }
+.t-who b { display: block; color: #fff; font-size: 1.35rem; font-weight: 800; }
+.t-who small, .t-where small { display: block; font-size: .82rem; color: var(--ink-soft); }
+.t-where { color: #fff; }
+.t-warn { justify-self: start; padding: .2rem .6rem; border: 1px dashed rgb(255 255 255 / .45); font-size: .82rem; color: #fff; }
+.t-open { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; background: #fff; color: var(--ink); font-weight: 700; font-size: .92rem; white-space: nowrap; }
+.t-open .ico { width: 1rem; height: 1rem; transition: rotate .3s var(--ease); }
+.t-shut, details[open] .t-read { display: none; }
+details[open] .t-shut { display: inline; }
+details[open] .t-open { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45); }
+details[open] .t-open .ico { rotate: -90deg; }
+.t-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 4vw, 4rem); padding-block: .75rem 2.75rem; }
+.t-body > * { min-width: 0; }
+.t-words { display: grid; gap: 1.5rem; align-content: start; }
+.t-words blockquote { margin: 0; }
+.t-words blockquote p { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 700; line-height: 1.6; text-wrap: balance; }
+.t-photo { display: flex; gap: 1rem; align-items: flex-end; }
+.t-photo img { width: 7.5rem; height: 9.5rem; object-fit: cover; object-position: 50% 15%; }
+.t-photo .credit { color: var(--ink-soft); }
+.t-fields div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding-block: .7rem; border-block-start: 1px solid rgb(255 255 255 / .16); }
+.t-fields dt { font-size: .82rem; color: var(--ink-soft); padding-block-start: .15rem; }
+.t-fields dd { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: center; color: #fff; }
+.t-note { font-size: .8rem; color: var(--ink-soft); }
+.band .ref { background: transparent; border-color: rgb(255 255 255 / .35); color: #fff; }
+.band .ref:hover { border-color: #fff; }
+.band .ref:active { background: rgb(255 255 255 / .1); }
+.voices-more { display: flex; width: fit-content; margin: 2rem 0 0; border-color: rgb(255 255 255 / .5); color: #fff; }
+.voices-more:hover { background: #fff; color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  details[open] .t-body { animation: rise .45s var(--ease) both; }
+}
+
+/* children: a register; a group with no file keeps its empty slot */
+.register { border-block-start: 2px solid var(--ink); }
+.reg-group { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 3vw, 3rem); padding-block: 1.75rem; border-block-end: 1px solid var(--rule); }
+.reg-group > * { min-width: 0; }
+.reg-group h3 { display: flex; align-items: center; gap: .75rem; align-self: start; font-size: 1.15rem; font-weight: 800; }
+.reg-group h3 .ico { flex: none; width: 2.25rem; height: 2.25rem; color: var(--ink); }
+.reg-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.5rem 2rem; }
+.reg-cell { display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.reg-fig { font: 600 clamp(1.7rem, 2.8vw, 2.5rem)/1.15 var(--mono); color: var(--ink); unicode-bidi: isolate; }
+/* a figure written in words is set in the text face: the mono face spaces Arabic words apart */
+.reg-fig.is-text { font-family: var(--sans); font-weight: 800; font-size: clamp(1.5rem, 2.3vw, 2.1rem); }
+.reg-cell.is-empty .reg-fig { font-size: 1.25rem; color: var(--muted); }
+.reg-cell.is-empty { grid-column: 1 / -1; max-width: 46rem; }
+.reg-meta { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center; margin-block-start: .3rem; font-size: .8rem; color: var(--muted); }
+.reg-meta a { color: var(--ink); font-weight: 700; text-decoration-color: var(--seal); text-underline-offset: .25em; }
+.reg-none { justify-self: start; align-self: center; padding: .55rem 1rem; border: 1px dashed var(--carton-dark); color: var(--muted); }
+.child-cases { display: grid; gap: 1.25rem; margin-block-start: 2.75rem; }
+.child-cases h3 { font-size: 1.15rem; font-weight: 800; }
+.child-cases ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--card); border: 1px solid var(--carton-dark); }
+.child-cases li { display: grid; gap: .4rem; justify-items: start; align-content: start; padding: 1.4rem 1.5rem; min-width: 0; }
+.child-cases li + li { border-inline-start: 1px solid var(--carton-dark); }
+.child-cases b { font-size: 1.25rem; color: var(--ink); }
+.child-meta { font-size: .85rem; color: var(--muted); }
+.child-cases li p { margin-block-end: .3rem; }
+.child-rule { display: flex; gap: .6rem; align-items: baseline; font-size: .92rem; color: var(--muted); }
+.child-rule .glyph { flex: none; color: var(--seal); translate: 0 .15em; }
+
+/* memory: the story read source by source, oldest witness first */
+.memory-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.memory-grid > * { min-width: 0; }
+.memory-side { display: grid; gap: 1.5rem; position: sticky; inset-block-start: 6.5rem; }
+.memory-plate { background: var(--card); border: 1px solid var(--carton-dark); padding: .75rem; }
+.memory-plate img { width: 100%; }
+.memory-plate figcaption { display: grid; gap: .25rem; justify-items: start; margin-block-start: .7rem; font-size: .92rem; font-weight: 700; color: var(--ink); }
+.plate-limit { font-weight: 400; font-size: .85rem; color: var(--muted); }
+.memory-verdict { display: grid; gap: .75rem; }
+.memory-verdict div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding-block-start: .75rem; border-block-start: 1px solid var(--rule); }
+.memory-verdict dt { display: flex; gap: .4rem; align-items: center; align-self: start; font-size: .85rem; font-weight: 700; color: var(--ink); }
+.memory-verdict .proves .glyph { color: var(--seal); }
+.layer { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 1.5rem; padding-block: 1.6rem; border-block-start: 1px solid var(--rule); }
+.layer:first-child { border-block-start: 2px solid var(--ink); }
+.layer > * { min-width: 0; }
+.layer-when { display: grid; gap: .25rem; align-content: start; font-size: .88rem; color: var(--muted); }
+.layer-when span { font: 600 .95rem var(--mono); color: var(--seal); }
+.layer-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem 1rem; align-items: center; }
+.layer-main h3 { font-size: 1.3rem; font-weight: 800; }
+.layer-main blockquote, .layer-src, .layer-note { grid-column: 1 / -1; margin: 0; }
+.layer-main blockquote p { font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 500; color: var(--ink); line-height: 1.85; text-wrap: pretty; }
+.layer.is-open blockquote p { color: var(--graphite); }
+.layer-src { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; font-size: .88rem; color: var(--muted); }
+.layer-src b { color: var(--ink); font-size: 1rem; }
+.layer-note { padding-block-start: .6rem; border-block-start: 1px dashed var(--carton-dark); font-size: .94rem; }
+.memory-same { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 4vw, 4rem); margin-block-start: 3rem; padding: 2.25rem 2.5rem; background: var(--ink); color: var(--ink-soft); }
+.memory-same > * { min-width: 0; }
+.memory-same > div { display: grid; gap: .8rem; align-content: start; }
+.memory-same h3 { color: #fff; font-size: 1.5rem; font-weight: 800; }
+.memory-same > div > p:first-of-type { color: #fff; font-size: 1.05rem; }
+.memory-unread { display: flex; gap: .5rem; align-items: baseline; font-size: .88rem; }
+.memory-unread .glyph { flex: none; translate: 0 .15em; }
+.memory-same li { padding-block: .85rem; border-block-start: 1px solid rgb(255 255 255 / .16); color: #fff; }
+.memory-same li:first-child { border: 0; padding-block-start: 0; }
+
+/* standards: what was said beside what was done, the actor's own reason under both */
+.pairs { display: grid; gap: 2.5rem; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--card); border: 1px solid var(--carton-dark); border-block-start: 3px solid var(--ink); }
+.pair > * { min-width: 0; }
+.pair-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; padding: 1.25rem 1.75rem; border-block-end: 1px solid var(--rule); }
+.pair-no { font: 600 1rem var(--mono); color: var(--seal); }
+.pair-head h3 { margin-inline-end: auto; font-size: 1.35rem; font-weight: 800; }
+.pair-said, .pair-did { display: grid; gap: .9rem; align-content: start; justify-items: start; padding: 1.6rem 1.75rem; }
+.pair-did { border-inline-start: 1px solid var(--rule); background: var(--paper); }
+.pair-tag { display: flex; align-items: baseline; gap: .75rem; font-weight: 800; color: var(--seal); }
+.pair-tag .date { font-weight: 500; font-size: .88rem; color: var(--muted); }
+.pair-said blockquote { margin: 0; }
+.pair-said blockquote p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 700; color: var(--ink); line-height: 1.75; text-wrap: pretty; }
+.pair-who { font-size: .92rem; color: var(--muted); }
+.pair-did ol { justify-self: stretch; }
+.pair-did li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .3rem 1rem; align-items: baseline; padding-block: .7rem; border-block-start: 1px solid var(--rule); }
+.pair-did li .date { font-size: .85rem; color: var(--muted); }
+.pair-did li p { color: var(--ink); }
+.pair-did li .ref { grid-column: 2; justify-self: start; }
+.pair-foot { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-block-start: 1px solid var(--rule); }
+.pair-foot div { display: grid; gap: .25rem; align-content: start; padding: 1.1rem 1.75rem; min-width: 0; }
+.pair-foot div + div { border-inline-start: 1px solid var(--rule); }
+.pair-foot dt { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.standards-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4vw, 4rem); margin-block-start: 2.75rem; }
+.standards-foot > * { min-width: 0; }
+.split h3 { font-size: 1.1rem; font-weight: 800; margin-block-end: .9rem; }
+.split ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; counter-reset: split; }
+.split li { counter-increment: split; display: flex; gap: .7rem; align-items: baseline; padding-block: .55rem; border-block-start: 1px solid var(--rule); color: var(--ink); font-weight: 500; }
+.split li::before { content: counter(split); font: 600 .85rem var(--mono); color: var(--seal); }
+.standards-notes { display: grid; gap: 1rem; align-content: start; }
+.standards-notes p { display: flex; gap: .6rem; align-items: baseline; }
+.standards-notes .glyph { flex: none; translate: 0 .15em; color: var(--muted); }
+.standards-notes p:first-child .glyph { color: var(--seal); }
+
+/* mizan: the verse, then the rule it gives the archive */
+.mizan-list { border-block-start: 2px solid var(--ink); }
+.mizan-list li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: .4rem clamp(2rem, 5vw, 5rem); align-items: start; padding-block: 2rem; border-block-end: 1px solid var(--rule); }
+.mizan-list li > * { min-width: 0; }
+.ayah { grid-column: 1; font-size: clamp(1.6rem, 3.1vw, 2.5rem); font-weight: 700; color: var(--ink); line-height: 1.65; text-wrap: balance; }
+.ayah-ref { grid-column: 1; font-size: .9rem; font-weight: 700; color: var(--seal); }
+.mizan-list h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 1.35rem; font-weight: 800; }
+.mizan-text { grid-column: 2; grid-row: 2; font-size: 1.05rem; }
+.mizan-creed { max-width: 48rem; margin-block-start: 2rem; font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 800; color: var(--ink); text-wrap: balance; }
+.foot-creed { flex-basis: 100%; max-width: 46rem; color: var(--ink-soft); font-size: 1.02rem; }
+
+@media (max-width: 1100px) {
+  .dossier { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+  .dos-proof { grid-column: 1 / -1; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1rem; padding-block: .25rem .5rem; }
+  .dos-proof div { border: 0; }
+  .testimony summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; }
+  .t-warn { grid-column: 1 / 3; grid-row: 2; }
+  .t-open { grid-column: 3; grid-row: 1 / span 2; }
+  .memory-side { position: static; }
+  .child-cases ul { grid-template-columns: minmax(0, 1fr); }
+  .child-cases li + li { border-inline-start: 0; border-block-start: 1px solid var(--carton-dark); }
+}
+
+@media (max-width: 760px) {
+  .kinds-tally { gap: .35rem 1.25rem; margin-block-end: 1.75rem; }
+  .dossier, .reg-group, .memory-grid, .layer, .memory-same, .pair, .pair-foot, .standards-foot, .mizan-list li, .t-body { grid-template-columns: minmax(0, 1fr); }
+  .dossier { padding-block: 1.75rem; }
+  .dos-proof { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: .4rem .9rem; }
+  .dos-resp { grid-column: 1 / -1; }
+  .testimony summary { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .t-warn, .t-open { grid-column: auto; grid-row: auto; justify-self: start; }
+  .t-fields div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .reg-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  .layer { gap: .6rem; }
+  .memory-same { padding: 1.5rem 1.25rem; }
+  .layer-when { display: flex; gap: .6rem; align-items: baseline; }
+  .pair-head, .pair-said, .pair-did, .pair-foot div { padding-inline: 1.1rem; }
+  .pair-did { border-inline-start: 0; border-block-start: 1px solid var(--rule); }
+  .pair-did li { grid-template-columns: minmax(0, 1fr); }
+  .pair-did li .ref { grid-column: auto; }
+  .pair-foot div + div { border-inline-start: 0; border-block-start: 1px solid var(--rule); }
+  .split ol { grid-template-columns: minmax(0, 1fr); }
+  .mizan-list li { padding-block: 1.5rem; }
+  .ayah, .ayah-ref, .mizan-list h3, .mizan-text { grid-column: auto; grid-row: auto; }
+  .mizan-list h3 { margin-block-start: 1rem; }
+}
+
+/* the menu grew from six items to eight: it gives up its icons and some air before it can push the page wide */
+.site-head nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.site-head nav a { white-space: nowrap; }
+@media (max-width: 1360px) {
+  .site-head { gap: 1.25rem; }
+  .site-head nav .ico { display: none; }
+  .site-head nav ul { gap: 1.25rem; }
+  .search input { width: 15rem; }
+}
+@media (max-width: 1100px) { .search input { width: 11rem; } }
+@media (max-width: 760px) { .search input { width: 100%; } }
+
+/* a reference that is a link keeps the look of the reference button; meta links get a full tap height */
+a.ref { text-decoration: none; }
+.reg-meta a { display: inline-flex; align-items: center; min-height: 1.6rem; }

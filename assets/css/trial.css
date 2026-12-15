@@ -1,0 +1,112 @@
+/* A single investigation, seen from three records. */
+.trial .p-hero { padding-block-end: clamp(2rem,4vw,4rem); }
+.trial .p-hero .eyebrow { letter-spacing: normal; font-weight: 500; }
+.trial .p-hero .p-id h1 { font-size: clamp(2.6rem,5.7vw,5.6rem); }
+.trial .case-action { display: flex; gap: .7rem 1.5rem; flex-wrap: wrap; align-items: center; margin-block: 1.5rem; }
+.case-action a, .toll-link { color: white; font-weight: 700; text-underline-offset: .35em; padding-block: .65rem; }
+.case-action a:first-child { background: white; color: var(--ink); padding: .8rem 1.5rem; text-decoration: none; }
+.case-action a:hover, .toll-link:hover { color: #ffaca4; }
+.case-action a:first-child:hover { background: var(--seal); color: white; }
+.thread-nav {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  padding: 2.2rem var(--pad); background: #eef1f5; border-bottom: 1px solid var(--rule);
+}
+.thread-nav a { text-decoration: none; position: relative; color: var(--ink); padding-block-start: 1rem; }
+.thread-nav a:not(:last-child)::before {
+  content: ""; position: absolute; inset-inline-start: .4rem; top: 0;
+  width: 100%; height: 1px; background: var(--seal);
+}
+.thread-nav a::after {
+  content: ""; position: absolute; top: -5px; inset-inline-start: 2px; width: 9px; height: 9px;
+  border: 1px solid var(--seal); background: white; transform: rotate(45deg);
+}
+.thread-nav a[aria-current]::after { background: var(--seal); }
+.thread-nav small { display: block; font-size: .92rem; color: var(--muted); }
+.thread-nav b { font-size: clamp(1.1rem,2vw,1.55rem); }
+.thread-nav a:is([aria-current],:hover) b { color: var(--seal); }
+.thread-nav a:not([aria-current]) b::after { content: " ←"; }
+.trial-person .p-hero { background: linear-gradient(115deg,#0b1426 36%,#1a2b46); }
+.trial-person .p-hero .p-portrait { background: #f4f1e9; padding: .8rem; transform: rotate(1.4deg); box-shadow: 0 14px 28px #050b1699; }
+.trial-person .p-hero .p-portrait img { filter: none; object-position: 50% 15%; }
+.trial-person .p-hero .p-portrait figcaption, .trial-person .p-hero .p-portrait a { color: var(--ink); }
+.trial-person .p-hero .p-portrait .p-fileno { top: -.7rem; right: 1.4rem; }
+.trial-person .p-top { grid-template-columns: 1fr; gap: .6rem; }
+.trial-person .p-orig { font: 500 1.1rem var(--mono); }
+.trial-person .p-hero .file-epithet b { color: #ffaba1; transform: none; rotate: none; border: 0; outline: 0; padding: 0; }
+.trial-person .toll-link { font-size: .94rem; color: var(--ink-soft); justify-self: start; }
+.trial-person .p-hero .chain { background: transparent; border: 0; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.trial-person .p-hero .chain li { background: transparent; border: 0; border-block-start: 1px solid #d96259; padding: .8rem .3rem; }
+.trial-person .p-hero .chain li::before, .trial-person .p-hero .chain li::after { display: none; }
+.trial-person .p-hero .chain li span { color: white; }
+.trial-person .p-hero .chain .chain-resp { grid-column: 1/-1; color: white; }
+.trial-person .chain .glyph { color: #ff897e; }
+.trial-event .p-hero .e-photo img { filter: none; object-position: center; }
+.trial-event .period { margin-top: 1rem; color: var(--ink-soft); }
+.trial-event .p-hero .e-count { background: #0b1426cd; }
+.trial-event .witness summary { padding: 1rem; color: var(--ink); font-weight: 700; background: var(--mist); border-inline-start: 3px solid var(--seal); cursor: pointer; }
+.trial-doc .p-hero { background: linear-gradient(#0b1426b8, #0b1426 21vw), url("../derived/table-1920.jpg") center top / 100% auto no-repeat #0b1426; }
+.trial-doc .d-hero-grid { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: center; }
+.trial-doc .p-hero .p-id h1 { font-size: clamp(2.1rem,3.6vw,3.9rem); }
+.trial-doc .d-sheet img { box-shadow: 0 14px 32px #0006; }
+.trial-doc .availability { font-size: .96rem; margin-block-start: 1.25rem; color: var(--ink-soft); }
+.trial-doc .open-viewer { color: var(--ink); background: white; font-weight: 700; }
+.trial-doc .open-viewer:hover { color: white; background: var(--seal); }
+@media (min-width: 1000px) {
+  .trial-event .p-hero { padding-bottom: 0; }
+  .trial-event .e-hero-grid { display: block; margin-top: 0; }
+  .trial-event .e-photo { position: absolute; inset: 0; z-index: -1; }
+  .trial-event .p-hero .e-photo img { height: 100%; width: 100%; object-fit: cover; }
+  .trial-event .e-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to left,#091425 0%,#091425eb 29%,#09142526 75%),linear-gradient(transparent 65%,#091425); }
+  .trial-event .e-photo .kind-tag, .trial-event .e-photo .p-fileno { display: none; }
+  .trial-event .e-photo figcaption { position: absolute; bottom: 2rem; left: var(--pad); max-width: 30%; z-index: 1; color: white; }
+  .trial-event .e-hero-grid .p-id { width: 56%; padding-block: 3rem 1.5rem; }
+  .trial-event .p-hero .p-facts { margin-bottom: 0; }
+}
+@media(max-width: 999px) {
+  .trial-doc .d-hero-grid { grid-template-columns: minmax(0,1fr); }
+  .trial .case-action { font-size: .95rem; gap: .5rem 1rem; }
+  .trial .case-action a:first-child { padding: .75rem 1rem; }
+}
+@media(max-width: 760px) {
+  .trial-person .p-hero .p-portrait { transform: none; grid-template-columns: minmax(0,1fr) minmax(0,1fr); margin-block: 1.75rem 1rem; }
+  .trial-person .p-hero .p-portrait img { aspect-ratio: 4/5; }
+  .trial-person .p-hero .p-portrait figcaption { align-self: center; }
+  .trial-person .p-hero .chain li { font-size: .9rem; }
+  .trial-doc .p-hero .d-sheet img { max-height: none; }
+  .trial-event .p-hero .e-photo img { height: auto; }
+  .thread-nav { grid-template-columns: minmax(0,1fr); padding-block: 1rem; }
+  .thread-nav a { padding: .75rem 1.6rem .75rem 0; display: flex; gap: .85rem; align-items: baseline; }
+  .thread-nav a::after { top: 1.35rem; }
+  .thread-nav a:not(:last-child)::before { top: 1.6rem; width: 1px; height: 100%; }
+  .thread-nav small { min-width: 6.6rem; font-size: .82rem; }
+}
+
+.trial-person .steps::before { border-color: var(--seal); }
+.trial-person .step-no { background: var(--seal); }
+.trial-person .step:not(.step-resp) .step-body { border: 0; border-block-start: 1px solid var(--rule); padding-inline: 0; }
+.trial-person .step-head h3, .trial-event .crime-list h3 { font-size: 1.3rem; }
+.trial-event .crime-list { border: none; border-inline-start: 1px solid var(--seal); }
+.trial-event .crime-list li { position: relative; padding-block: 1.4rem; }
+.trial-event .crime-list li::before {
+  content: ""; position: absolute; inset-inline-start: -5px; inset-block-start: 2rem;
+  width: 9px; height: 9px; background: var(--seal); transform: rotate(45deg);
+}
+.trial-event .crime-list small { font-size: .95rem; }
+.trial-doc .d-read > div { border: 0; padding-inline: 0; border-block-start: 2px solid var(--ink); }
+.trial-doc .d-read .d-proves { border-block-start-color: var(--seal); }
+.trial-doc .d-read h3 { font-size: 1.1rem; }
+.trial .record-tools { display: flex; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--rule); padding: 1.5rem var(--pad); align-items: center; }
+.trial .record-tools button { cursor: pointer; background: white; border: 1px solid var(--carton-dark); color: var(--ink); font: inherit; padding: .55rem 1rem; }
+.trial .record-tools button:hover { background: var(--mist); }
+.trial .record-tools textarea { flex-basis: 100%; font: inherit; }
+@media print {
+  .trial :is(.record-tools,.site-head,.proto-end,.jump,.p-rail,.case-action,.thread-nav,.open-viewer,.loupe-hint) { display: none !important; }
+  .trial .p-body, .trial .p-hero-grid, .trial .d-hero-grid { display: block; }
+  .trial .p-hero, .trial .p-hero * { background: white !important; color: black !important; box-shadow: none !important; }
+  .trial .p-hero .e-photo { position: relative; z-index: auto; }
+  .trial .e-photo::after { display: none; }
+  .trial .e-photo figcaption { position: static; max-width: none; }
+  .trial .p-hero img { max-height: 18rem; object-fit: contain !important; }
+  .trial .reveal, .trial .reveal * { opacity: 1 !important; transform: none !important; }
+  .trial .step, .trial .crime-list li { break-inside: avoid; }
+}

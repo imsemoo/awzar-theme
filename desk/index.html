@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>أوزار | مكتب التحرير</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="desk.css?v=58">
+<body>
+<aside>
+<div class="desk-brand"><a href="#dashboard"><img src="logo.svg" width="93" alt="أوزار"></a><small>مكتب التحرير</small>
+<button id="sections" aria-expanded="false" aria-controls="navigation">الأقسام<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8"><path d="M2 4h16M2 10h16M2 16h16"/><path d="M3 3l14 14M3 17L17 3"/></svg></button>
+</div>
+<nav id="navigation" aria-label="أقسام مكتب التحرير"><a href="#dashboard">نظرة عامة</a><a href="#all">سجل الملفات</a><a href="#person">الأشخاص</a><a href="#event">القضايا</a><a href="#doc">الوثائق</a><a href="#org">الجهات</a><a href="#voices">الشهادات</a><a href="#victims">الضحايا</a><a href="#media">الوسائط</a><a href="#books">الدفاتر</a><a href="#home">الرئيسية</a><a href="#review">قائمة المراجعة</a><a href="#proof">سلسلة الإثبات</a><a href="#sources">المصادر</a><a href="#fixes">التصحيحات</a><a href="#users">المستخدمون</a><a href="#versions">الإصدارات</a><a href="#settings">الإعدادات</a><a href="#roles">الصلاحيات</a><a href="#history">سجل التغييرات</a><a href="#model">هيكلة البيانات</a></nav></aside>
+<main><header><label for="role">الدور</label><select id="role" aria-label="محاكاة الدور"><option>مدير</option><option>باحث</option><option>مراجع</option><option>قارئ</option></select> <span>بدون نشر · <a href="../" target="_blank" rel="noopener">عرض الموقع ↗</a></span></header>
+<div class="heading"><h1 tabindex="-1"></h1><button id="add">＋ ملف جديد</button></div>
+<section id="list"><div id="stats"></div>
+<div class="tools"><input type="search" placeholder="ابحث بالاسم أو رقم الملف" aria-label="بحث"><select aria-label="حالة التحرير"><option value="">كل الحالات</option><option>مسودة</option><option>بانتظار المراجعة</option><option>مراجع</option><option>معتمد محليا</option></select><output></output></div>
+<div id="rows"></div></section><section id="other"></section></main>
+<dialog aria-labelledby="caption"><form><div class="heading"><h2 id="caption"></h2><button type="button" id="close" aria-label="إغلاق">×</button></div>
+<div id="fields"></div><footer><button value="draft" class="light">حفظ مسودة</button><button value="review">إحالة للمراجعة</button></footer></form></dialog>
+<dialog id="panel" aria-labelledby="panelTitle"><form id="work"></form></dialog><script src="workflow.js?v=57"></script><script src="studio.js?v=57"></script><script src="desk.js?v=57"></script></body></html>

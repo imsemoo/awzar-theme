@@ -1,0 +1,200 @@
+[
+  {
+    "key": "person-netanyahu",
+    "kind": "person",
+    "title": "بنيامين نتنياهو",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Benjamin_Netanyahu%2C_February_2023.jpg/500px-Benjamin_Netanyahu%2C_February_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "serial": "ش-00201",
+    "related": "event-gaza",
+    "state": 1
+  },
+  {
+    "key": "person-gallant",
+    "kind": "person",
+    "title": "يوآف غالانت",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Yoav_Galant_1.jpg/500px-Yoav_Galant_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "serial": "ش-00202",
+    "related": "event-gaza",
+    "state": 0
+  },
+  {
+    "key": "person-assad",
+    "kind": "person",
+    "title": "بشار الأسد",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg/500px-Bashar_al-Assad_%282018-05-17%29_02_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "serial": "ش-00176",
+    "related": "event-syria",
+    "state": 2
+  },
+  {
+    "key": "person-krstic",
+    "kind": "person",
+    "title": "راديسلاف كرستيتش",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Radislav_Krstic2013.jpg/500px-Radislav_Krstic2013.jpg",
+    "serial": "ش-00033",
+    "related": "event-srebrenica",
+    "state": 0
+  },
+  {
+    "key": "person-karadzic",
+    "kind": "person",
+    "title": "رادوفان كاراجيتش",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Evstafiev-Radovan_Karadzic_3MAR94.jpg",
+    "serial": "ش-00031",
+    "related": "event-srebrenica",
+    "state": 1
+  },
+  {
+    "key": "person-mladic",
+    "kind": "person",
+    "title": "راتكو ملاديتش",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Evstafiev-ratko-mladic-1993-w.jpg",
+    "serial": "ش-00032",
+    "related": "event-srebrenica",
+    "state": 0
+  },
+  {
+    "key": "person-majid",
+    "kind": "person",
+    "title": "علي حسن المجيد",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Detail_Ali_Hassan_al-Majid.jpg",
+    "serial": "ش-00058",
+    "related": "event-anfal",
+    "state": 2
+  },
+  {
+    "key": "person-minaung",
+    "kind": "person",
+    "title": "مين أونغ هلاينغ",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/President_Min_Aung_Hlaing_2026_%28cropped%29.jpg/500px-President_Min_Aung_Hlaing_2026_%28cropped%29.jpg",
+    "serial": "ش-00140",
+    "related": "event-rakhine",
+    "state": 0
+  },
+  {
+    "key": "person-philip",
+    "kind": "person",
+    "title": "فيليب الثالث",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Felipe_III_de_Espa%C3%B1a.jpg/500px-Felipe_III_de_Espa%C3%B1a.jpg",
+    "serial": "ش-00007",
+    "related": "event-moriscos",
+    "state": 1
+  },
+  {
+    "key": "person-hulagu",
+    "kind": "person",
+    "title": "هولاكو خان",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Hulagu_Khan_%28portrait%29._Timurid_genealogy_1405-1409_%28Topkapi_Sarayi_M%C3%BCzesi%2C_H2152%29_f.38b.jpg",
+    "serial": "ش-00001",
+    "related": "event-baghdad",
+    "state": 0
+  },
+  {
+    "key": "event-gaza",
+    "kind": "event",
+    "title": "حرب الإبادة على غزة",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Damage_in_Gaza_Strip_during_the_October_2023_-_32.jpg/960px-Damage_in_Gaza_Strip_during_the_October_2023_-_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "serial": "ح-00201",
+    "related": "",
+    "state": 2
+  },
+  {
+    "key": "event-syria",
+    "kind": "event",
+    "title": "قمع الثورة السورية",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ghouta_Zamalka_22-2-2018.jpg/960px-Ghouta_Zamalka_22-2-2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "serial": "ح-00176",
+    "related": "",
+    "state": 0
+  },
+  {
+    "key": "event-srebrenica",
+    "kind": "event",
+    "title": "الإبادة في سربرنيتسا",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Srebrenica_massacre_memorial_gravestones_2009_1.jpg/960px-Srebrenica_massacre_memorial_gravestones_2009_1.jpg",
+    "serial": "ح-00031",
+    "related": "",
+    "state": 1
+  },
+  {
+    "key": "event-anfal",
+    "kind": "event",
+    "title": "حملة الأنفال",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Exhumed_Belongings_of_Victims_of_Anfal_Genocide_-_3rd_International_Conference_on_Mass_Graves_in_Iraq_-_Erbil_-_Iraq_-_03.jpg/960px-Exhumed_Belongings_of_Victims_of_Anfal_Genocide_-_3rd_International_Conference_on_Mass_Graves_in_Iraq_-_Erbil_-_Iraq_-_03.jpg",
+    "serial": "ح-00058",
+    "related": "",
+    "state": 0
+  },
+  {
+    "key": "event-halabja",
+    "kind": "event",
+    "title": "الهجوم الكيميائي على حلبجة",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Halabja_monument_of_chemical_attack.jpg/960px-Halabja_monument_of_chemical_attack.jpg",
+    "serial": "ح-00059",
+    "related": "",
+    "state": 2
+  },
+  {
+    "key": "event-rakhine",
+    "kind": "event",
+    "title": "حملة الجيش على الروهينجا",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Kutupalong_Refugee_Camp_%28John_Owens-VOA%29.jpg/960px-Kutupalong_Refugee_Camp_%28John_Owens-VOA%29.jpg",
+    "serial": "ح-00140",
+    "related": "",
+    "state": 0
+  },
+  {
+    "key": "event-moriscos",
+    "kind": "event",
+    "title": "طرد الموريسكيين",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/66/L%27expulsi%C3%B3_a_Vinaroz._Pere_Oromig_i_Francisco_Peralta.jpg",
+    "serial": "ح-00007",
+    "related": "",
+    "state": 1
+  },
+  {
+    "key": "event-baghdad",
+    "kind": "event",
+    "title": "سقوط بغداد",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Fall_Of_Baghdad_%28Diez_Albums%29.jpg/960px-Fall_Of_Baghdad_%28Diez_Albums%29.jpg",
+    "serial": "ح-00001",
+    "related": "",
+    "state": 0
+  },
+  {
+    "key": "doc-caracena",
+    "kind": "doc",
+    "title": "رسالة تبليغ مرسوم طرد الموريسكيين",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg/960px-Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg",
+    "serial": "و-00007",
+    "related": "event-moriscos",
+    "state": 2
+  },
+  {
+    "key": "doc-memorable",
+    "kind": "doc",
+    "title": "كتاب الطرد المطبوع",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Memorable_expulsion_y_iustissimo_destierro.jpg",
+    "serial": "و-00008",
+    "related": "event-moriscos",
+    "state": 0
+  },
+  {
+    "key": "doc-roundcity",
+    "kind": "doc",
+    "title": "خريطة بغداد المدورة في زمن المنصور",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Round_City_in_the_Time_of_Mansur_%28Le_Strange%29.png/960px-Round_City_in_the_Time_of_Mansur_%28Le_Strange%29.png",
+    "serial": "و-00002",
+    "related": "event-baghdad",
+    "state": 1
+  },
+  {
+    "key": "doc-baghdad1258",
+    "kind": "doc",
+    "title": "حصار بغداد في جامع التواريخ",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bagdad1258.jpg/960px-Bagdad1258.jpg",
+    "serial": "و-00003",
+    "related": "event-baghdad",
+    "state": 0
+  }
+]
