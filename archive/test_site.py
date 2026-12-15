@@ -75,6 +75,22 @@ class ArchiveTests(unittest.TestCase):
                 links = r'<a [^>]*href="([^"]+)"'
                 self.assertCountEqual(re.findall(links, footer), re.findall(links, old_footer), path.name)
 
+    def test_method_example_and_checks(self):
+        body = render('method')
+        self.assertIn('href="#example"', body)
+        self.assertEqual(body.count('id="example"'), 1)
+        self.assertIn('بالفحوص الخمسة نفسها', body)
+        self.assertEqual(body.count('type="checkbox"'), 5)
+        for n in range(1, 6):
+            self.assertIn(f'for="check-{n}"', body)
+            self.assertIn(f'id="check-{n}" type="checkbox" aria-describedby="question-{n}"', body)
+            self.assertIn(f'id="question-{n}"', body)
+        preview = re.search(r'<a class="proof-slip".*?</a>', body, re.S)[0]
+        example = re.search(r'<div class="m-example".*?</ol>', body, re.S)[0]
+        for code in ('est', 'likely'):
+            self.assertIn(f'assets/ink/{code}.svg', preview)
+            self.assertIn('glyph g-'+code, example)
+
     def test_volume_contents(self):
         shelf = render('readings')
         for key, count in zip(COVERS, (6, 4, 9, 4, 4, 4)):
@@ -167,6 +183,18 @@ class ArchiveTests(unittest.TestCase):
                 baseline = re.sub(r'<details class="volume-contents".*?</details>', '', baseline, flags=re.S)
                 baseline = re.sub(r'<a class="back-contents".*?</a>', '', baseline)
                 baseline = re.sub(r' id="part-[0-9]+"', '', baseline)
+            if name == 'method.html':
+                # Compare the original questions and editorial content without the new controls.
+                baseline = baseline.replace('method.css?v=63','method.css?v=61')
+                baseline = baseline.replace('بالفحوص الخمسة نفسها', 'بالفحوص الأربعة نفسها')
+                baseline = baseline.replace('class="m-example" id="example"', 'class="m-example"')
+                baseline = re.sub(r'<nav class="method-(?:shortcuts|exit)".*?</nav>', '', baseline, flags=re.S)
+                baseline = re.sub(r'<a class="proof-slip".*?</a>', '', baseline, flags=re.S)
+                baseline = re.sub(r'<p class="seal-guide">.*?</p>', '', baseline)
+                baseline = re.sub(r'<form class="source-review".*?(<ol class="m-checks">.*?</ol>).*?</form>',
+                                  r'\1', baseline, flags=re.S)
+                baseline = re.sub(r'<input id="check-(\d)"[^>]*><h3><label[^>]*>(.*?)</label></h3><p id="question-\d">',
+                                  r'<span class="m-no">\1</span><h3>\2</h3><p>', baseline)
             # Remove only the new illustrations and validated assessment rows.
             if name == 'readings.html' or name.startswith('book-'):
                 for n,key in enumerate(COVERS, 1):
