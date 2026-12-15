@@ -1,3 +1,6 @@
+@font-face{font-family:Tajawal;src:url("../assets/ink/Tajawal-Medium.ttf");font-weight:400 500;font-display:swap}
+@font-face{font-family:Tajawal;src:url("../assets/ink/Tajawal-ExtraBold.ttf");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url("../assets/ink/ArefRuqaa-Bold.ttf");font-weight:700;font-display:swap}
 *{box-sizing:border-box}body{margin:0;color:#14213d;font:500 17px/1.6 Tajawal,Arial,sans-serif;display:grid;grid-template-columns:232px minmax(0,1fr)}
 a{color:inherit}
 aside{
@@ -149,3 +152,7 @@ dialog footer button{font-size:15px;padding:9px}
  .row .state{line-height:1.25}
 
 }
+
+/* Editorial states stay distinct from the public evidence seals. */
+.heading h1{font-family:"Aref Ruqaa",Tajawal,serif;font-weight:700;line-height:1.55;padding-block-end:.12em}
+.heading h1::before{content:"";display:inline-block;width:.31em;height:.31em;background:#b3261e;transform:rotate(45deg);margin-inline-end:.5em;vertical-align:.21em}

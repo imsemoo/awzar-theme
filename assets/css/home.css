@@ -378,12 +378,11 @@ figure.img-failed .img-missing { inset: .75rem; inset-block-end: auto; aspect-ra
 .xref:hover .x-cell { border-color: var(--ink); }
 .xref:hover .x-link { border-color: var(--seal); background: var(--card); }
 
-/* status key: a hover turns the stamp a quarter, which keeps a diamond a diamond */
+/* Keep the Arabic lettering upright when the whole card changes tone. */
 .status-key li { transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
 .status-key .glyph { transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
 @media (hover: hover) {
   .status-key li:hover { transform: translateY(-.35rem); border-color: var(--ink); box-shadow: 0 1.25rem 2rem -1.5rem rgb(20 33 61 / .45); }
-  .status-key li:hover .glyph { transform: rotate(90deg) scale(1.2); }
 }
 
 /* ---------- AWZAR marks ----------
@@ -768,7 +767,21 @@ figure.img-failed .img-missing { inset: .75rem; inset-block-end: auto; aspect-ra
 .status-key .k-est .glyph { color: var(--key-glyph-est, var(--seal)); }
 .status-key .k-likely .glyph, .status-key .k-disputed .glyph { color: var(--key-glyph, var(--ink)); }
 @media (hover: hover) {
-  .status-key li:hover { background: var(--ink); border-color: var(--ink); color: var(--ink-soft); --key-strong: #fff; --key-seal-bg: transparent; --key-line: rgb(255 255 255 / .2); --key-glyph: #fff; --key-glyph-est: var(--seal-light); }
+  .status-key li:is(:hover, :focus-within) {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ink-soft);
+    --key-strong: #fff;
+    --key-line: rgb(255 255 255 / .24);
+  }
+  .status-key li:is(:hover, :focus-within) .glyph {
+    --print: var(--reverse);
+    transform: none;
+  }
+  .status-key li:is(:hover, :focus-within) em { color: inherit; }
+  .status-key li:is(:hover, :focus-within) .key-bar {
+    background: linear-gradient(to left, var(--key-strong) calc(var(--share) * 100%), var(--key-line) 0);
+  }
 }
 @media (max-width: 1100px) { .status-key { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .status-key { grid-template-columns: repeat(2, minmax(0, 1fr)); } .key-seal { inline-size: 3.25rem; block-size: 3.25rem; } }

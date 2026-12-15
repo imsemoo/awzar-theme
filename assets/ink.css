@@ -1,0 +1,282 @@
+/* G3 — Signature. Use the native archive type scale for reading and microcopy. */
+@font-face { font-family: Tajawal; src: url("ink/Tajawal-Medium.ttf"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: Tajawal; src: url("ink/Tajawal-ExtraBold.ttf"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Aref Ruqaa"; src: url("ink/ArefRuqaa-Bold.ttf"); font-weight: 700; font-display: swap; }
+:root { --signature: "Aref Ruqaa", Tajawal, serif; --proof-red: #ff897e; }
+body .hall-title, body.r4 .p-hero h1, body.r4 .mast h1, body.r4 .mobile-name h1 {
+  font-family: var(--signature); font-weight: 700; line-height: 1.52; letter-spacing: normal;
+  padding-block-end: .19em; text-wrap: balance;
+}
+body .hall-title { line-height: 1.42; }
+body.trial-person .p-hero .p-portrait { background-color: #f1f3f6; }
+body.trial-person .p-hero, body.trial-doc .p-hero {
+  background: #0e182e url("ink/watermark.svg") no-repeat 83% 47% / min(46vw, 48rem);
+}
+body.trial-doc .p-hero { background-position: 2% 50%; }
+.trial .p-hero .eyebrow { color: #d7e0f4; }
+body .folio-page { background-color: #fff; }
+
+/* A small one-colour die plus a label in dense lists. Full lettering in the register. */
+.g-est { --symbol: url("ink/est-small.svg"); --print: url("ink/est.svg"); --reverse: url("ink/est-light.svg"); }
+.g-likely { --symbol: url("ink/likely-small.svg"); --print: url("ink/likely.svg"); --reverse: url("ink/likely-light.svg"); }
+.g-open { --symbol: url("ink/open-small.svg"); --print: url("ink/open.svg"); --reverse: url("ink/open-light.svg"); }
+.g-disputed { --symbol: url("ink/disputed-small.svg"); --print: url("ink/disputed.svg"); --reverse: url("ink/disputed-light.svg"); }
+.g-refuted { --symbol: url("ink/refuted-small.svg"); --print: url("ink/refuted.svg"); --reverse: url("ink/refuted-light.svg"); }
+.g-claim { --symbol: url("ink/claim-small.svg"); --print: url("ink/claim.svg"); --reverse: url("ink/claim-light.svg"); }
+i.glyph {
+  display: inline-block; flex: none; inline-size: 1.35rem; block-size: 1.35rem;
+  background: currentColor; mask: var(--symbol) center / contain no-repeat; vertical-align: middle;
+}
+body .status-key .key-seal, body .status-key .glyph {
+  inline-size: min(100%, 8rem); block-size: auto; aspect-ratio: 1; margin: 0 auto .25rem;
+  background: transparent; border: 0; padding: 0;
+}
+body .status-key .glyph, .ink-print { display: block; mask: none; background: var(--print) center / contain no-repeat; }
+body .status-key li { text-align: center; grid-template-rows: auto auto 1fr auto; }
+body .status-key li > b { font-size: 1.25rem; }
+body .status-key li > span { font-size: 1rem; }
+body .status-key li > em { text-align: start; }
+body .status-key button { margin: auto; color: var(--ink); }
+button.ink-trigger {
+  min-block-size: 2rem; padding: 0; border: 0; background: none; border-radius: 0; cursor: pointer;
+  font-family: inherit; text-align: start; text-decoration: underline dotted; text-underline-offset: .32em;
+}
+button.ink-trigger:focus-visible, .ink-note :focus-visible, .ink-path a:focus-visible, .ink-tour button:focus-visible {
+  outline: 3px solid #f26559; outline-offset: 4px;
+}
+button.ink-trigger:hover { text-decoration-style: solid; }
+body.r4 .p-hero :is(.proof, .e-count, .d-worth) .glyph {
+  inline-size: clamp(3rem,4.5vw,4.5rem); block-size: auto; aspect-ratio: 1;
+  mask: none; background: var(--reverse) center / contain no-repeat;
+}
+body .p-hero .e-count .seal-line { white-space: normal; }
+body.r4 .p-hero :is(.status,.seal-line), .d-worth .ink-trigger { color: white; min-block-size: 44px; }
+body.r4 .p-hero .d-worth small { color: white; font-size: 1rem; font-weight: 700; }
+.d-worth .ink-trigger { display: inline-flex; align-items: center; gap: .6rem; font-size: inherit; font-weight: inherit; }
+body.r4 .p-hero .proof .chain li:not(.chain-resp) { min-inline-size: 0; }
+.ink-note { color: #14213d; margin: auto; width: min(92vw, 35rem); max-height: 91dvh; padding: 0; border: 0; background: white; overscroll-behavior: contain; }
+.ink-note::backdrop { background: rgb(6 14 29 / .82); }
+html:has(.ink-note[open]) { overflow: hidden; }
+.ink-note form {
+  position: sticky; inset-block-start: 0; z-index: 1; display: flex; justify-content: space-between;
+  align-items: center; padding: .5rem 1.4rem; color: white; background: #0e182e;
+}
+.ink-note form button { padding: .5rem; min-height: 44px; border: 0; color: white; background: none; font: inherit; cursor: pointer; }
+.ink-copy { text-align: center; padding: 1.5rem clamp(1rem, 4vw, 2.5rem); }
+.ink-print { width: min(39vw, 9rem); aspect-ratio: 1; margin: 0 auto 1rem; }
+.ink-note h2 { font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.4; }
+.ink-copy p { line-height: 1.65; font-size: 1.1rem; margin: .75rem 0; overflow-wrap: anywhere; }
+.ink-copy .ink-scope { font-size: .95rem; color: #555e71; border-block-start: 1px solid var(--rule); padding-block-start: .9rem; }
+.ink-copy a { font-weight: 700; display: block; padding: .65rem; text-decoration: underline; text-underline-offset: .28em; }
+.ink-copy .ink-jump { color: white; background: #14213d; margin-block: 1rem .3rem; text-decoration: none; }
+.ink-copy .ink-jump:hover { background: var(--seal); }
+.ink-copy [hidden],.ink-copy :empty:not(.ink-print) { display: none; }
+.ink-method { color: var(--seal); }
+@media (prefers-reduced-motion: no-preference) {
+  .ink-note[open] .ink-print { animation: press-ink .32s cubic-bezier(.16,1,.3,1); }
+  .ink-trigger .glyph { transition: transform .24s; }
+  .ink-trigger:is(:hover,:focus-visible) .glyph { transform: scale(1.07) rotate(-4deg); }
+  @keyframes press-ink { from { opacity: .2; transform: rotate(-6deg) scale(1.16); } }
+}
+
+/* Follow the same city through three distinct dates. */
+.ink-path { display: flex; align-items: center; gap: 1rem; padding: 1.3rem var(--pad,5vw); background: #14213d; color: white; }
+.ink-path strong { font: 700 1.6rem/1.6 var(--signature); padding-inline-end: 2vw; }
+.ink-path a { position: relative; flex: 1; text-align: center; font-size: 1rem; color: white; text-decoration: none; }
+.ink-path a:before { content: ""; display: block; width: 9px; height: 9px; background: #14213d; border: 2px solid currentColor; transform: rotate(45deg); margin: 0 auto .6rem; }
+.ink-path a:not(:last-child):after { content: ""; position: absolute; inset-inline-start: calc(50% + 12px); top: 6px; border-top: 1px solid #78859f; width: calc(100% - 8px); }
+.ink-path bdi { display: block; font: 700 1.35rem/1.35 Consolas, monospace; }
+.ink-path a:is([aria-current],:hover) { color: var(--proof-red); }
+.ink-path a[aria-current]:before { background: currentColor; outline: 1px solid; outline-offset: 3px; }
+.ink-tour:not([hidden]) { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.ink-tour p { flex: 1 1 20rem; font-size: 1rem; line-height: 1.5; margin: 0; }
+.ink-tour button { font: inherit; min-height: 44px; }
+.ink-tour button[aria-pressed=true] { color: var(--proof-red); text-decoration: underline; text-underline-offset: .3em; }
+.viewer[open]:has(.ink-tour:not([hidden])) { grid-template-rows: auto minmax(0,1fr) auto auto; }
+@media(max-width:760px) {
+  body .hall-title { line-height: 1.4; }
+  body.r4 .p-hero .mobile-name h1 { font-size: clamp(2rem,8vw,3.2rem); line-height: 1.55; }
+  body.r4 .p-hero :is(.proof,.e-count) :is(.status,.seal-line) { display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; line-height: 1.5; }
+  .ink-path { flex-wrap: wrap; }
+  .ink-path strong { width: 100%; font-size: 1.3rem; }
+  .ink-path a { font-size: .94rem; }
+  body .status-key li { padding: .85rem .55rem; }
+  .ink-tour:not([hidden]) { gap: .4rem; }
+  .ink-tour p { font-size: .92rem; flex-basis: 100%; }
+  .ink-tour button { font-size: .9rem; padding-inline: .55rem; }
+}
+@media print {
+  .ink-note, .ink-path, .ink-tour { display: none; }
+  body i.glyph { print-color-adjust: exact; }
+  button.ink-trigger { text-decoration: none; }
+}
+.ink-copy .ink-subject { font-size: 1rem; margin-block-end: .2rem; color: #5b6170; }
+body .viewer-tools select, body.library main select {
+  appearance: none; padding-inline: .8rem 2.25rem; text-overflow: ellipsis;
+  background-position: left .75rem center; background-repeat: no-repeat; background-size: 14px 9px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%2314213D' stroke-width='2'/%3E%3C/svg%3E");
+}
+body .viewer-tools select {
+  color: #fff; background-color: #14213d; min-height: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+}
+@media(max-width:480px) {
+  body.library main .tools { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+  body.library main .tools :is(button,input) { grid-column: 1/-1; }
+  body.library main .tools select { min-inline-size: 0; }
+}
+@media(forced-colors:active) {
+  body .viewer-tools select, body.library main select { appearance: auto; background-image: none; padding-inline: .5rem; }
+}
+
+/* Signature inside the archive. Keep navigational labels in the reading face. */
+.r4 .p-sec .sec-head h2, .r4 .credits h2, .r4 .book-list h2,
+.r4 .dos-where h3, .r4 .pair-head h3, .r4 .layer-main h3, .r4 .reg-group h3 {
+  font: 700 clamp(1.65rem, 2.8vw, 2.6rem)/1.52 var(--signature);
+  text-wrap: balance;
+}
+.r4 .sec-head h2 { min-inline-size: 0; }
+.r4 .sec-head .sec-lede { line-height: 1.65; }
+.r4 .proto-end { background-image: url("ink/watermark.svg"); background-repeat: no-repeat; background-size: auto 115%; background-position: 100% 50%; }
+
+/* A book keeps its engraved plate on the shelf, in the register and at the chapter opening. */
+.binding {
+  display: grid; place-items: center; position: relative; isolation: isolate;
+  aspect-ratio: 3/4; padding-inline-start: 5%; background: #eef1f5;
+  border-inline-start: .3rem solid #8998b0; border-block-end: 4px double #8392aa;
+  color: #14213d; --rubric: #b3261e;
+}
+.binding::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 4%; border-inline-start: 1px solid currentColor; opacity: .22; }
+.book-list li:nth-child(even) .binding,
+:is(.view-book-voices,.view-book-memory,.view-book-mizan) .binding {
+  background: #1e304f; color: white; --rubric: #ff897e; border-inline-start-color: #465a79;
+}
+.binding .engraving { direction: ltr; width: 76%; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.binding .rubric { fill: var(--rubric); stroke: none; }
+.r4 .book-list {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: clamp(2rem,5vw,5rem); padding-block-start: 1.25rem;
+}
+.r4 .book-list a {
+  position: relative; align-items: center; height: 100%;
+  grid-template-columns: clamp(6rem,10vw,10rem) minmax(0,1fr); gap: clamp(1rem,2vw,2.25rem);
+  padding-block: clamp(1.5rem,2.6vw,2.7rem);
+}
+.r4 .book-list .binding { width: 100%; color: #14213d; }
+.r4 .book-list li:nth-child(even) .binding { color: white; }
+.r4 .book-list .binding span {
+  position: absolute; inset-block-start: 4%; inset-inline-start: 10%;
+  line-height: 1; color: var(--rubric); font-family: var(--sans);
+}
+.r4 .book-list h2 { font-size: clamp(1.45rem,2.1vw,2.1rem); padding-inline-end: 1.5rem; }
+.r4 .book-list p { line-height: 1.7; }
+.r4 .book-list b { position: absolute; inset-inline-end: 0; inset-block-start: 1.6rem; }
+.r4 .book-list a:focus-visible h2, .book-links a:is(:hover,:focus-visible) { color: var(--seal); }
+.r4 .mast:has(.binding) {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: auto auto auto; align-content: center; column-gap: 2rem;
+  background: #0b1426 url("ink/watermark.svg") 23% center / auto 165% no-repeat;
+}
+.mast .binding {
+  grid-area: 1/2/4/3; width: clamp(9rem,14vw,15rem); padding-inline-start: 4%;
+  margin-inline-end: clamp(1rem,8vw,10rem); align-self: center; transform: rotate(-4deg);
+  box-shadow: .35rem .45rem 0 #7b899e, .75rem .9rem 0 #263855;
+}
+.mast:has(.binding) > a { justify-self: start; align-self: end; }
+.mast:has(.binding) > p { align-self: start; }
+.mast:has(.binding) h1 { align-self: center; }
+.r4 .book-links { border-block-start: 1px solid #c4cede; padding-block: 1.4rem; }
+@media (max-width: 64rem) {
+  .r4 .book-list { grid-template-columns: minmax(0,1fr); }
+  .r4 .book-list a { grid-template-columns: clamp(5.5rem,18vw,8rem) minmax(0,1fr); }
+  .r4 .book-list h2 { font-size: clamp(1.45rem,4vw,2rem); }
+  .mast .binding { margin-inline-end: .85rem; }
+}
+@media (max-width: 40rem) {
+  .r4 .mast:has(.binding) { column-gap: .9rem; row-gap: .65rem; }
+  .mast .binding { grid-row: 1/3; width: clamp(4.25rem,20vw,6.5rem); margin-inline-end: .5rem; }
+  .mast:has(.binding) p { grid-column: 1/-1; margin-block-start: .5rem; }
+  .r4 .mast:has(.binding) h1 { margin: 0; font-size: clamp(1.85rem,7.1vw,2.5rem); }
+  .mast:has(.binding) a { font-size: .9rem; }
+  .r4 .book-list p { font-size: .97rem; }
+  .r4 .book-list b { inset-block-start: 1.4rem; }
+  .r4 .book-list .binding span { font-size: .8rem; }
+  .r4 .book-links { gap: .5rem 1rem; }
+  .r4 .book-links a { min-height: 44px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .book-list .binding { transition: transform .3s var(--ease); }
+  .book-list a:is(:hover,:focus-visible) .binding { transform: translateY(-.3rem) rotate(-2deg); }
+}
+
+/* Name the fact beside each full impression. Leave small marks in lists of evidence. */
+.r4 .catalog .entry { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .15rem .5rem; }
+.r4 .entry > :is(small,h2,p) { grid-column: 1/-1; }
+.r4 .entry > p { margin-block-end: .45rem; }
+.r4 .entry .direction { grid-column: 2; align-self: center; }
+.r4 .entry-proof { display: flex; flex-wrap: wrap; gap: .25rem .65rem; align-items: center; }
+.view-documents .entry p { overflow-wrap: anywhere; }
+.r4 .catalog .plate img { display: block; }
+.view-people .catalog .plate img { filter: grayscale(1); }
+.view-people .catalog a:is(:hover,:focus-visible) img { filter: none; }
+.r4 .idx-row > .idx-seal { flex-wrap: wrap; }
+.r4 .idx-opt:has(.glyph) { min-block-size: 3.6rem; }
+.r4 :is(.entry-proof,.idx-seal,.step-head,.dos-proof,.layer-main,.pair-head,.t-fields,.reg-meta) .status {
+  display: inline-flex; width: auto; height: auto; min-inline-size: 0;
+  background: transparent; color: var(--ink); box-shadow: none; border: 0;
+  gap: .5rem; padding: 0; align-items: center; white-space: normal;
+  font: 700 .96rem/1.55 var(--sans);
+}
+.r4 :is(.entry-proof,.idx-seal,.idx-opt,.step-head,.dos-proof,.layer-main,.pair-head,.t-fields,.reg-meta,.d-proves,.ledger-col h3) i.glyph {
+  display: block; inline-size: 3.15rem; block-size: auto; flex: none; aspect-ratio: 1;
+  mask: none; background: var(--print) center / contain no-repeat;
+}
+.r4 :is(.step-head,.d-proves,.ledger-col h3) i.glyph { inline-size: clamp(3.5rem,5vw,4.75rem); }
+.r4 .idx-opt i.glyph { inline-size: 2.65rem; }
+.r4 .idx-opt[aria-pressed="true"] i.glyph { background-image: var(--reverse); }
+.r4 .voices.band .t-fields .status { color: white; }
+.r4 .voices.band .t-fields .status i.glyph { background-image: var(--reverse); }
+.r4 .catalog .entry-proof small { font-size: .875rem; }
+.r4 .entry-proof .status { font-size: .9rem; }
+.r4 .catalog a:focus-visible, .r4 .book-list a:focus-visible { outline-offset: .3rem; }
+@media (max-width: 40rem) {
+  .r4 .entry-proof { display: grid; justify-items: start; }
+  .r4 .entry .direction { align-self: end; }
+  .r4 .entry-proof i.glyph { inline-size: 2.75rem; }
+  .r4 .entry .direction { font-size: 1.1rem; }
+}
+
+/* A finding and its count travel together. The archive number remains on the image. */
+.view-cases .entry .entry-count {
+  display: block; grid-column: 1/-1; margin-block: .4rem;
+  padding-inline-start: .9rem; border-inline-start: 3px solid var(--seal);
+  color: var(--ink); line-height: 1.65;
+}
+.r4 .catalog li { display: flex; min-inline-size: 0; }
+.r4 .catalog li[hidden] { display: none; }
+.r4 .catalog li > a { display: grid; width: 100%; grid-template-rows: auto 1fr; }
+.r4 .catalog .entry { grid-template-rows: auto auto 1fr auto; align-items: start; }
+.r4 .catalog .entry .direction { align-self: center; }
+.r4 .catalog .entry-proof { align-self: end; }
+.view-cases .catalog .entry { grid-template-rows: auto auto auto 1fr auto; }
+.r4.view-cases .entry-proof { display: flex; }
+.r4 .mizan-list h3 { font: 700 clamp(1.4rem,2.1vw,2rem)/1.6 var(--signature); }
+.r4 .credits h2, .r4 .draft > p { position: relative; }
+.r4 .credits h2 { padding-inline-start: 1.3rem; }
+.r4 .credits h2::before, .r4 .draft > p::before {
+  content: ""; position: absolute; width: .6rem; height: .6rem;
+  inset-inline-start: 0; top: calc(50% - .35rem); transform: rotate(45deg); background: var(--seal);
+}
+.r4 .draft > p::before { inset-inline-start: calc(-.3rem - 1.5px); top: 0; }
+.r4 .draft > p { padding-inline-start: 1.45rem; }
+.r4.view-404 .mast, .r4.view-corrections .mast { background: #0b1426 url("ink/watermark.svg") no-repeat 16% 50% / auto 145%; }
+.r4 .proto-end a[href="method.html#seals"] { display: flex; gap: .65rem; align-items: center; }
+.r4 .proto-end a[href="method.html#seals"]::after {
+  content: ""; display: block; width: 2.65rem; aspect-ratio: 1;
+  background: url("ink/est-light.svg") center / contain no-repeat;
+}
+@media print {
+  .r4 .mast .binding { transform: none; box-shadow: none; }
+  .r4 .voices.band .t-fields .status { color: var(--ink); }
+  .r4 .voices.band .t-fields .status i.glyph { background-image: var(--print); }
+}
