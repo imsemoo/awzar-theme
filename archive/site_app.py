@@ -11,6 +11,9 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 GROUPS = {'people':'person-', 'cases':'event-', 'documents':'doc-'}
+GRADES = {'est':'مثبت', 'likely':'مرجح', 'open':'قيد التحقق',
+          'disputed':'متنازع عليه', 'refuted':'مفند', 'claim':'ادعاء'}
+COVERS = ('women', 'voices', 'children', 'memory', 'standards', 'mizan')
 TOKEN = re.compile(r'{{([\w.-]+)}}')
 
 @lru_cache(maxsize=256)
@@ -38,18 +41,36 @@ def render(slug, root=ROOT, records=None):
         return str(records[key][name])
     def text(value):
         return escape(TOKEN.sub(field,value))
+    def assessment(key, item):
+        code = item['assessment']
+        subject = 'صلته بالحدث' if key.startswith('person-') else 'العدد'
+        return template('assessment').format(subject=subject, code=code, label=GRADES[code])
     def result(pair):
         key, item = pair
         row = template('results/'+key).replace('{{order}}',str(int(item['order'])))
+        if '{{assessment}}' in row:
+            row = row.replace('{{assessment}}', assessment(key, item))
         return TOKEN.sub(lambda m: escape(field(m)), row)
     def card(key, item, first):
         values = {k:text(item[k]) for k in ('keywords','detail','context')}
         values.update({k:escape(item[k]) for k in ('title','facet','year','image','serial')})
         values['file_label'] = escape(file_label(item))
+        values['assessment'] = ''
+        if not key.startswith('doc-'):
+            if key.startswith('event-'):
+                values['assessment'] = '<span class="entry-count">' + text(item['count']) + '</span>'
+            values['assessment'] += '<span class="entry-proof">' + assessment(key, item) + '</span>'
         return template('card').format(**values,slug=key,loading='loading="eager" fetchpriority="high"' if first else 'loading="lazy"')
     def resolve(m):
         name = m[1]
-        if name =='svg':
+        if name.startswith('cover.') and name[6:] in COVERS:
+            return template('covers/'+name[6:])
+        if name == 'signature':
+            definitions = read(source/'pages/method.json')['sections']['seals']
+            return template('signature').format(**{k:escape(v) for k,v in definitions.items()})
+        if name == 'baghdad_path':
+            return template('baghdad_path').replace('href="'+slug+'.html"', 'aria-current="page" href="'+slug+'.html"')
+        if name in ('svg', 'tour'):
             return template(name)
         if name in ('header','footer'):
             if name=='footer' and page['active'] not in ('sources.html','corrections.html'):
@@ -71,7 +92,7 @@ def render(slug, root=ROOT, records=None):
         return escape(field(m))
     return TOKEN.sub(resolve,template('pages/'+slug))
 
-ASSETS = {'/'+p.relative_to(ROOT/'public').as_posix():p for p in (ROOT/'public').rglob('*') if p.is_file() and p.suffix in {'.js','.css','.jpg','.svg','.png','.webp'}}
+ASSETS = {'/'+p.relative_to(ROOT/'public').as_posix():p for p in (ROOT/'public').rglob('*') if p.is_file() and p.suffix in {'.js','.css','.jpg','.svg','.png','.webp','.ttf'}}
 
 class Archive(BaseHTTPRequestHandler):
     def do_GET(self):

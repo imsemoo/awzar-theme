@@ -15,6 +15,8 @@ def export(target):
         destination = target / url.lstrip('/')
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, destination)
+    for notice in (ROOT / 'public/assets/ink').glob('*-OFL.txt'):
+        shutil.copyfile(notice, target / 'assets/ink' / notice.name)
     desk = ROOT.parent / 'desk'
     (target / 'desk').mkdir(exist_ok=True)
     for name in ('logo.svg', 'hall.jpg', 'desk.css', 'desk.js', 'studio.js', 'workflow.js', 'sample.json', 'seed.json'):

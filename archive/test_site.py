@@ -5,7 +5,7 @@ import unittest
 from html import escape, unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from site_app import render, ROOT, GROUPS, TOKEN, read
+from site_app import render, ROOT, GROUPS, TOKEN, read, COVERS, GRADES
 
 class ArchiveTests(unittest.TestCase):
     def test_live_updates(self):
@@ -42,6 +42,57 @@ class ArchiveTests(unittest.TestCase):
             self.assertIn('<span class="fid">'+code+'</span>',render(key))
             self.assertIn('<span class="p-fileno">'+code+'</span>',render(key))
 
+    def test_signature(self):
+        pages = [render(p.stem) for p in (ROOT/'templates/pages').glob('*.html')]
+        for body in pages:
+            self.assertEqual(body.count('class="ink-note"'), 1)
+            self.assertEqual(body.count('assets/ink.js?v=2'), 1)
+            self.assertEqual(body.count('assets/ink.css?v=2'), 1)
+            self.assertEqual(body.count('assets/js/viewer.js?v=1'), body.count('class="viewer-stage"'))
+            self.assertNotIn('<svg class="glyph', body)
+        keys = set(re.findall(r'class="glyph g-([a-z]+)"', render('method')))
+        self.assertEqual(keys, set('est likely open disputed refuted claim'.split()))
+        for key in keys:
+            for variant in ('', '-light', '-small'):
+                self.assertTrue((ROOT/'public/assets/ink'/(key+variant+'.svg')).is_file())
+        for slug in ('doc-baghdad1258','doc-roundcity','event-baghdad'):
+            route = re.search('<nav class="ink-path".*?</nav>', render(slug), re.S)[0]
+            self.assertEqual(route.count('aria-current="page"'), 1)
+            self.assertIn('aria-current="page" href="'+slug+'.html"', route)
+
+    def test_bound_covers(self):
+        shelf = render('readings')
+        home = render('index')
+        for n,key in enumerate(COVERS, 1):
+            drawing = read(ROOT/'templates/covers'/(key+'.html'))
+            self.assertEqual(render('book-'+key).count(drawing), 1)
+            self.assertIn(f'<span>{n:02}</span>'+drawing, shelf)
+            self.assertIn(drawing, home)
+
+    def test_scoped_assessments(self):
+        search = render('search')
+        records = read(ROOT/'content/records.json')
+        for route, prefix in GROUPS.items():
+            directory = render(route)
+            if route == 'documents':
+                self.assertNotIn('entry-proof', directory)
+                continue
+            keys = [k for k in records if k.startswith(prefix)]
+            self.assertEqual(directory.count('class="entry-proof"'), len(keys))
+            for key in keys:
+                item = records[key]
+                code = item['assessment']
+                scope = 'صلته بالحدث' if route == 'people' else 'العدد'
+                label = read(ROOT/'templates/assessment.html').format(subject=scope, code=code, label=GRADES[code])
+                card = directory.split('href="'+key+'.html">',1)[1].split('</a>',1)[0]
+                self.assertIn(label, card)
+                self.assertIn(label, search.split('href="'+key+'.html">',1)[1].split('</a>',1)[0])
+                if route == 'cases':
+                    self.assertIn(escape(item['count']),card)
+                field = 'صلة الشخص</span>' if route == 'people' else 'العدد</dt><dd>'
+                segment = render(key).split(field,1)[1].split('</i>',1)[0]
+                self.assertIn('glyph g-'+code,segment)
+
     def test_reference_and_links(self):
         def norm(value):
             return re.sub(r'\s+',' ',re.sub(r'>\s+<','><',unescape(value)))
@@ -59,7 +110,34 @@ class ArchiveTests(unittest.TestCase):
                 links = re.findall(r'class="folio-page" href="([^"]+)"', match[0])
                 self.assertCountEqual(links, docs)
                 self.assertEqual(match[0].count('<img '), len(docs))
-                baseline = body.replace(match[0], '').replace('proto.css?v=15','proto.css?v=12').replace('proto.js?v=46','proto.js?v=44')
+                # Compare the existing archive records after validating the new reading aids.
+                guide = re.search(r'<section class="impressions".*?</section>', body, re.S)[0]
+                states = re.findall(r'class="glyph g-([a-z]+)" aria-hidden="true"></i><span>([^<]+)</span>', guide)
+                self.assertEqual(len(states), 6)
+                self.assertIn('href="method.html#seals"', guide)
+                for code, title in states:
+                    self.assertIn('class="glyph g-'+code+'"', pages['method.html'])
+                    self.assertIn('<b>'+title+'</b>', pages['method.html'])
+                self.assertEqual({code for code, _ in states}, set('est likely open disputed refuted claim'.split()))
+                covers = re.findall(r'<svg class="engraving".*?</svg>', body, re.S)
+                self.assertEqual(len(covers), 6)
+                self.assertEqual(len(set(covers)), 6)
+                self.assertEqual(re.findall(r'<time>([0-9]+)</time>', body), ['1258','1609','1988','1995','2017'])
+                baseline = body.replace(match[0], '').replace('proto.css?v=16','proto.css?v=12').replace('proto.js?v=47','proto.js?v=44')
+                baseline = baseline.replace(guide, '')
+                for cover in covers:
+                    baseline = re.sub(r'\s*' + re.escape(cover) + r'\s*', '', baseline)
+                baseline = re.sub(r'<time>([0-9]+)</time>', r'\1 · ', baseline)
+            # Remove only the new illustrations and validated assessment rows.
+            if name == 'readings.html' or name.startswith('book-'):
+                for n,key in enumerate(COVERS, 1):
+                    engraving = read(ROOT/'templates/covers'/(key+'.html'))
+                    number = f'<span>{n:02}</span>'
+                    baseline = baseline.replace('<span class="binding">'+number+engraving+'</span>',number)
+                    baseline = baseline.replace('<div class="binding" aria-hidden="true">'+engraving+'</div>','')
+            if name in ('people.html','cases.html'):
+                baseline = re.sub(r'<span class="entry-count">[^<]+</span>', '', baseline)
+                baseline = re.sub(r'<span class="entry-proof">.*?</span></span></span>', '', baseline)
             # Only the primary record retains its identifier in detail metadata.
             own = read(ROOT/'content/records.json').get(name[:-5],{}).get('serial')
             def label(m):
@@ -67,6 +145,19 @@ class ArchiveTests(unittest.TestCase):
             reference = reference.replace('ملف الحدث <span class="fid">','<span class="fid">')
             reference = re.sub(r'(<span class="(?:mono|fid|serial)">)([شحو]-\d{5})',label,reference)
             baseline = re.sub(r'(data-(?:words|extra)=")[شحو]-\d{5} ',r'\1',baseline)
+            # Compare the exact old state codes, not the retired inline path coordinates.
+            reference = re.sub(r'<svg class="glyph g-([a-z]+)"[^>]*>.*?</svg>',
+                               r'<i class="glyph g-\1" aria-hidden="true"></i>',reference)
+            reference = re.sub(r'<link [^>]*href="https://fonts\.[^>]+>', '', reference)
+            for stem, file in [('Bagdad1258','siege.jpg'), ('Round_City_in_the_Time','map.png'), ('Fall_Of_Baghdad_', 'event.jpg')]:
+                reference = re.sub(r'https://thumb\.wikimedia\.org/[^"\s<>]*'+stem+r'[^"\s<>]*', 'assets/ink/'+file, reference)
+            baseline = baseline.replace('shared.js?v=45','shared.js?v=44')
+            baseline = baseline.replace('home.css?v=62','home.css?v=61')
+            baseline = baseline.replace('<link rel="stylesheet" href="assets/ink.css?v=2">','')
+            baseline = baseline.replace('<script src="assets/ink.js?v=2" defer></script>','')
+            baseline = re.sub(r'<dialog class="ink-note".*?</dialog>', '', baseline, flags=re.S)
+            baseline = re.sub(r'<nav class="ink-path".*?</nav>', '', baseline, flags=re.S)
+            baseline = baseline.replace(read(ROOT/'templates/tour.html'),'')
             self.assertTrue(norm(reference)==norm(baseline),name)
             self.assertFalse(TOKEN.search(body),name)
             for link in re.findall(r'(?:href|src)="([^"]+)"',body):
