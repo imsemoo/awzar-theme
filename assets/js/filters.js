@@ -38,8 +38,10 @@ const matchesFilters = (row, skip) => Object.keys(chosen)
 
 function apply() {
   const words = fold(input.value).split(' ').filter(Boolean);
+  const code = /^[شحو]-\d{5}$/.test(input.value.trim()) ? input.value.trim() : '';
+  const matchesQuery = row => code ? row.dataset.extra.split(' ')[0] === code : matchesWords(row, words);
   const shown = rows.filter((row) => {
-    const keep = matchesWords(row, words) && matchesFilters(row);
+    const keep = matchesQuery(row) && matchesFilters(row);
     row.hidden = !keep;
     return keep;
   });
@@ -47,7 +49,7 @@ function apply() {
   // Each option shows how many files it would leave, given the search and the other two filters.
   groups.forEach((group) => {
     const name = group.dataset.filter;
-    const pool = rows.filter((row) => matchesWords(row, words) && matchesFilters(row, name));
+    const pool = rows.filter((row) => matchesQuery(row) && matchesFilters(row, name));
     group.querySelectorAll('.idx-opt').forEach((option) => {
       const value = option.dataset.value;
       const n = value ? pool.filter((row) => row.dataset[name] === value).length : pool.length;
