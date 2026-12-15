@@ -75,6 +75,20 @@ class ArchiveTests(unittest.TestCase):
                 links = r'<a [^>]*href="([^"]+)"'
                 self.assertCountEqual(re.findall(links, footer), re.findall(links, old_footer), path.name)
 
+    def test_volume_contents(self):
+        shelf = render('readings')
+        for key, count in zip(COVERS, (6, 4, 9, 4, 4, 4)):
+            book = render('book-'+key)
+            links = re.findall(r'<a href="#(part-\d+)">([^<]+)</a>', book)
+            self.assertEqual(len(links), count, key)
+            self.assertEqual(len(set(target for target, _ in links)), count)
+            for target, title in links:
+                self.assertEqual(book.count('id="'+target+'"'), 1)
+                section = book.split('id="'+target+'"')[1].split('id="part-')[0]
+                self.assertIn(title, section)
+            self.assertIn('href="book-'+key+'.html"', shelf)
+            self.assertIn('href="#contents"', book)
+
     def test_bound_covers(self):
         shelf = render('readings')
         home = render('index')
@@ -145,6 +159,14 @@ class ArchiveTests(unittest.TestCase):
                 picks = re.findall(r'<option value="(chain-[^"]+)"', body)
                 self.assertEqual(len(picks), 6)
                 self.assertCountEqual(picks, re.findall(r'class="chain-table" id="([^"]+)"', body))
+            if name == 'readings.html' or name.startswith('book-'):
+                baseline = baseline.replace('<link rel="stylesheet" href="assets/books.css?v=1">', '')
+                baseline = re.sub(r'<div class="shelf-art".*?</div>', '', baseline, flags=re.S)
+                baseline = re.sub(r'<small class="volume-size">[^<]+</small>', '', baseline)
+                baseline = baseline.replace('<b>اقرأ الدفتر ←</b>', '<b>←</b>')
+                baseline = re.sub(r'<details class="volume-contents".*?</details>', '', baseline, flags=re.S)
+                baseline = re.sub(r'<a class="back-contents".*?</a>', '', baseline)
+                baseline = re.sub(r' id="part-[0-9]+"', '', baseline)
             # Remove only the new illustrations and validated assessment rows.
             if name == 'readings.html' or name.startswith('book-'):
                 for n,key in enumerate(COVERS, 1):

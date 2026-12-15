@@ -1,0 +1,88 @@
+/* Archive volumes. Keep the title on a clear field opposite the bindings. */
+.view-readings .mast:has(.binding) {
+  position: relative; display: block; isolation: isolate; overflow: hidden;
+  padding-block: clamp(3rem, 6vw, 6rem); padding-inline-end: 46%;
+  background: #0b1426;
+}
+.view-readings .mast::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("ink/engraving.svg") left center / 50% auto no-repeat;
+  mask-image: linear-gradient(to right, black 20%, transparent 49%);
+  opacity: .18;
+}
+.shelf-art {
+  position: absolute; inset-inline-end: 22%; top: 48%;
+  width: min(12vw, 13rem); transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.view-readings .shelf-art .binding {
+  width: 100%; margin: 0; direction: rtl;
+  transform: rotate(-7deg); box-shadow: 3px 4px #a1aec2, 6px 8px #293851;
+}
+.shelf-art .binding:nth-child(-n+2) { position: absolute; inset: 0; }
+.view-readings .shelf-art .binding:first-child { transform: translate(-76%, 9%) rotate(-17deg); }
+.view-readings .shelf-art .binding:nth-child(2) { transform: translate(74%, 5%) rotate(12deg); }
+.view-readings .shelf-art .binding:last-child {
+  background: #1e304f; color: white; --rubric: #ff897e;
+}
+.view-readings .book-list { padding-block-start: clamp(2rem,4vw,4rem); row-gap: 2rem; }
+.view-readings .book-list a {
+  border-block-start: 2px solid var(--ink); border-block-end: none;
+  grid-template-rows: 1fr auto; row-gap: .85rem; align-items: start;
+  padding-block: 1.65rem .6rem;
+}
+.view-readings .book-list .binding { grid-row: 1/3; align-self: start; }
+.view-readings .volume-size { display: block; font-size: .96rem; color: var(--seal); font-weight: 700; }
+.view-readings .book-list h2 { padding: 0; margin-block: .2rem .55rem; }
+.view-readings .book-list b { position: static; grid-column: 2; font-size: 1rem; color: var(--ink); }
+.view-readings .book-list a:is(:hover,:focus-visible) { border-color: var(--seal); }
+.view-readings .book-list a:is(:hover,:focus-visible) b { text-decoration: underline; text-underline-offset: .35em; }
+.view-readings .book-list .binding span { top: 8%; font-size: .84rem; }
+.volume-contents { background: #eef1f5; border-bottom: 1px solid var(--rule); }
+.volume-contents, [id^="part-"] { scroll-margin-block-start: 6rem; }
+.volume-contents summary {
+  cursor: pointer; padding: .95rem var(--pad); font-weight: 700;
+  display: flex; align-items: center; gap: .8rem; list-style: none;
+}
+.volume-contents summary::-webkit-details-marker { display: none; }
+.volume-contents summary span { color: var(--muted); font-weight: 400; font-size: .95rem; }
+.volume-contents summary::after {
+  content: ""; width: .56rem; height: .56rem; margin-inline-start: auto;
+  border: solid var(--seal); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.volume-contents[open] summary::after { transform: rotate(225deg); }
+.volume-contents ol {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  margin: 0; list-style: none; column-gap: 3rem; padding: 0 var(--pad) 1.35rem;
+  counter-reset: chapter;
+}
+.volume-contents li { counter-increment: chapter; }
+.volume-contents a {
+  display: flex; gap: .85rem; border-block-start: 1px solid #c6cede;
+  text-decoration: none; align-items: baseline; padding-block: .8rem;
+}
+.volume-contents a::before { content: counter(chapter,decimal-leading-zero); font-weight: 700; color: var(--seal); }
+.volume-contents a:is(:hover,:focus-visible) { color: var(--seal); text-decoration: underline; }
+.volume-contents summary:focus-visible { outline-offset: -4px; }
+[id^="part-"]:target { outline: 2px solid var(--seal); outline-offset: 4px; }
+.back-contents { display: block; padding: 1rem var(--pad); text-underline-offset: .3em; font-weight: 700; }
+.library .book-links a { text-decoration: none; font-weight: 700; }
+.library .book-links a[href^="book-"]::before { display: block; font-weight: 400; font-size: .92rem; color: var(--muted); }
+.book-links a[href^="book-"]:first-child::before { content: "الدفتر السابق"; }
+.book-links a[href^="book-"]:last-child::before { content: "الدفتر التالي"; }
+@media (max-width: 48rem) {
+  .volume-contents ol { grid-template-columns: minmax(0,1fr); }
+  .view-readings .mast:has(.binding) { padding: 2rem var(--pad); }
+  .view-readings .mast:has(.binding) h1 { margin-block: .85rem; font-size: clamp(2rem,6vw,2.7rem); }
+  .view-readings .mast:has(.binding) p { max-width: 64%; }
+  .shelf-art { width: 10.5vw; inset-inline-end: 18%; }
+  .view-readings .book-list { row-gap: 1.5rem; }
+  .view-readings .book-list a { grid-template-columns: clamp(4.5rem,23vw,7rem) minmax(0,1fr); padding-top: 1.1rem; }
+  .view-readings .book-list h2 { font-size: 1.45rem; }
+  .view-readings .book-list .binding span { font-size: .72rem; }
+  .library .book-links a[href="readings.html"] { order: 1; border: none; }
+}
+@media print {
+  .volume-contents, .back-contents, .shelf-art { display: none; }
+  .view-readings .book-list li { break-inside: avoid; }
+}

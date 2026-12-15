@@ -10,14 +10,27 @@
 <link rel="stylesheet" href="assets/css/refine.css?v=2">
 <link rel="stylesheet" href="assets/library.css?v=2"><link rel="stylesheet" href="assets/finish.css?v=2">
 <link rel="stylesheet" href="assets/ink.css?v=3">
+<link rel="stylesheet" href="assets/books.css?v=1">
 </head>
 <body id="page-start" class="r4 r4-readings d1 library view-book-standards">{{svg}}
 <a class="skip" href="#main">{{copy.page.text2}}</a>{{header}}
 <main id="main"><div class="mast"><div class="binding" aria-hidden="true">{{cover.standards}}</div><a href="readings.html">{{copy.page.text3}} <bdi dir="ltr">05 / 06</bdi></a>
-        <h1>{{copy.page.text4}}</h1><p>{{copy.page.text5}}</p></div><section class="standards" id="standards" aria-label="ازدواجية المعايير">
+        <h1>{{copy.page.text4}}</h1><p>{{copy.page.text5}}</p></div>
+<details class="volume-contents" id="contents">
+  <summary>فهرس الدفتر <span>٤ دراسات</span></summary>
+  <nav aria-label="أجزاء الدفتر">
+    <ol>
+      <li><a href="#part-01">{{copy.standards.text2}}</a></li>
+      <li><a href="#part-02">{{copy.standards.text14}}</a></li>
+      <li><a href="#part-03">{{copy.standards.text34}}</a></li>
+      <li><a href="#part-04">{{copy.standards.text46}}</a></li>
+    </ol>
+  </nav>
+</details>
+<section class="standards" id="standards" aria-label="ازدواجية المعايير">
   <h2 class="vh">{{copy.standards.text1}}</h2>
   <ol class="pairs">
-    <li class="pair">
+    <li class="pair" id="part-01">
       <header class="pair-head"><span class="pair-no">01</span><h3>{{copy.standards.text2}}</h3><span class="status s-est"><i class="glyph g-est" aria-hidden="true"></i><span>{{copy.standards.text3}}</span></span></header>
       <div class="pair-said"><p class="pair-tag">قال<span class="date">17 مارس 2023</span></p>
         <blockquote><p>{{copy.standards.text4}}</p></blockquote>
@@ -28,7 +41,7 @@
         <div><dt>قراءة الأرشيف</dt><dd>{{copy.standards.text13}}</dd></div>
       </dl>
     </li>
-    <li class="pair">
+    <li class="pair" id="part-02">
       <header class="pair-head"><span class="pair-no">02</span><h3>{{copy.standards.text14}}</h3><span class="status s-est"><i class="glyph g-est" aria-hidden="true"></i><span>{{copy.standards.text15}}</span></span></header>
       <div class="pair-said"><p class="pair-tag">قالت<span class="date">25 فبراير 2022</span></p>
         <blockquote><p>{{copy.standards.text16}}</p></blockquote>
@@ -39,7 +52,7 @@
         <div><dt>قراءة الأرشيف</dt><dd>{{copy.standards.text33}}</dd></div>
       </dl>
     </li>
-    <li class="pair">
+    <li class="pair" id="part-03">
       <header class="pair-head"><span class="pair-no">03</span><h3>{{copy.standards.text34}}</h3><span class="status s-est"><i class="glyph g-est" aria-hidden="true"></i><span>{{copy.standards.text35}}</span></span></header>
       <div class="pair-said"><p class="pair-tag">قرر<span class="date">16 أبريل 1993</span></p>
         <blockquote><p>{{copy.standards.text36}}</p></blockquote>
@@ -50,7 +63,7 @@
         <div><dt>قراءة الأرشيف</dt><dd>{{copy.standards.text45}}</dd></div>
       </dl>
     </li>
-    <li class="pair">
+    <li class="pair" id="part-04">
       <header class="pair-head"><span class="pair-no">04</span><h3>{{copy.standards.text46}}</h3><span class="status s-open"><i class="glyph g-open" aria-hidden="true"></i><span>قيد التحقق</span></span></header>
       <div class="pair-said"><p class="pair-tag">خلصت<span class="date">11 ديسمبر 2008</span></p>
         <blockquote><p>{{copy.standards.text47}}</p></blockquote>
@@ -69,7 +82,8 @@
       <p><i class="glyph g-open" aria-hidden="true"></i><span>{{copy.standards.text61}}</span></p>
     </div>
   </div>
-</section><nav class="book-links" aria-label="تصفّح الدفاتر"><a href="book-memory.html">{{copy.standards.text62}}</a><a href="readings.html">كل الدفاتر</a><a href="book-mizan.html">الميزان ←</a></nav></main>
+</section><a class="back-contents" href="#contents">العودة لفهرس الدفتر ↑</a>
+<nav class="book-links" aria-label="تصفّح الدفاتر"><a href="book-memory.html">{{copy.standards.text62}}</a><a href="readings.html">كل الدفاتر</a><a href="book-mizan.html">الميزان ←</a></nav></main>
 {{footer}}<script src="assets/js/shared.js?v=45" defer></script>
 <script src="assets/js/reading.js?v=44" defer></script>
 <script src="assets/library.js?v=3" defer></script>{{signature}}
