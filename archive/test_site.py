@@ -195,6 +195,20 @@ class ArchiveTests(unittest.TestCase):
                 baseline = re.sub(r'<details class="volume-contents".*?</details>', '', baseline, flags=re.S)
                 baseline = re.sub(r'<a class="back-contents".*?</a>', '', baseline)
                 baseline = re.sub(r' id="part-[0-9]+"', '', baseline)
+            if name == '404.html':
+                original = re.search(r'<main .*?</main>', reference, re.S)[0]
+                recovery = re.search(r'<main .*?</main>', body, re.S)[0]
+                for link in re.findall(r'<a href="([^"]+)"', original):
+                    self.assertIn('href="'+link+'"', recovery)
+                for slug in ('event-baghdad', 'doc-baghdad1258', 'doc-roundcity'):
+                    self.assertIn('href="'+slug+'.html"', recovery)
+                self.assertIn('action="search.html"', recovery)
+                self.assertIn('name="q"', recovery)
+                self.assertIn('<base href="/">', body)
+                reference = reference.replace(original, '')
+                baseline = re.sub(r'<main .*?</main>', '', baseline, flags=re.S)
+                baseline = baseline.replace('<link rel="stylesheet" href="assets/missing.css?v=1">', '')
+                baseline = re.sub(r'<script>\s*// The site base.*?</script>', '', baseline, flags=re.S)
             if name == 'search.html':
                 # Keep the full row and facet comparison after moving type into the search header.
                 self.assertEqual(body.count('class="idx-group"'), 3)
