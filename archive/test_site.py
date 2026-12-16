@@ -195,6 +195,23 @@ class ArchiveTests(unittest.TestCase):
                 baseline = re.sub(r'<details class="volume-contents".*?</details>', '', baseline, flags=re.S)
                 baseline = re.sub(r'<a class="back-contents".*?</a>', '', baseline)
                 baseline = re.sub(r' id="part-[0-9]+"', '', baseline)
+            if name == 'corrections.html':
+                # Keep every original record, link and no-script fallback as the form evolves.
+                for pattern in [r'<option [^>]+>.*?</option>', r'<a [^>]*href="([^"]+)"', r'<noscript>.*?</noscript>']:
+                    old_form = re.search(r'<main .*?</main>', reference, re.S)[0]
+                    new_form = re.search(r'<main .*?</main>', body, re.S)[0]
+                    self.assertEqual(re.findall(pattern, old_form), re.findall(pattern, new_form))
+                for field in ('record', 'excerpt', 'proposal', 'citation', 'topic'):
+                    self.assertIn('for="'+field+'"', body)
+                    self.assertIn('id="'+field+'"', body)
+                self.assertIn('value="reply"', body)
+                self.assertIn('value="correction"', body)
+                self.assertIn('id="draft" autocomplete="off" spellcheck="false" hidden', body)
+                self.assertIn('class="draft-review"', body)
+                baseline = baseline.replace('<link rel="stylesheet" href="assets/corrections.css?v=1">', '')
+                baseline = baseline.replace('assets/corrections.js?v=1', 'assets/library.js?v=2')
+                reference = re.sub(r'<main .*?</main>', '', reference, flags=re.S)
+                baseline = re.sub(r'<main .*?</main>', '', baseline, flags=re.S)
             if name == 'sources.html':
                 # Compare the complete original register, including author, license and both URLs.
                 def register(markup):
