@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org"><link rel="preconnect" href="https://thumb.wikimedia.org">
 <link rel="stylesheet" href="css/proto.css?v=22">
 <script src="js/proto.js?v=52" defer></script>
-<link rel="stylesheet" href="assets/finish.css?v=2">
+<link rel="stylesheet" href="assets/finish.css?v=3">
 <link rel="stylesheet" href="assets/ink.css?v=3">
 </head>
 <body>
@@ -28,6 +28,7 @@
     </picture>
     <div class="hall-shade"></div>
     <div class="hall-copy on-dark">
+      <p class="sample-note">معاينة تجريبية · المحتوى عيّنة للمراجعة</p>
       <h1 class="hall-title">كل جريمة <br>{{copy.top.text1}}</h1>
       <p class="hall-lede">{{copy.top.text2}}</p>
       <form class="archive-search" action="search.html" role="search">
@@ -835,12 +836,13 @@
   </article>
   <dialog class="viewer" aria-label="عارض الوثائق">
     <div class="viewer-tools">
-      <select aria-label="اختر الوثيقة"><option value="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg/1920px-Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg" data-file="doc-caracena.html">{{doc-caracena.title}}</option><option value="assets/ink/map.png" data-file="doc-roundcity.html">{{doc-roundcity.title}}</option><option value="assets/ink/siege.jpg" data-file="doc-baghdad1258.html">{{doc-baghdad1258.title}}</option><option value="https://upload.wikimedia.org/wikipedia/commons/f/fd/Memorable_expulsion_y_iustissimo_destierro.jpg" data-file="doc-memorable.html">{{doc-memorable.title}}</option></select>
+      <select aria-label="اختر الوثيقة"><option value="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg/1920px-Carta_del_virrei%2C_marqu%C3%A9s_de_Caracena%2C_a_la_Diputaci%C3%B3_del_General_comunicant-li_el_decret_de_l%27expulsi%C3%B3_dels_moriscos%2C_Arxiu_del_Regne_de_Val%C3%A8ncia.jpg" data-file="doc-caracena.html" data-reading="{{doc-caracena.what}}">{{doc-caracena.title}}</option><option value="assets/ink/map.png" data-file="doc-roundcity.html" data-reading="{{doc-roundcity.what}}">{{doc-roundcity.title}}</option><option value="assets/ink/siege.jpg" data-file="doc-baghdad1258.html" data-reading="{{doc-baghdad1258.what}}">{{doc-baghdad1258.title}}</option><option value="https://upload.wikimedia.org/wikipedia/commons/f/fd/Memorable_expulsion_y_iustissimo_destierro.jpg" data-file="doc-memorable.html" data-reading="{{doc-memorable.what}}">{{doc-memorable.title}}</option></select>
       <button type="button" aria-label="تصغير" data-step="-1">−</button>
       <button type="button" aria-label="تكبير" data-step="1">+</button>
       <a href="doc-caracena.html">بيانات الوثيقة</a>
       <form method="dialog"><button>إغلاق</button></form>
     </div>
+    <details class="viewer-reading"><summary>شرح الوثيقة</summary><p></p></details>
     <div class="viewer-stage" tabindex="0" dir="ltr"><img alt=""></div>
     <p role="status"></p>
     {{tour}}
@@ -860,7 +862,7 @@
 </main>
 {{footer}}
 {{signature}}
-<script src="assets/finish.js?v=2" defer></script>
+<script src="assets/finish.js?v=3" defer></script>
 <script src="assets/ink.js?v=2" defer></script>
 </body>
 </html>

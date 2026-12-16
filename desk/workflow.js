@@ -29,9 +29,10 @@ function pick(label,name,items,value){
 function popup(title,body,action,submit){
  const form=$('#work');
  form.innerHTML='<div class="heading"><h2 id="panelTitle">'+title+'</h2><button type="button" class="light" aria-label="إغلاق">×</button></div><div class="work-body"><fieldset '+(action?'':'disabled')+'>'+body+'</fieldset></div><p role="alert" class="accent"></p>'+(action?'<button>'+action+'</button>':'عرض فقط');
- form.querySelector('button').onclick=()=>$('#panel').close();
+ form.querySelector('button').onclick=()=>dismissEditor($('#panel'));
  form.onsubmit=e=>{e.preventDefault();if(action)submit(Object.fromEntries(new FormData(form)))};
  $('#panel').showModal();
+ watchEditor($('#panel'));
 }
 function workspace(){
  if(!['sources','fixes','roles','proof'].includes(route))return false;
@@ -41,13 +42,17 @@ function workspace(){
   box.innerHTML='<p>بدّل الدور من أعلى الصفحة لتجربة الصلاحيات محليا. المدير ثابت.</p><form id="matrix">'+[...$('#role').options].map((o,i)=>'<fieldset><legend>'+o.value+'</legend>'+rights.map((r,j)=>'<label><input type="checkbox" name="r'+i+'" value="'+j+'" '+(db.permissions[i].includes(j)?'checked ':'')+(i===0||$('#role').selectedIndex?'disabled':'')+'>'+r+'</label>').join('')+'</fieldset>').join('')+($('#role').selectedIndex?'':'<button>حفظ الصلاحيات</button>')+'</form>';
   $('#matrix').onsubmit=e=>{
    e.preventDefault();const f=new FormData(e.target);
+   const changes=[...e.target.querySelectorAll('input')].filter(el=>el.checked!==el.defaultChecked);
+   if(!changes.length) return;
+   const summary=changes.map(el=>el.closest('fieldset').querySelector('legend').textContent+' · '+el.parentElement.textContent+(el.checked?' (منح)':' (إلغاء)')).join('\n');
+   if(!window.confirm('حفظ تعديلات الصلاحيات المحلية؟\n'+summary)) return;
    save({permissions:db.permissions.map((a,i)=>i?f.getAll('r'+i).map(Number):a)},'تحديث الصلاحيات');
   };
  }else if(route==='proof') proofList(box);
  else{
   const sources=route==='sources',items=db[route];
   const open=sources?sourceEditor:correction;
-  box.innerHTML='<div class="heading"><p>'+items.length+(sources?' مصدر في المكتبة':' طلب تصحيح')+'</p>'+(allowed(sources?2:3)?'<button id="create">'+(sources?'＋ مصدر جديد':'＋ طلب تصحيح')+'</button>':'')+'</div>'+items.map((x,i)=>'<button class="entry" data-i="'+i+'"><b>'+esc(x.title)+'</b><span>'+esc(sources?x.type+' · '+x.origin:x.status)+'</span>←</button>').join('')+(!items.length?'<details open><summary>لا توجد طلبات</summary>يرتبط كل طلب بملف محدد ويظل قرار المراجعة منفصلا عن المحتوى العام.</details>':'');
+  box.innerHTML='<div class="heading"><p>'+items.length+(sources?' مصدر في المكتبة':' طلب تصحيح')+'</p>'+(allowed(sources?2:3)?'<button id="create">'+(sources?'＋ مصدر جديد':'＋ طلب تصحيح')+'</button>':'')+'</div>'+items.map((x,i)=>'<button class="entry" data-i="'+i+'"><b>'+esc(x.title)+'</b><span>'+esc(sources?x.type+' · '+x.origin+' · مواضع الاستشهاد '+Object.values(db.proofs).filter(p=>p.support===x.key||p.counter===x.key).length:x.status)+'</span>←</button>').join('')+(!items.length?'<details open><summary>لا توجد طلبات</summary>يرتبط كل طلب بملف محدد ويظل قرار المراجعة منفصلا عن المحتوى العام.</details>':'');
   box.querySelectorAll('.entry').forEach(b=>b.onclick=()=>open(items[b.dataset.i]));
   if($('#create'))$('#create').onclick=()=>open();
  }

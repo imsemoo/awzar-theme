@@ -156,3 +156,9 @@ dialog footer button{font-size:15px;padding:9px}
 /* Editorial states stay distinct from the public evidence seals. */
 .heading h1{font-family:"Aref Ruqaa",Tajawal,serif;font-weight:700;line-height:1.55;padding-block-end:.12em}
 .heading h1::before{content:"";display:inline-block;width:.31em;height:.31em;background:#b3261e;transform:rotate(45deg);margin-inline-end:.5em;vertical-align:.21em}
+
+.review-reason { display: block; font-weight: 400; color: #3a465b; line-height: 1.6; margin-block-start: .2rem; }
+.gallery .entry span { white-space: normal; overflow-wrap: anywhere; }
+dialog :is(input,select,textarea,button):focus-visible { outline: 2px solid #b3261e; outline-offset: 2px; }
+
+.rank-preview { display: block; line-height: 1.75; padding: .65rem; background: #eef1f5; color: #14213d; }

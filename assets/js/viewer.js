@@ -17,22 +17,52 @@
     tour.querySelector('p').textContent = point?.dataset.note || '';
   }
 
-  function scale(value, point) {
-    const x = point ? Number(point.dataset.x) / 100 : (stage.scrollLeft + stage.clientWidth / 2) / image.clientWidth;
-    const y = point ? Number(point.dataset.y) / 100 : (stage.scrollTop + stage.clientHeight / 2) / image.clientHeight;
+  function scale(value, point, anchor) {
+    if (!image.naturalWidth || image.hidden) return;
+    const box = stage.getBoundingClientRect();
+    const rect = image.getBoundingClientRect();
+    const cx = anchor?.x ?? box.left + stage.clientWidth / 2;
+    const cy = anchor?.y ?? box.top + stage.clientHeight / 2;
+    const x = point ? Number(point.dataset.x) / 100 : (cx - rect.left) / rect.width;
+    const y = point ? Number(point.dataset.y) / 100 : (cy - rect.top) / rect.height;
     zoom = Math.max(1, Math.min(4, value));
     select(zoom === 1 ? reset : point);
-    image.style.width = zoom * 100 + '%';
-    stage.scrollTo(zoom === 1 ? 0 : x * image.clientWidth - stage.clientWidth / 2,
-                   zoom === 1 ? 0 : y * image.clientHeight - stage.clientHeight / 2);
+    const fit = Math.min(stage.clientWidth, stage.clientHeight * image.naturalWidth / image.naturalHeight);
+    image.style.width = fit * zoom + 'px';
+    stage.classList.toggle('is-zoomed', zoom > 1);
+    stage.scrollTo(x * image.clientWidth - (cx - box.left), y * image.clientHeight - (cy - box.top));
     minus.disabled = zoom === 1;
     plus.disabled = zoom === 4;
-    status.textContent = 'التكبير ' + zoom * 100 + '٪';
+    status.textContent = 'التكبير ' + Math.round(zoom * 100) + '٪';
   }
+
+  // Native scrolling handles one finger. Preserve the midpoint of a two-finger zoom.
+  const distance = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  let pinch;
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) pinch = distance(e.touches) / zoom;
+  }, {passive: true});
+  stage.addEventListener('touchmove', e => {
+    if (e.touches.length !== 2 || !pinch) return;
+    if (e.cancelable) e.preventDefault();
+    const [a, b] = e.touches;
+    scale(distance(e.touches) / pinch, null, {x:(a.clientX+b.clientX)/2, y:(a.clientY+b.clientY)/2});
+  }, {passive: false});
+  image.draggable = false;
+  stage.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button === 0 && zoom > 1) stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && stage.hasPointerCapture(e.pointerId)) stage.scrollBy(-e.movementX, -e.movementY);
+  });
+  new ResizeObserver(() => {
+    if (viewer.open && image.complete && image.naturalWidth) scale(zoom, points.find(p => p.getAttribute('aria-pressed') === 'true'));
+  }).observe(stage);
 
   function showDocument() {
     const option = picker.selectedOptions[0];
     viewer.querySelector('a').href = option.dataset.file;
+    viewer.querySelector('.viewer-reading p').textContent = option.dataset.reading;
     image.alt = option.textContent;
     image.hidden = false;
     tour.hidden = true;

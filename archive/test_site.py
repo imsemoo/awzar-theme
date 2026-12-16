@@ -48,7 +48,7 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(body.count('class="ink-note"'), 1)
             self.assertEqual(body.count('assets/ink.js?v=2'), 1)
             self.assertEqual(body.count('assets/ink.css?v=3'), 1)
-            self.assertEqual(body.count('assets/js/viewer.js?v=1'), body.count('class="viewer-stage"'))
+            self.assertEqual(body.count('assets/js/viewer.js?v=2'), body.count('class="viewer-stage"'))
             self.assertNotIn('<svg class="glyph', body)
         keys = set(re.findall(r'class="glyph g-([a-z]+)"', render('method')))
         self.assertEqual(keys, set('est likely open disputed refuted claim'.split()))
@@ -158,7 +158,22 @@ class ArchiveTests(unittest.TestCase):
         for name,body in pages.items():
             reference = (ROOT.parent/'awzar-r44'/name).read_text('utf8')
             reference = reference.replace('أوزار  نماذج المرحلة الثالثة','أوزار | أرشيف المساءلة التاريخية')
-            baseline = body.replace('library.js?v=3','library.js?v=2').replace('filters.js?v=46','filters.js?v=44')
+            baseline = body.replace('library.js?v=4','library.js?v=2').replace('filters.js?v=47','filters.js?v=44')
+            baseline = baseline.replace('finish.js?v=3','finish.js?v=2').replace('finish.css?v=3','finish.css?v=2')
+            if name in ('search.html','people.html','cases.html','documents.html'):
+                helper = '<script src="assets/js/archive-query.js?v=1" defer></script>'
+                self.assertEqual(body.count(helper), 1)
+                baseline = baseline.replace(helper, '')
+            if name.startswith(('person-', 'event-', 'doc-')):
+                self.assertIn('عيّنة تجريبية', body)
+                trail = re.search(r'<nav class="continue-reading".*?</nav>', body, re.S)[0]
+                self.assertIn('href=', trail)
+                baseline = baseline.replace(trail, '').replace(' · عيّنة تجريبية</p>', '</p>')
+            if name == 'index.html' or name.startswith('doc-'):
+                self.assertEqual(body.count('data-reading="'), 4)
+                baseline = re.sub(r' data-reading="[^"]*"', '', baseline)
+                baseline = re.sub(r'<details class="viewer-reading">.*?</details>', '', baseline)
+                baseline = baseline.replace('<p class="sample-note">معاينة تجريبية · المحتوى عيّنة للمراجعة</p>', '')
             if name == 'index.html':
                 # R4.4 predates the interactive selection in the reading room.
                 match = re.search(r'<section class="folio".*?</section>', body, re.S)
@@ -260,7 +275,7 @@ class ArchiveTests(unittest.TestCase):
                 # The evidence links and labels above replace the old three-column layout check.
                 reference = re.sub(r'<main .*?</main>', '', reference, flags=re.S)
                 baseline = re.sub(r'<main .*?</main>', '', baseline, flags=re.S)
-                baseline = re.sub(r'<(?:link|script) [^>]*assets/sources\.(?:css|js)\?v=1"[^>]*>(?:</script>)?', '', baseline)
+                baseline = re.sub(r'<(?:link|script) [^>]*assets/sources\.(?:css\?v=1|js\?v=2)"[^>]*>(?:</script>)?', '', baseline)
             if name == 'method.html':
                 # Compare the original questions and editorial content without the new controls.
                 baseline = baseline.replace('method.css?v=63','method.css?v=61')

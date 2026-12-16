@@ -16,6 +16,32 @@ const model = [
 ];
 const store = 'awzar.desk.v1';
 let db, route, current;
+
+// The preview has no server drafts. Compare field values, including repeated checkboxes.
+const initialValues = new WeakMap();
+function snapshot(dialog) {
+ return JSON.stringify([...new FormData(dialog.querySelector('form'))]);
+}
+function watchEditor(dialog) {
+ initialValues.set(dialog, snapshot(dialog));
+ dialog.oncancel = event => {
+  if (!allowDiscard(dialog)) event.preventDefault();
+ };
+}
+function unsaved(dialog) {
+ return dialog.open && initialValues.has(dialog) && snapshot(dialog) !== initialValues.get(dialog);
+}
+function allowDiscard(dialog) {
+ return !unsaved(dialog) || window.confirm('فيه تعديلات لم تُحفظ. هل تريد تجاهلها وإغلاق المحرر؟');
+}
+function dismissEditor(dialog) {
+ if (allowDiscard(dialog)) dialog.close();
+}
+window.addEventListener('beforeunload', event => {
+ if (![modal, $('#panel')].some(unsaved)) return;
+ event.preventDefault();
+ event.returnValue = true;
+});
 const search = $('input'), filter = $('.tools select'), modal = $('dialog');
 function render(){
  const tab = [...document.querySelectorAll('nav a')].find(a=>a.hash===location.hash)||$('nav a');
@@ -33,23 +59,23 @@ function render(){
   return;
  }
  if(route==='history'){
-  $('#other').innerHTML=db.log.map(l=>'<p>'+esc(l)+'</p>').join('')||'لا توجد تعديلات محلية حتى الآن';
+  $('#other').innerHTML=db.log.map(l=>'<p>'+esc(l)+'</p>').join('')||'لا توجد تعديلات محلية حتى الآن. سيظهر هنا وقت الحفظ واسم الملف وحالة التحرير.';
   return;
  }
  const count=k=>db.rows.filter(r=>k==='review'?r.state===1:r.kind===k).length;
  $('#stats').innerHTML=['person','event','doc','review'].map((k,i)=>'<a href="#'+k+'">'+['الأشخاص','القضايا','الوثائق','للمراجعة'][i]+'<strong>'+count(k)+'</strong></a>').join('');
  filter.hidden=route==='review';
- const fold=s=>s.replace(/[أإآ]/g,'ا').trim().toLowerCase();
- const rows=db.rows.filter(r=>(route==='all'||route===r.kind||route==='review'&&r.state===1)&&(!filter.value||states[r.state]===filter.value)&&fold(r.title+' '+r.serial).includes(fold(search.value)));
+ const query=archiveQuery(search.value, db.rows.map(r=>fold(r.serial)));
+ const rows=db.rows.filter(r=>(route==='all'||route===r.kind||route==='review'&&r.state===1)&&(!filter.value||states[r.state]===filter.value)&&query.matches(fold(r.serial),fold(r.title+' '+r.serial)));
  $('output').textContent=rows.length+' ملف';
- $('#rows').innerHTML=rows.length?'<div class="row labels"><span>الملف ورقمه</span><span>النوع</span><span>حالة التحرير</span></div>'+rows.map(r=>'<button class="row" data-key="'+esc(r.key)+'"><span class="name">'+(r.image?'<img loading="lazy" alt="" src="'+esc(r.image)+'">':'')+'<b>'+esc(r.title)+'<small>'+esc(fileLabel(r.serial))+'<span class="mobile-kind"> · '+kinds[r.kind]+'</span></small></b></span><span class="kind">'+kinds[r.kind]+'</span><span class="state '+(r.state===1?'accent':'')+'">'+states[r.state]+'</span><i>←</i></button>').join(''):'<p>لا توجد ملفات مطابقة</p>';
+ $('#rows').innerHTML=rows.length?'<div class="row labels"><span>الملف ورقمه</span><span>النوع</span><span>حالة التحرير</span></div>'+rows.map(r=>'<button class="row" data-key="'+esc(r.key)+'"><span class="name">'+(r.image?'<img loading="lazy" alt="" src="'+esc(r.image)+'">':'')+'<b>'+esc(r.title)+'<small>'+esc(fileLabel(r.serial))+'<span class="mobile-kind"> · '+kinds[r.kind]+'</span></small></b></span><span class="kind">'+kinds[r.kind]+'</span><span class="state '+(r.state===1?'accent':'')+'">'+states[r.state]+(route==='review'?'<small class="review-reason">'+(r.claim&&r.source?'بانتظار فحص الادعاء والسند':'يلزم استكمال الادعاء أو السند')+'</small>':'')+'</span><i>←</i></button>').join(''):'<p>لا توجد ملفات مطابقة</p>';
 }
 function edit(row){
  current=row;
  const r=row||{kind:kinds[route]?route:'person'};
  $('#caption').textContent=row?'تحرير الملف · '+r.serial:'ملف جديد';
  const opts=(pairs,val)=>pairs.map(([k,v])=>'<option value="'+esc(k)+'" '+(val===k?'selected':'')+'>'+esc(v)+'</option>').join('');
- $('#fields').innerHTML='<label>نوع الملف<select name="kind" '+(row?'disabled':'')+'>'+opts(Object.entries(kinds),r.kind)+'</select></label><label>اسم الملف<input required maxlength="140" pattern=".*\\S.*" name="title" value="'+esc(r.title)+'"></label><label>القضية المرتبطة<select name="related"><option value="">بدون ارتباط</option>'+opts(db.rows.filter(x=>x.kind==='event'&&x!==r).map(x=>[x.key,x.title]),r.related)+'</select></label><details><summary>إضافة ادعاء وسند للمراجعة</summary><label>حلقة الإثبات<select name="dimension">'+opts(['الوقوع','هوية المرتكب','الصلة','نوع المسؤولية'].map(k=>[k,k]),r.dimension)+'</select></label><label>نص الادعاء<textarea name="claim">'+esc(r.claim)+'</textarea></label><label>المصدر وموضع الاستشهاد<input name="source" value="'+esc(r.source)+'"></label></details><label>ملاحظة التحرير<textarea name="note">'+esc(r.note)+'</textarea></label><div role="alert" class="accent"></div>';
+ $('#fields').innerHTML='<label>نوع الملف<select name="kind" '+(row?'disabled':'')+'>'+opts(Object.entries(kinds),r.kind)+'</select></label><label>اسم الملف<input required maxlength="140" pattern=".*\\S.*" name="title" value="'+esc(r.title)+'"></label><label>القضية المرتبطة<select name="related"><option value="">بدون ارتباط</option>'+opts(db.rows.filter(x=>x.kind==='event'&&x!==r).map(x=>[x.key,x.title]),r.related)+'</select></label><details><summary>إضافة ادعاء وسند للمراجعة</summary><label>حلقة الإثبات<select name="dimension"><option value="">حدد الحلقة</option>'+opts(['الوقوع','هوية المرتكب','الصلة','نوع المسؤولية'].map(k=>[k,k]),r.dimension)+'</select></label><label>نص الادعاء<textarea name="claim">'+esc(r.claim)+'</textarea></label><label>المصدر وموضع الاستشهاد<input name="source" value="'+esc(r.source)+'"></label></details><label>ملاحظة التحرير<textarea name="note">'+esc(r.note)+'</textarea></label><div role="alert" class="accent"></div>';
  $('footer').innerHTML='<button value="draft" class="light">حفظ مسودة</button>'+(r.state===1?'<button value="accept">تسجيل المراجعة</button>':'<button value="review">إحالة للمراجعة</button>');
  specialize(r);
  if(!allowed(0)){
@@ -61,6 +87,7 @@ function edit(row){
   $('footer [value=review]').outerHTML='<button value="approve">اعتماد محلي</button>';
  }
  modal.showModal();
+ watchEditor(modal);
  $('#fields').scrollTop=0;
 }
 $('form').onsubmit=e=>{
@@ -68,6 +95,12 @@ $('form').onsubmit=e=>{
  const data=allowed(0)?Object.fromEntries(new FormData(e.target)):{...current};
  const state={draft:0,review:1,accept:2,approve:3}[e.submitter.value];
  const error=$('[role=alert]');
+ if(state && data.claim?.trim() && !data.dimension && allowed(0)){
+  $('#fields details').open=true;
+  error.textContent='حدد حلقة الإثبات لهذا الادعاء';
+  $('#fields [name=dimension]').focus();
+  return;
+ }
  if(state&&(!data.claim?.trim()||!data.source?.trim())){
   $('#fields details').open=true;
   error.textContent='أكمل الادعاء ومصدره قبل المراجعة';
@@ -93,10 +126,14 @@ async function init(){
  db.groups??=seed.groups;db.versions??=[];
  db.rows=db.rows.map(r=>({...seed.records[r.key],...r}));
  $('#add').onclick=()=>edit();
- $('#close').onclick=()=>modal.close();
+ $('#close').onclick=()=>dismissEditor(modal);
  $('#rows').onclick=e=>{const b=e.target.closest('button');if(b)edit(db.rows.find(r=>r.key===b.dataset.key))};
  search.oninput=filter.onchange=render;
- window.onhashchange=()=>{
+ window.onhashchange=event=>{
+  if (![modal, $('#panel')].every(allowDiscard)) {
+   history.replaceState(null, '', event.oldURL);
+   return;
+  }
   modal.close();
   $('#panel').close();
   toggleNav(false);

@@ -3,8 +3,11 @@
   if (tools) {
     const list = document.querySelector('.catalog');
     const rows = Array.from(list.children);
-    const fold = s => s.toLowerCase().normalize('NFKD').replace(/[\u064b-\u065fـ]/g, '')
-      .replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[-–]/g, ' ').trim();
+    const records = new Map(rows.map(row => [row, {
+      serial: fold(row.dataset.words.split(' ')[0]),
+      content: fold(row.textContent + ' ' + row.dataset.words)
+    }]));
+    const serials = rows.map(row => records.get(row).serial);
     const params = new URL(location.href).searchParams;
     const {q, facet, sort} = tools.elements;
     for (const control of [q, facet, sort]) {
@@ -14,8 +17,7 @@
       }
     }
     const apply = () => {
-      const terms = fold(q.value).split(/\s+/);
-      const code = /^[شحو]-\d{5}$/.test(q.value.trim()) ? q.value.trim() : '';
+      const query = archiveQuery(q.value, serials);
       const ordered = [...rows];
       if (sort.value === 'az') ordered.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name, 'ar'));
       if (['early','late'].includes(sort.value)) {
@@ -23,8 +25,8 @@
       }
       let count = 0;
       for (const row of ordered) {
-        const search = fold(row.textContent + ' ' + row.dataset.words);
-        row.hidden = Boolean(facet.value && row.dataset.facet !== facet.value) || !(code ? row.dataset.words.split(' ')[0] === code : terms.every(t => search.includes(t)));
+        const record = records.get(row);
+        row.hidden = Boolean(facet.value && row.dataset.facet !== facet.value) || !query.matches(record.serial, record.content);
         if (!row.hidden) count++;
       }
       if (ordered.some((row,i) => list.children[i] !== row)) list.append(...ordered);

@@ -51,13 +51,6 @@ clearFilters.addEventListener('click', () => {
   else input.focus();
 });
 
-// Normalize Arabic spelling and numerals without changing the displayed record.
-const fold = text => text.toLowerCase()
-  .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15))
-  .replace(/[ـ\u064b-\u065f\u0670\u200e\u200f]/g, '')
-  .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-  .replace(/[\s–—-]+/g, ' ').trim();
-
 rows.forEach(row => {
   row.haystack = fold([row.textContent, row.dataset.extra, row.dataset.region, row.dataset.year].join(' '));
   row.titleElement = row.querySelector('.idx-main b');
@@ -68,6 +61,10 @@ rows.forEach(row => {
 // Map normalized matches back to the original Arabic spelling and diacritics.
 function highlightTitle(row, words) {
   const text = row.originalTitle;
+  if (!words.length) {
+    if (row.titleElement.childElementCount) row.titleElement.textContent = text;
+    return;
+  }
   const parts = text.split(/(\s+)/);
   row.titleElement.replaceChildren(...parts.map(part => {
     const value = fold(part);
@@ -78,23 +75,19 @@ function highlightTitle(row, words) {
   }));
 }
 
-const matchesWords = (row, words) => words.every((word) => row.haystack.includes(word));
 const matchesFilters = (row, skip) => Object.keys(chosen)
   .every((name) => name === skip || !chosen[name] || row.dataset[name] === chosen[name]);
 
 function apply() {
-  const query = fold(input.value);
-  const words = query.split(' ').filter(Boolean);
-  const serial = query.match(/^([شحو]) ?(\d{1,5})$/);
-  const code = serial ? serial[1] + ' ' + serial[2].padStart(5, '0') : '';
-  const matchesQuery = row => code ? row.serial === code : matchesWords(row, words);
+  const query = archiveQuery(input.value, rows.map(row => row.serial));
+  const matchesQuery = row => query.matches(row.serial, row.haystack);
   const shown = rows.filter((row) => {
     const keep = matchesQuery(row) && matchesFilters(row);
     row.hidden = !keep;
     return keep;
   });
 
-  for (const row of shown) highlightTitle(row, code ? [] : words);
+  for (const row of shown) highlightTitle(row, query.words);
   document.querySelector('.idx-back').hidden = shown.length < 5;
 
   // Each option shows how many files it would leave, given the search and the other two filters.
@@ -109,7 +102,7 @@ function apply() {
     });
   });
 
-  const narrowed = words.length > 0 || Object.values(chosen).some(Boolean);
+  const narrowed = Boolean(input.value.trim()) || Object.values(chosen).some(Boolean);
   count.innerHTML = shown.length
     ? `<b>${shown.length}</b> ${narrowed ? `من ${rows.length} ملف` : 'ملف في العينة'}`
     : 'لا نتيجة';

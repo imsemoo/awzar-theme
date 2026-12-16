@@ -12,6 +12,17 @@
     if (image.complete && !image.naturalWidth) missing(image);
   });
 
+  // Group large counts only. Leave dates, source text, identifiers and search keys intact.
+  const totals = document.querySelectorAll('.toll-cell dd b, .count-text, .event-count, .ev-value, .toll-figure strong, .toll-lines b, .e-count p, .ledger-col li span');
+  const numberFormat = new Intl.NumberFormat('en-US');
+  totals.forEach(total => {
+    const nodes = document.createTreeWalker(total, NodeFilter.SHOW_TEXT);
+    while (nodes.nextNode()) {
+      const node = nodes.currentNode;
+      node.data = node.data.replace(/(?<![\d.-])[1-9]\d{4,}(?!\d)/g, digits => numberFormat.format(Number(digits)));
+    }
+  });
+
   const toolbar = document.querySelector('.record-tools');
   const correction = document.querySelector('.correction-link');
   if (toolbar && correction) toolbar.append(correction);
@@ -19,6 +30,52 @@
   const jump = document.querySelector('.jump');
   const header = document.querySelector('.site-head');
   const rail = document.querySelector('.p-rail');
+
+  const main = document.querySelector('main');
+  if (main && header && (jump || main.querySelector('.back-contents'))) {
+    header.classList.add('reading-progress');
+    let scheduled = false;
+    function updateProgress() {
+      scheduled = false;
+      const height = main.offsetHeight - innerHeight + header.offsetHeight;
+      const fraction = (header.offsetHeight - main.getBoundingClientRect().top) / height;
+      header.style.setProperty('--read', height > 0 ? Math.max(0, Math.min(1, fraction)) : 0);
+    }
+    function queueProgress() {
+      if (!scheduled) requestAnimationFrame(updateProgress);
+      scheduled = true;
+    }
+    new ResizeObserver(queueProgress).observe(main);
+    window.addEventListener('scroll', queueProgress, { passive: true });
+    window.addEventListener('resize', queueProgress);
+  }
+
+  // Remember the actual citation, including when several links cite the same source.
+  const sources = document.getElementById('sources');
+  if (sources) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'citation-return';
+    back.textContent = 'العودة لموضع الاستشهاد ↑';
+    back.hidden = true;
+    sources.querySelector('header')?.after(back);
+    if (!back.isConnected) sources.prepend(back);
+    let origin;
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target || !sources.contains(target) || sources.contains(link)) return;
+      origin = link.closest('.jump')?.querySelector('summary') || link;
+      back.hidden = false;
+    });
+    back.addEventListener('click', () => {
+      back.hidden = true;
+      history.replaceState(history.state, '', location.pathname + location.search);
+      origin.focus({preventScroll:true});
+      origin.scrollIntoView({block:'center'});
+    });
+  }
 
   if (jump) {
     const position = document.createElement('span');
