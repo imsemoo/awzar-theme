@@ -5,6 +5,15 @@
   const groups = [...document.querySelectorAll('.credits')];
   const records = [...document.querySelectorAll('.source-row')].map(row => {
     const title = row.querySelector('.source-file span').textContent;
+    const report = document.createElement('a');
+    report.textContent = 'إبلاغ عن خطأ';
+    report.setAttribute('aria-label', 'إبلاغ عن خطأ في صورة ' + title);
+    report.href = 'corrections.html?record=' + encodeURIComponent(row.querySelector('.source-file').getAttribute('href').split('#')[0]);
+    report.className = 'source-report';
+    const actions = document.createElement('div');
+    actions.className = 'source-actions';
+    row.append(actions);
+    actions.append(row.querySelector('.source-copy'), report);
     const owner = row.querySelector('.source-owner').textContent;
     const license = row.querySelector('.source-license').textContent;
     const link = row.querySelector('.credit').href;
