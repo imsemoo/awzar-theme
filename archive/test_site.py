@@ -158,7 +158,7 @@ class ArchiveTests(unittest.TestCase):
         for name,body in pages.items():
             reference = (ROOT.parent/'awzar-r44'/name).read_text('utf8')
             reference = reference.replace('أوزار  نماذج المرحلة الثالثة','أوزار | أرشيف المساءلة التاريخية')
-            baseline = body.replace('library.js?v=3','library.js?v=2').replace('filters.js?v=45','filters.js?v=44')
+            baseline = body.replace('library.js?v=3','library.js?v=2').replace('filters.js?v=46','filters.js?v=44')
             if name == 'index.html':
                 # R4.4 predates the interactive selection in the reading room.
                 match = re.search(r'<section class="folio".*?</section>', body, re.S)
@@ -195,6 +195,22 @@ class ArchiveTests(unittest.TestCase):
                 baseline = re.sub(r'<details class="volume-contents".*?</details>', '', baseline, flags=re.S)
                 baseline = re.sub(r'<a class="back-contents".*?</a>', '', baseline)
                 baseline = re.sub(r' id="part-[0-9]+"', '', baseline)
+            if name == 'search.html':
+                # Keep the full row and facet comparison after moving type into the search header.
+                self.assertEqual(body.count('class="idx-group"'), 3)
+                self.assertIn('class="idx-submit"', body)
+                self.assertIn('class="idx-relax"', body)
+                baseline = baseline.replace('search.css?v=62','search.css?v=61')
+                kind = re.search(r'<div class="idx-group" data-filter="kind".*?</div>', baseline, re.S)[0]
+                region = '<div class="idx-group" data-filter="region"'
+                baseline = baseline.replace(kind, '').replace(region, kind.replace('تصفّح حسب النوع', 'النوع') + region)
+                baseline = re.sub(r'<noscript>تصفّح الملفات.*?</noscript>', '', baseline)
+                baseline = re.sub(r'<button [^>]*class="idx-(?:submit|show|relax)"[^>]*>.*?</button>', '', baseline)
+                baseline = re.sub(r'<a class="idx-back".*?</a>', '', baseline)
+                baseline = baseline.replace('aria-label="مسح عبارة البحث" hidden>×','hidden>امسح')
+                baseline = baseline.replace('>الإقليم والختم</button>','>تصفية النتائج</button>')
+                baseline = baseline.replace('<div class="selection" role="group" aria-label="إزالة الفلاتر المحددة" hidden></div>', '<output class="selection"></output>')
+                baseline = baseline.replace('class="idx-results" tabindex="-1"', 'class="idx-results"')
             if name == 'corrections.html':
                 # Keep every original record, link and no-script fallback as the form evolves.
                 for pattern in [r'<option [^>]+>.*?</option>', r'<a [^>]*href="([^"]+)"', r'<noscript>.*?</noscript>']:

@@ -15,10 +15,34 @@ const toggle = document.querySelector('[aria-controls="criteria"]');
 const filters = document.querySelector('.idx-filters');
 const selection = filters.querySelector('.selection');
 const clearFilters = filters.querySelector('.clear-filters');
-toggle.addEventListener('click', () => {
-  const open = filters.classList.toggle('expanded');
+const showResults = document.querySelector('.idx-show');
+const results = document.querySelector('.idx-results');
+const relax = document.querySelector('.idx-relax');
+
+function expandFilters(open) {
+  filters.classList.toggle('expanded', open);
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? 'إغلاق الفلاتر' : 'تصفية النتائج';
+  toggle.textContent = open ? 'إغلاق الفلاتر' : 'الإقليم والختم';
+}
+
+function goToResults() {
+  expandFilters(false);
+  results.focus({ preventScroll: true });
+  results.scrollIntoView({ block: 'start' });
+}
+
+toggle.addEventListener('click', () => expandFilters(!filters.classList.contains('expanded')));
+showResults.addEventListener('click', goToResults);
+filters.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && filters.classList.contains('expanded')) {
+    expandFilters(false);
+    toggle.focus();
+  }
+});
+relax.addEventListener('click', () => {
+  groups.forEach(group => choose(group, ''));
+  apply();
+  goToResults();
 });
 clearFilters.addEventListener('click', () => {
   groups.forEach(group => choose(group, ''));
@@ -27,24 +51,51 @@ clearFilters.addEventListener('click', () => {
   else input.focus();
 });
 
-// Folds the letter forms people type interchangeably, so أ and ا or ة and ه both match.
-const fold = (text) => text.toLowerCase()
-  .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\s-]+/g, ' ').trim();
-rows.forEach((row) => { row.haystack = fold(`${row.textContent} ${row.dataset.extra}`); });
+// Normalize Arabic spelling and numerals without changing the displayed record.
+const fold = text => text.toLowerCase()
+  .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15))
+  .replace(/[ـ\u064b-\u065f\u0670\u200e\u200f]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+  .replace(/[\s–—-]+/g, ' ').trim();
+
+rows.forEach(row => {
+  row.haystack = fold([row.textContent, row.dataset.extra, row.dataset.region, row.dataset.year].join(' '));
+  row.titleElement = row.querySelector('.idx-main b');
+  row.originalTitle = row.titleElement.textContent;
+  row.serial = fold(row.dataset.extra.split(' ')[0]);
+});
+
+// Map normalized matches back to the original Arabic spelling and diacritics.
+function highlightTitle(row, words) {
+  const text = row.originalTitle;
+  const parts = text.split(/(\s+)/);
+  row.titleElement.replaceChildren(...parts.map(part => {
+    const value = fold(part);
+    if (!words.some(word => value.includes(word))) return part;
+    const mark = document.createElement('mark');
+    mark.textContent = part;
+    return mark;
+  }));
+}
 
 const matchesWords = (row, words) => words.every((word) => row.haystack.includes(word));
 const matchesFilters = (row, skip) => Object.keys(chosen)
   .every((name) => name === skip || !chosen[name] || row.dataset[name] === chosen[name]);
 
 function apply() {
-  const words = fold(input.value).split(' ').filter(Boolean);
-  const code = /^[شحو]-\d{5}$/.test(input.value.trim()) ? input.value.trim() : '';
-  const matchesQuery = row => code ? row.dataset.extra.split(' ')[0] === code : matchesWords(row, words);
+  const query = fold(input.value);
+  const words = query.split(' ').filter(Boolean);
+  const serial = query.match(/^([شحو]) ?(\d{1,5})$/);
+  const code = serial ? serial[1] + ' ' + serial[2].padStart(5, '0') : '';
+  const matchesQuery = row => code ? row.serial === code : matchesWords(row, words);
   const shown = rows.filter((row) => {
     const keep = matchesQuery(row) && matchesFilters(row);
     row.hidden = !keep;
     return keep;
   });
+
+  for (const row of shown) highlightTitle(row, code ? [] : words);
+  document.querySelector('.idx-back').hidden = shown.length < 5;
 
   // Each option shows how many files it would leave, given the search and the other two filters.
   groups.forEach((group) => {
@@ -71,18 +122,33 @@ function apply() {
   if (input.value.trim()) url.searchParams.set('q', input.value.trim());
   else url.searchParams.delete('q');
   const labels = [];
+  const active = Object.values(chosen).some(Boolean);
+  const alternatives = active && !shown.length ? rows.filter(matchesQuery).length : 0;
+  relax.hidden = !alternatives;
+  relax.textContent = 'عرض النتائج دون فلاتر (' + alternatives + ')';
+  showResults.textContent = 'عرض النتائج (' + shown.length + ')';
   for (const group of groups) {
     const key = group.dataset.filter;
     if (chosen[key]) {
       url.searchParams.set(key, chosen[key]);
-      labels.push(group.querySelector('[aria-pressed="true"] span').textContent);
+      const title = group.querySelector('[aria-pressed="true"] span').textContent;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = title + ' ×';
+      remove.setAttribute('aria-label', 'إزالة فلتر ' + title);
+      remove.addEventListener('click', () => {
+        choose(group, '');
+        apply();
+        (selection.firstElementChild || (toggle.offsetWidth ? toggle : input)).focus();
+      });
+      labels.push(remove);
     } else url.searchParams.delete(key);
   }
   if (order === 'file') url.searchParams.delete('sort');
   else url.searchParams.set('sort', order);
-  selection.textContent = labels.length ? labels.join(' · ') + ' — ' + shown.length + ' نتيجة' : '';
+  selection.replaceChildren(...labels);
   selection.hidden = clearFilters.hidden = !labels.length;
-  history.replaceState(null, '', url);
+  if (url.href !== location.href && location.protocol !== 'file:') history.replaceState(history.state, '', url);
 }
 
 function sort() {
@@ -105,7 +171,8 @@ groups.forEach((group) => {
   group.addEventListener('click', (event) => {
     const option = event.target.closest('.idx-opt');
     if (!option) return;
-    choose(group, option.dataset.value);
+    const value = option.dataset.value;
+    choose(group, value === chosen[group.dataset.filter] ? '' : value);
     apply();
   });
 });
@@ -127,6 +194,12 @@ document.querySelectorAll('.idx-try').forEach((button) => {
   });
 });
 
+document.querySelector('.idx-back').addEventListener('click', event => {
+  event.preventDefault();
+  input.focus();
+  document.getElementById('top').scrollIntoView();
+});
+
 function reset() {
   input.value = '';
   order = 'file';
@@ -138,7 +211,7 @@ function reset() {
 }
 document.querySelector('.idx-reset').addEventListener('click', reset);
 form.addEventListener('reset', () => { requestAnimationFrame(() => { apply(); input.focus(); }); });
-form.addEventListener('submit', (event) => { event.preventDefault(); apply(); });
+form.addEventListener('submit', event => { event.preventDefault(); apply(); goToResults(); });
 input.addEventListener('input', apply);
 
 // A slash anywhere on the page puts the cursor in the search field.

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="stylesheet" href="assets/css/home.css?v=62">
 <link rel="stylesheet" href="assets/css/person.css?v=61">
-<link rel="stylesheet" href="assets/css/search.css?v=61">
+<link rel="stylesheet" href="assets/css/search.css?v=62">
 <link rel="stylesheet" href="assets/css/records.css?v=3">
 <link rel="stylesheet" href="assets/css/refine.css?v=2">
 <script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="assets/finish.css?v=2">
@@ -34,21 +34,24 @@
   <form class="idx-search" role="search" action="search.html" method="get">
     <label for="idx-q"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="vh">ابحث باسم أو مكان أو رقم ملف</span></label>
     <input id="idx-q" name="q" type="search" placeholder="اسم أو مكان أو رقم ملف" autocomplete="off" spellcheck="false">
-    <button type="reset" class="idx-clear" hidden>امسح</button>
+    <button type="reset" class="idx-clear" aria-label="مسح عبارة البحث" hidden>×</button>
+    <button type="submit" class="idx-submit">بحث</button>
   </form>
   <p class="idx-tries"><span>جرب</span><button type="button" class="idx-try">كرستيتش</button><button type="button" class="idx-try">بغداد</button><button type="button" class="idx-try">الأنفال</button><button type="button" class="idx-try">ش-00033</button></p>
+  <div class="idx-group" data-filter="kind" role="group" aria-label="النوع"><p>تصفّح حسب النوع</p><button type="button" class="idx-opt" data-value="" aria-pressed="true"><span>الكل</span><b>22</b></button><button type="button" class="idx-opt" data-value="person" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-actor"/></svg><span>أشخاص</span><b>10</b></button><button type="button" class="idx-opt" data-value="event" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-archive"/></svg><span>قضايا</span><b>8</b></button><button type="button" class="idx-opt" data-value="doc" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-document"/></svg><span>وثائق</span><b>4</b></button></div>
+  <noscript>تصفّح الملفات أدناه، أو فعّل JavaScript للبحث والتصفية.</noscript>
 </section>
 
 <div class="idx-body">
   <aside class="idx-filters" aria-label="تضييق النتائج">
-          <div class="filter-controls"><button type="button" aria-controls="criteria" aria-expanded="false">تصفية النتائج</button>
+          <div class="filter-controls"><button type="button" aria-controls="criteria" aria-expanded="false">الإقليم والختم</button>
           <button class="clear-filters" type="button">مسح الفلاتر</button></div>
-          <output class="selection"></output><div id="criteria">
-    <div class="idx-group" data-filter="kind" role="group" aria-label="النوع"><p>النوع</p><button type="button" class="idx-opt" data-value="" aria-pressed="true"><span>الكل</span><b>22</b></button><button type="button" class="idx-opt" data-value="person" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-actor"/></svg><span>أشخاص</span><b>10</b></button><button type="button" class="idx-opt" data-value="event" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-archive"/></svg><span>قضايا</span><b>8</b></button><button type="button" class="idx-opt" data-value="doc" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-document"/></svg><span>وثائق</span><b>4</b></button></div>
+          <div class="selection" role="group" aria-label="إزالة الفلاتر المحددة" hidden></div><div id="criteria">
     <div class="idx-group" data-filter="region" role="group" aria-label="الإقليم"><p>الإقليم</p><button type="button" class="idx-opt" data-value="" aria-pressed="true"><span>الكل</span><b>22</b></button><button type="button" class="idx-opt" data-value="فلسطين" aria-pressed="false"><span>فلسطين</span><b>3</b></button><button type="button" class="idx-opt" data-value="سوريا" aria-pressed="false"><span>سوريا</span><b>2</b></button><button type="button" class="idx-opt" data-value="أراكان" aria-pressed="false"><span>أراكان</span><b>2</b></button><button type="button" class="idx-opt" data-value="البلقان" aria-pressed="false"><span>البلقان</span><b>4</b></button><button type="button" class="idx-opt" data-value="كردستان العراق" aria-pressed="false"><span>كردستان العراق</span><b>3</b></button><button type="button" class="idx-opt" data-value="العراق" aria-pressed="false"><span>العراق</span><b>4</b></button><button type="button" class="idx-opt" data-value="الأندلس" aria-pressed="false"><span>الأندلس</span><b>4</b></button></div>
     <div class="idx-group" data-filter="status" role="group" aria-label="الختم"><p>الختم</p><button type="button" class="idx-opt" data-value="" aria-pressed="true"><span>الكل</span><b>18</b></button><button type="button" class="idx-opt" data-value="open" aria-pressed="false"><i class="glyph g-open" aria-hidden="true"></i><span>قيد التحقق</span><b>1</b></button><button type="button" class="idx-opt" data-value="likely" aria-pressed="false"><i class="glyph g-likely" aria-hidden="true"></i><span>مرجح</span><b>3</b></button><button type="button" class="idx-opt" data-value="est" aria-pressed="false"><i class="glyph g-est" aria-hidden="true"></i><span>مثبت</span><b>11</b></button><button type="button" class="idx-opt" data-value="disputed" aria-pressed="false"><i class="glyph g-disputed" aria-hidden="true"></i><span>متنازع عليه</span><b>3</b></button></div>
+    <button type="button" class="idx-show">عرض النتائج</button>
   </div></aside>
-  <section class="idx-results" aria-labelledby="idx-count">
+  <section class="idx-results" tabindex="-1" aria-labelledby="idx-count">
     <header class="idx-bar">
       <p id="idx-count" role="status" aria-live="polite"><b>22</b> ملف في العينة</p>
       <div class="idx-sorts" role="group" aria-label="الترتيب"><button type="button" class="idx-sort" data-sort="file" aria-pressed="true">ترتيب الأرشيف</button><button type="button" class="idx-sort" data-sort="old" aria-pressed="false">الأقدم أولا</button><button type="button" class="idx-sort" data-sort="new" aria-pressed="false">الأحدث أولا</button></div>
@@ -317,10 +320,12 @@
           <span class="idx-go"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span>
         </a>
       </li></ol>
+    <a class="idx-back" href="#top">العودة للبحث ↑</a>
     <div class="idx-empty" hidden>
       <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
       <div><h2>لا ملف بهذا الوصف في العينة</h2>
         <p>جرب اسما آخر أو رقم ملف  أو خفف الفلاتر</p></div>
+      <button type="button" class="idx-relax" hidden>مسح الفلاتر فقط</button>
       <button type="button" class="idx-reset">امسح البحث والفلاتر</button>
     </div>
   </section>
@@ -363,7 +368,7 @@
 
 <script src="assets/js/loupe.js?v=44" defer></script>
 <script src="assets/js/person.js?v=44" defer></script>
-<script src="assets/js/filters.js?v=45" defer></script>
+<script src="assets/js/filters.js?v=46" defer></script>
 <script src="assets/js/shared.js?v=45" defer></script>
 <script src="assets/js/reading.js?v=44" defer></script>
 <dialog class="ink-note" aria-labelledby="ink-heading">
